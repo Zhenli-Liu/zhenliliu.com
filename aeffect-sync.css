@@ -1,0 +1,37 @@
+/* Æffect 249:3470 / 257:695 — Figma update, 2026-10-06. */
+.editorial-header .nav-wrap{display:flex;height:64px;padding-inline:clamp(24px,3.125vw,40px);gap:28px}
+.editorial-header .brand{margin-right:auto;flex:none}
+.editorial-header .brand img{width:26px;height:26px}
+.editorial-header nav{gap:32px}
+.editorial-header nav a{font-weight:400}
+.header-divider{width:1px;height:20px;background:var(--line);flex:none}
+.language-dropdown{position:relative;flex:none}
+.editorial-header .language-switch{display:flex;align-items:center;justify-content:center;gap:6px;width:48px;height:44px;font:500 14px/20px 'Albert Sans',MiSans,sans-serif;color:var(--ink)}
+.editorial-header .language-switch img{transition:transform 220ms var(--ease)}
+.editorial-header .language-switch[aria-expanded=true] img{transform:rotate(180deg)}
+.language-options{position:absolute;right:0;top:48px;min-width:120px;padding:6px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #00000008;z-index:25}
+.language-options[hidden]{display:none}
+.language-options button{display:block;width:100%;padding:10px 12px;border:0;text-align:left;background:transparent;font:400 14px/20px 'Albert Sans',MiSans,sans-serif;color:var(--muted)}
+.language-options button[aria-pressed=true]{color:var(--ink)}
+.language-options button:is(:hover,:focus-visible){color:var(--blue);background:var(--card)}
+/* The two editions use the same 204px rail and 64px reading gutter. */
+@media(min-width:700px){
+ body[data-case=aeffect] .refreshed-hero [data-name='Evidence / image 429']{flex:573 1 0!important}
+ body[data-case=aeffect] .refreshed-hero [data-name='Brand & contributions']>div:last-child{flex:534 1 0!important}
+}
+@media(min-width:1001px){body[data-case=aeffect] .case-page>.reading-layout{gap:64px}body[data-case=aeffect] .case-page>.read-next{margin-left:calc(var(--pad) + 268px)}}
+@media(max-width:699px){
+ body[data-case=aeffect] .refreshed-hero [data-name='Brand & contributions']>.design-node{flex:none!important;width:100%!important}
+ .editorial-header .nav-wrap{gap:18px}
+ .editorial-header .menu-button{padding:0;flex:none}
+ .editorial-header nav{gap:4px}
+ .header-divider{height:20px}
+}
+/* Shared case header, including its subtle bottom border, stays exactly 64px. */
+.editorial-header{height:64px;background:rgba(245,243,239,.93)}
+.editorial-header.scrolled{background:rgba(245,243,239,.88)}
+.editorial-header .nav-wrap{height:100%}
+/* Match the homepage paper color throughout both ÆFFECT editions. */
+body[data-case=aeffect]{--paper:#f5f3ef;--paper-warm:#f5f3ef;background:#f5f3ef}
+body[data-case=aeffect] .case-page,
+body[data-case=aeffect] .publication-gallery{background:#f5f3ef}

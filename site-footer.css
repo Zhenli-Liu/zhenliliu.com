@@ -1,0 +1,11 @@
+/* Shared footer from the current Home / About / Interests designs. */
+.updated-footer{background:#000;color:#fff;margin:0;font-family:Avenir,'Albert Sans',MiSans,sans-serif}
+.updated-footer .footer-inner{max-width:1440px;margin:auto;min-height:433px;padding:46px 64px 50px;display:flex;flex-direction:column;justify-content:center;gap:43px}
+.updated-footer .footer-inner h2{font-size:clamp(40px,6.85vw,88px);line-height:1.45;letter-spacing:-.02em;font-weight:500;margin:0}
+.updated-footer .footer-inner p{font-size:22px;line-height:1.45;margin:8px 0 0;font-weight:400}
+.updated-footer .footer-email{display:block;border-top:1px solid #ffffff78;padding-top:21px;font-size:16px;line-height:1.45}
+.updated-footer .footer-email a{display:inline-flex;min-height:44px;align-items:center;font-size:16px;color:inherit;text-decoration:none}
+html[lang=zh-CN] .updated-footer{font-family:MiSans,Avenir,'Albert Sans',sans-serif}
+html[lang=zh-CN] .updated-footer h2{font-weight:400}
+@media(max-width:540px){.updated-footer .footer-inner{min-height:0;padding:46px 44px 50px;gap:43px}.updated-footer .footer-inner h2{font-size:48px;line-height:1.45}.updated-footer .footer-inner p{font-size:18px}}
+@media(max-width:359px){.updated-footer .footer-inner{padding-inline:24px}.updated-footer .footer-inner h2{font-size:42px}}

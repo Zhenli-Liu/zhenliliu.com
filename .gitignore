@@ -1,0 +1,14 @@
+# Local backups and generated files
+.DS_Store
+archives/
+tmp/
+output/
+versions/
+node_modules/
+__pycache__/
+preview-*.png
+preview-*.jpg
+preview-*.jpeg
+figma-capture.html
+figma-handoff.json
+assets/figma-capture.js

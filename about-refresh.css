@@ -1,0 +1,35 @@
+.about-page {
+  --about-inset: clamp(24px, 9vw, 120px);
+  --about-date: min(28vw, 320px);
+  --pad: var(--about-inset);
+  font-family: 'Albert Sans', MiSans, sans-serif;
+}
+.about-page .about-title {padding: 70px var(--about-inset) 32px; font-weight: 600;}
+.about-page .bio-wrap,
+.about-page .experience {padding: 0 var(--about-inset) 64px;}
+.about-page .experience h2 {font-size: 28px; margin-bottom: 32px;}
+.about-page .experience-list {gap: 32px;}
+.about-page .experience summary {
+  grid-template-columns: var(--about-date) minmax(0, 1fr) 13px;
+  gap: 0 32px;
+}
+.about-page .experience summary::after {left: calc(var(--about-date) + 32px);}
+.about-page .experience .detail {margin-left: calc(var(--about-date) + 32px);}
+.about-page .experience .role {font-size: 20px; padding-bottom: 16px;}
+.about-page .experience .role small {font-size: 18px;}
+.about-page .experience .date {font-size: 16px;}
+.about-page .case-colophon h2,
+.about-page .case-colophon .contact-copy {white-space: pre-line;}
+.about-page .case-colophon {padding-top: 104px;}
+@media (max-width: 699px) {
+  .about-page {--about-inset: clamp(24px, 5.625vw, 72px);}
+  .about-page .about-title {padding-top: 36px; font-size: 44px;}
+  .about-page .experience summary {grid-template-columns: minmax(0, 1fr) auto; gap: 8px;}
+  .about-page .experience summary::after {left: 0;}
+  .about-page .experience .detail {margin-left: 0;}
+  .about-page .experience .date {grid-column: 2; grid-row: 1; white-space: nowrap;}
+  .about-page .experience .role {grid-column: 1; grid-row: 1 / span 2; font-size: 18px;}
+  .about-page .experience .expand-icon {grid-column: 2; grid-row: 2; justify-self: end;}
+  .about-page .experience .role small {font-size: 16px;}
+  .about-page .case-colophon {padding-top: 64px;}
+}
