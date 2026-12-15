@@ -1,0 +1,102 @@
+.glass-header {
+  position: sticky;
+  top: 0;
+  height: 64px;
+  background: transparent;
+  /* Only the eight masked layers should blur the backdrop. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  font-family: 'Albert Sans', MiSans, sans-serif;
+}
+.glass-header > :last-child {
+  position: relative;
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: 40px;
+  height: 64px;
+}
+.glass-header .brand img { border-radius: 50%; }
+@media (max-width: 799px) {
+  .glass-header > :last-child { padding-inline: 24px; }
+}
+/* Overlap adjacent blur bands across the height of the sticky header. */
+.header-blur, .header-blur > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.header-blur > span {
+  --band: linear-gradient(to bottom,
+    transparent calc(var(--start) - 12.5%),
+    black var(--start),
+    black calc(var(--start) + 12.5%),
+    transparent calc(var(--start) + 25%));
+  -webkit-mask-image: var(--band);
+  mask-image: var(--band);
+  -webkit-backdrop-filter: blur(var(--radius));
+  backdrop-filter: blur(var(--radius));
+}
+.header-blur > :first-child {
+  --radius: 64px;
+  --band: linear-gradient(black 25%, transparent 37.5%);
+}
+.header-blur > :nth-child(2) { --radius: 32px; --start: 25%; }
+.header-blur > :nth-child(3) { --radius: 16px; --start: 37.5%; }
+.header-blur > :nth-child(4) { --radius: 8px; --start: 50%; }
+.header-blur > :nth-child(5) { --radius: 4px; --start: 62.5%; }
+.header-blur > :nth-child(6) { --radius: 2px; --start: 75%; }
+.header-blur > :nth-child(7) { --radius: 1px; --start: 87.5%; }
+.header-blur > :last-child {
+  --radius: .5px;
+  --band: linear-gradient(transparent 87.5%, black);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-header { background: var(--paper, white); }
+}
+
+.home-header .design-system-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-inline: 16px 7px;
+  white-space: nowrap;
+  font: 300 15px/22px 'Albert Sans', MiSans, sans-serif;
+}
+.home-header .design-system-link::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 54%);
+  border: 1px solid rgb(0 0 0 / 13%);
+  border-radius: 11px;
+}
+.home-header .design-system-link::after {
+  content: "→";
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #d6d7da;
+  font-size: 17px;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease);
+}
+.home-header .design-system-link:is(:hover, :focus-visible)::after {
+  background: var(--blue);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-header .design-system-link:is(:hover, :focus-visible)::after { transform: translateX(3px); }
+}
+@media (max-width: 700px) {
+  .home-page .header-right, .home-page .site-nav { gap: 14px; }
+  .home-header .design-system-link { font-size: 14px; gap: 8px; padding-left: 10px; }
+}
+@media (min-width: 541px) and (max-width: 600px) {
+  .home-page .header-right, .home-page .site-nav { gap: 10px; }
+}

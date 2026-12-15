@@ -136,3 +136,36 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
  .site-page .footer-inner h2{font-size:42px}.experience .role{font-size:16px}.experience .date{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.site-page *, .site-page *:before,.site-page *:after{animation:none!important;transition:none!important}}
+
+/* Extend the hero surface behind the sticky header without moving its content. */
+.home-page .home-header {
+  --header-height: 64px;
+  height: var(--header-height);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.home-page .header-inner {
+  position: relative;
+  height: var(--header-height);
+}
+.home-page .identity::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0 100%;
+  background: inherit;
+  pointer-events: none;
+}
+.home-page .header-divider { display: none; }
+@media (min-width: 900px) {
+  .home-page .site-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 44px;
+  }
+}
+@media (max-width: 540px) {
+  .home-page .site-nav { top: var(--header-height); }
+  .home-page .header-right.menu-open .language { top: calc(var(--header-height) + 70px); }
+}

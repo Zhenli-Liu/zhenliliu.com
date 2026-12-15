@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "Albert Sans";
+  src: url("assets/albert-sans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: MiSans;
+  src: url("assets/misans.ttf") format("truetype");
+  font-weight: 150 700;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+:root {
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-subtle: #fafafa;
+  --color-ink: #000000;
+  --color-secondary: #424242;
+  --color-muted: #737373;
+  --color-line: #dadada;
+  --color-accent: #2500fd;
+  --color-nav-works: #02feb3;
+  --color-nav-interests: #fe01f0;
+  --color-nav-about: var(--color-accent);
+  --color-experience: #3300ff;
+  --color-education: #fe01f1;
+  --color-on-accent: var(--color-canvas);
+  --color-inverse: var(--color-ink);
+  --color-on-inverse: var(--color-canvas);
+  --font-body: "Albert Sans", MiSans, "PingFang SC", sans-serif;
+  --font-code: ui-monospace, monospace;
+  --type-display: 500 clamp(2.75rem, 8vw, 6rem)/1 var(--font-body);
+  --type-title: 500 clamp(2rem, 4.5vw, 4rem)/1.15 var(--font-body);
+  --type-heading: 500 clamp(1.5rem, 2.5vw, 2rem)/1.25 var(--font-body);
+  --type-body: 400 1rem/1.65 var(--font-body);
+  --type-meta: 400 .875rem/1.5 var(--font-body);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --layout-max: 1280px;
+  --layout-reading: 68ch;
+  --layout-gutter: clamp(20px, 5vw, 64px);
+  --layout-gap: clamp(16px, 3vw, 40px);
+  --control-min: 44px;
+  --radius-media: 0px;
+  --radius-control: 4px;
+  --focus-width: 2px;
+  --blur-layer-1: 64px;
+  --blur-layer-2: 32px;
+  --blur-layer-3: 16px;
+  --blur-layer-4: 8px;
+  --blur-layer-5: 4px;
+  --blur-layer-6: 2px;
+  --blur-layer-7: 1px;
+  --blur-layer-8: 0.5px;
+  --duration-fast: 180ms;
+  --duration-normal: 300ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}

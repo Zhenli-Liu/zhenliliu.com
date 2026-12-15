@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+
+<head>
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Zhenli Liu Design System">
+  <meta property="og:description" content="个人网站的设计规范和 CSS 变量库">
+  <link rel="icon" href="assets/figma/5a36f.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhenli Liu 个人网站的设计规范与 Design Token Library">
+  <title>Design System | Zhenli Liu</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="shared-header.css">
+  <link rel="stylesheet" href="header-glass.css">
+  <link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+  <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
+  <header class="home-header glass-header"><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html#works">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><span class="header-divider" aria-hidden="true"></span><div class="language"><button class="language-trigger" aria-expanded="false" aria-controls="language-options" aria-label="Select language"><span id="current-language">EN</span><img src="assets/figma/92988.svg" width="14" height="14" alt=""></button><div class="language-options" id="language-options" hidden><button data-set-lang="en" aria-pressed="true">English</button><button data-set-lang="zh" aria-pressed="false" lang="zh-CN">中文</button></div></div><a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a>
+      <div class="doc-tools">
+        <button id="open-search" type="button" hidden aria-label="搜索" data-en-label="Search" aria-keyshortcuts="Meta+k Control+k">
+          <img src="assets/search.svg" width="22" height="22" alt="">
+        </button>
+        <a href="https://github.com/Zhenli-Liu/zhenliliu.com" target="_blank" rel="noopener" aria-label="GitHub 仓库" data-en-label="GitHub repository">
+          <img src="assets/github.svg" width="18" height="18" alt="">
+        </a>
+      </div>
+    </div></div></header>
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar">
+      <details open>
+        <summary><span data-en="Documentation">文档导航</span></summary>
+        <nav aria-label="文档导航" data-en-label="Documentation">
+          <details class="nav-group">
+            <summary><span data-en="Getting Started">入门</span></summary>
+            <a href="#overview"><span data-en="Overview">概览</span></a>
+            <a href="#adoption"><span data-en="Installation">安装</span></a>
+          </details>
+          <details class="nav-group">
+            <summary><span data-en="Foundations">设计基础</span></summary>
+            <a href="#colors"><span data-en="Color">色彩</span></a>
+            <a href="#type"><span data-en="Typography">字体</span></a>
+            <a href="#spacing"><span data-en="Spacing">间距</span></a>
+            <a href="#layout"><span data-en="Layout">布局</span></a>
+            <a href="#effects"><span data-en="Effects">视觉效果</span></a>
+            <a href="#motion"><span data-en="Motion">动效</span></a>
+          </details>
+          <details class="nav-group">
+            <summary><span data-en="Components">组件</span></summary>
+            <a href="#site-header"><span data-en="Header">顶部导航</span></a>
+            <a href="#buttons"><span data-en="Buttons">按钮</span></a>
+            <a href="#components"><span data-en="Project Card">项目卡片</span></a>
+            <a href="#footer"><span data-en="Footer">页脚</span></a>
+          </details>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div id="overview">
+        <h1><span data-en="Overview">概览</span></h1>
+        <h2 id="contents"><span data-en="Table of contents">目录</span></h2>
+        <ul class="overview-links">
+          <li><a href="#explore"><span aria-hidden="true">🎨</span><span data-en="Find a token">查找设计变量</span></a></li>
+          <li><a href="#usage"><span aria-hidden="true">🛠️</span><span data-en="Use a CSS variable">引用 CSS 变量</span></a></li>
+          <li><a href="#examples"><span aria-hidden="true">🧩</span><span data-en="Explore components">浏览组件</span></a></li>
+        </ul>
+        <p class="lede"><span data-en="This guide brings together the colors, typography, spacing and interactions used across Zhenli Liu’s portfolio. Start with a visual sample, then copy the CSS for your page.">这里汇集了 Zhenli Liu 作品集的色彩、字体、间距与交互规范。你可以先预览效果，再复制页面所需的 CSS。</span></p>
+        <h2 id="explore"><span aria-hidden="true">🎨</span> <span data-en="Find a token">查找设计变量</span></h2>
+        <ul class="overview-steps">
+          <li><span data-en="Search by name or value, such as ">按名称或色值搜索，例如 </span><code>--color-accent</code> <span data-en="or">或</span> <code>#2500FD</code><span data-en=".">。</span></li>
+          <li><span data-en="Select a color to preview it. Use the copy icon to get its CSS reference.">选择颜色查看实际效果，点击复制图标获取 CSS 引用。</span> <a href="#color-accent"><span data-en="Try Accent Blue →">查看强调蓝 →</span></a></li>
+        </ul>
+        <h2 id="usage"><span aria-hidden="true">🛠️</span> <span data-en="Use a CSS variable">引用 CSS 变量</span></h2>
+        <p><a href="#adoption"><span data-en="Load the stylesheet">引入样式表</span></a><span data-en=", then use the surface token for the project card background.">后，用卡片背景变量设置项目卡片的底色。</span></p>
+        <pre><code><span class="syntax-selector">.project-card</span> {
+  <span class="syntax-property">background</span>: var(<span class="syntax-token">--color-surface</span>);
+}</code></pre>
+        <h2 id="examples"><span aria-hidden="true">🧩</span> <span data-en="Explore components">浏览组件</span></h2>
+        <ul class="overview-links">
+          <li><a href="#header-demo"><span data-en="Header scroll preview">顶部导航滚动预览</span></a></li>
+          <li><a href="#buttons"><span data-en="Buttons">按钮</span></a></li>
+          <li><a href="#components"><span data-en="Project card">项目卡片</span></a></li>
+          <li><a href="#footer"><span data-en="Footer">页脚</span></a></li>
+        </ul>
+      </div>
+<section id="colors"><h1><span data-en="Color">色彩</span></h1>
+<dl class="guidance">
+  <dt><span aria-hidden="true">✅</span><span data-en="Usage">用于</span></dt>
+  <dd><span data-en="Use Accent Blue for links, keyboard focus and the current selection.">用强调蓝标记链接、键盘焦点和当前选中项。</span></dd>
+  <dt><span aria-hidden="true">📐</span><span data-en="Specification">规格</span></dt>
+  <dd>Accent Blue · #2500FD · rgb(37, 0, 253) · 100%</dd>
+  <dt><span aria-hidden="true">🚫</span><span data-en="Don’t">禁止</span></dt>
+  <dd><span data-en="Avoid using Accent Blue for long passages or large decorative backgrounds.">避免用强调蓝排版长段正文或铺设大面积装饰背景。</span></dd>
+</dl>
+<h2><span data-en="Color tokens">色彩变量</span></h2>
+<h3 id="navigation"><span data-en="Interaction &amp; navigation">交互与导航</span></h3><div class="color-list">
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-accent" style="--sample:var(--color-accent)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Accent Blue">强调蓝</span></strong><code>--color-accent</code><span class="value">#2500fd</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-accent" data-en-label="Copy --color-accent"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-nav-works" style="--sample:var(--color-nav-works)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Works hover">Works悬停</span></strong><code>--color-nav-works</code><span class="value">#02feb3</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-nav-works" data-en-label="Copy --color-nav-works"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-nav-interests" style="--sample:var(--color-nav-interests)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Interests hover">Interests悬停</span></strong><code>--color-nav-interests</code><span class="value">#fe01f0</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-nav-interests" data-en-label="Copy --color-nav-interests"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-nav-about" style="--sample:var(--color-nav-about)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="About hover">About悬停</span></strong><code>--color-nav-about</code><span class="value">var(--color-accent)</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-nav-about" data-en-label="Copy --color-nav-about"></button>
+  </div>
+</div>
+<h3 id="neutral"><span data-en="Surfaces &amp; text">背景与文字</span></h3><div class="color-list">
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-canvas" style="--sample:var(--color-canvas)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Page">页面</span></strong><code>--color-canvas</code><span class="value">#ffffff</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-canvas" data-en-label="Copy --color-canvas"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-surface" style="--sample:var(--color-surface)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Cards">卡片</span></strong><code>--color-surface</code><span class="value">#f7f7f7</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-surface" data-en-label="Copy --color-surface"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-subtle" style="--sample:var(--color-subtle)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Brand strip">品牌区</span></strong><code>--color-subtle</code><span class="value">#fafafa</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-subtle" data-en-label="Copy --color-subtle"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-line" style="--sample:var(--color-line)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Dividers">分隔线</span></strong><code>--color-line</code><span class="value">#dadada</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-line" data-en-label="Copy --color-line"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-ink" style="--sample:var(--color-ink)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Headings">标题</span></strong><code>--color-ink</code><span class="value">#000000</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-ink" data-en-label="Copy --color-ink"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-secondary" style="--sample:var(--color-secondary)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Body text">正文</span></strong><code>--color-secondary</code><span class="value">#424242</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-secondary" data-en-label="Copy --color-secondary"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-muted" style="--sample:var(--color-muted)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Secondary labels">辅助文字</span></strong><code>--color-muted</code><span class="value">#737373</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-muted" data-en-label="Copy --color-muted"></button>
+  </div>
+</div>
+<h3 id="contrast"><span data-en="Inverted colors">反色组合</span></h3><div class="color-list">
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-inverse" style="--sample:var(--color-inverse)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Footer background">页脚背景</span></strong><code>--color-inverse</code><span class="value">var(--color-ink)</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-inverse" data-en-label="Copy --color-inverse"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-on-inverse" style="--sample:var(--color-on-inverse)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Footer text">页脚文字</span></strong><code>--color-on-inverse</code><span class="value">var(--color-canvas)</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-on-inverse" data-en-label="Copy --color-on-inverse"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-on-accent" style="--sample:var(--color-on-accent)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Text on blue">蓝底文字</span></strong><code>--color-on-accent</code><span class="value">var(--color-canvas)</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-on-accent" data-en-label="Copy --color-on-accent"></button>
+  </div>
+</div>
+<h3 id="career"><span data-en="Résumé">个人经历</span></h3><div class="color-list">
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-experience" style="--sample:var(--color-experience)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Experience">工作经历</span></strong><code>--color-experience</code><span class="value">#3300ff</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-experience" data-en-label="Copy --color-experience"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-education" style="--sample:var(--color-education)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Education">教育经历</span></strong><code>--color-education</code><span class="value">#fe01f1</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-education" data-en-label="Copy --color-education"></button>
+  </div>
+</div>
+<h2 id="color-code"><span data-en="Code">代码</span></h2>
+<p><span data-en="When you Tab to a project card, Accent Blue highlights the link and its focus ring. Load the token stylesheet first. Copy code gives you the updated rule.">用 Tab 键选中首页项目卡片时，强调蓝会标出链接和焦点轮廓。请先加载变量样式表。复制按钮会提取更新后的规则。</span></p>
+<pre><code><span class="syntax-selector">.project-card:focus-visible</span> {
+<del>  color: var(--blue);
+</del><del>  outline: 2px solid var(--blue);
+</del><ins>  color: var(--color-accent);
+</ins><ins>  outline: var(--focus-width) solid var(--color-accent);</ins>
+  <span class="syntax-property">outline-offset</span>: 5px;
+  <span class="syntax-property">box-shadow</span>: 0 8px 24px #00000012;
+}</code></pre>
+</section>
+<section id="type"><h1><span data-en="Typography">字体</span></h1><p class="section-note"><span data-en="Use Albert Sans for English and MiSans for Chinese. Set the homepage name in Display, page titles in Title, section headings in Heading, and dates and labels in Meta.">英文字体采用 Albert Sans，中文采用 MiSans。Display 用于首页身份标题，Title 用于页面主标题，Heading 用于章节标题，Meta 用于日期和标签。</span></p>
+
+<h2 id="group-type-display"><span data-en="Type scale">排版层级</span></h2>
+<div class="row"><div class="sample" style="--sample:var(--type-display)">Thinking in systems.</div><button type="button" class="copy" data-copy="--type-display" aria-label="复制 --type-display" style="--sample:var(--type-display)"><code>--type-display</code><span class="value">500 clamp(2.75rem, 8vw, 6rem)/1 var(--font-body)</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-title)">Speaking through design.</div><button type="button" class="copy" data-copy="--type-title" aria-label="复制 --type-title" style="--sample:var(--type-title)"><code>--type-title</code><span class="value">500 clamp(2rem, 4.5vw, 4rem)/1.15 var(--font-body)</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-heading)"><span data-en="How research shapes design decisions">研究如何进入设计决策</span></div><button type="button" class="copy" data-copy="--type-heading" aria-label="复制 --type-heading" style="--sample:var(--type-heading)"><code>--type-heading</code><span class="value">500 clamp(1.5rem, 2.5vw, 2rem)/1.25 var(--font-body)</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-body)"><span data-en="Research helps us turn complex questions into clear design decisions.">在研究与设计之间，把复杂的问题变成清晰的决策。</span></div><button type="button" class="copy" data-copy="--type-body" aria-label="复制 --type-body" style="--sample:var(--type-body)"><code>--type-body</code><span class="value">400 1rem/1.65 var(--font-body)</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-meta)">DESIGN RESEARCH / 2026</div><button type="button" class="copy" data-copy="--type-meta" aria-label="复制 --type-meta" style="--sample:var(--type-meta)"><code>--type-meta</code><span class="value">400 .875rem/1.5 var(--font-body)</span></button></div>
+<h2 id="group-font-body"><span data-en="Font stacks">字体栈</span></h2>
+<div class="row"><span><span data-en="Body and headings">正文与标题</span></span><button type="button" class="copy" data-copy="--font-body" aria-label="复制 --font-body" style="--sample:var(--font-body)"><code>--font-body</code><span class="value">&quot;Albert Sans&quot;, MiSans, &quot;PingFang SC&quot;, sans-serif</span></button></div>
+<div class="row"><span><span data-en="Tokens and code">变量与代码</span></span><button type="button" class="copy" data-copy="--font-code" aria-label="复制 --font-code" style="--sample:var(--font-code)"><code>--font-code</code><span class="value">ui-monospace, monospace</span></button></div>
+</section>
+<section id="spacing"><h1><span data-en="Spacing">间距</span></h1>
+<p><span data-en="Spacing follows a 4px grid.">间距以 4px 为基础。</span></p>
+<h2 id="group-space-1"><span data-en="Spacing scale">间距刻度</span></h2>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-1)"></span><button type="button" class="copy" data-copy="--space-1" aria-label="复制 --space-1" style="--sample:var(--space-1)"><code>--space-1</code><span class="value">4px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-2)"></span><button type="button" class="copy" data-copy="--space-2" aria-label="复制 --space-2" style="--sample:var(--space-2)"><code>--space-2</code><span class="value">8px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-3)"></span><button type="button" class="copy" data-copy="--space-3" aria-label="复制 --space-3" style="--sample:var(--space-3)"><code>--space-3</code><span class="value">12px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-4)"></span><button type="button" class="copy" data-copy="--space-4" aria-label="复制 --space-4" style="--sample:var(--space-4)"><code>--space-4</code><span class="value">16px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-6)"></span><button type="button" class="copy" data-copy="--space-6" aria-label="复制 --space-6" style="--sample:var(--space-6)"><code>--space-6</code><span class="value">24px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-8)"></span><button type="button" class="copy" data-copy="--space-8" aria-label="复制 --space-8" style="--sample:var(--space-8)"><code>--space-8</code><span class="value">32px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-12)"></span><button type="button" class="copy" data-copy="--space-12" aria-label="复制 --space-12" style="--sample:var(--space-12)"><code>--space-12</code><span class="value">48px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-16)"></span><button type="button" class="copy" data-copy="--space-16" aria-label="复制 --space-16" style="--sample:var(--space-16)"><code>--space-16</code><span class="value">64px</span></button></div>
+<div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-24)"></span><button type="button" class="copy" data-copy="--space-24" aria-label="复制 --space-24" style="--sample:var(--space-24)"><code>--space-24</code><span class="value">96px</span></button></div>
+</section>
+<section id="layout"><h1><span data-en="Layout">布局</span></h1>
+<p><span data-en="Stack projects on narrow screens and align text and media to the same margins.">窄屏项目按阅读顺序堆叠，文字与媒体对齐同一组容器边线。</span></p>
+<h2 id="group-layout-max"><span data-en="Containers &amp; gutters">容器与栏距</span></h2>
+<div class="row"><span><span data-en="Maximum width">容器最大宽度</span></span><button type="button" class="copy" data-copy="--layout-max" aria-label="复制 --layout-max" style="--sample:var(--layout-max)"><code>--layout-max</code><span class="value">1280px</span></button></div>
+<div class="row"><span><span data-en="Reading width">正文行宽</span></span><button type="button" class="copy" data-copy="--layout-reading" aria-label="复制 --layout-reading" style="--sample:var(--layout-reading)"><code>--layout-reading</code><span class="value">68ch</span></button></div>
+<div class="row"><span><span data-en="Page margins">页面边距</span></span><button type="button" class="copy" data-copy="--layout-gutter" aria-label="复制 --layout-gutter" style="--sample:var(--layout-gutter)"><code>--layout-gutter</code><span class="value">clamp(20px, 5vw, 64px)</span></button></div>
+<div class="row"><span><span data-en="Column gap">栏间距</span></span><button type="button" class="copy" data-copy="--layout-gap" aria-label="复制 --layout-gap" style="--sample:var(--layout-gap)"><code>--layout-gap</code><span class="value">clamp(16px, 3vw, 40px)</span></button></div>
+</section>
+<section id="effects" data-keywords="effects 毛玻璃 渐进模糊 渐进式模糊 progressive blur backdrop-filter mask-image">
+  <h1><span data-en="Effects">视觉效果</span></h1>
+  <p class="section-note"><span data-en="Backdrop blur keeps controls in focus while preserving the colors of the image behind them.">背景模糊让前景控件保持清晰，同时保留后方图片的色彩。</span> <a href="#header-demo"><span data-en="Try the scrolling header →">在顶部导航中试滚动 →</span></a></p>
+  <h2 id="progressive-blur"><span data-en="Progressive blur">渐进模糊</span></h2>
+  <p><span data-en="Eight layers run from the top edge down to the content. Select a radius to copy its CSS variable.">从上到下排列八层背景滤镜。第一层靠近视口顶部，最后一层贴近内容。点击数值复制对应的 CSS 变量。</span></p>
+  <ol class="blur-scale" aria-label="各层模糊半径，从顶部到底部" data-en-label="Blur radii from top to bottom">
+    <li><button class="copy" type="button" data-copy="--blur-layer-1" aria-label="复制 --blur-layer-1"><code>--blur-layer-1</code><span class="value">64px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-2" aria-label="复制 --blur-layer-2"><code>--blur-layer-2</code><span class="value">32px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-3" aria-label="复制 --blur-layer-3"><code>--blur-layer-3</code><span class="value">16px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-4" aria-label="复制 --blur-layer-4"><code>--blur-layer-4</code><span class="value">8px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-5" aria-label="复制 --blur-layer-5"><code>--blur-layer-5</code><span class="value">4px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-6" aria-label="复制 --blur-layer-6"><code>--blur-layer-6</code><span class="value">2px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-7" aria-label="复制 --blur-layer-7"><code>--blur-layer-7</code><span class="value">1px</span></button></li>
+    <li><button class="copy" type="button" data-copy="--blur-layer-8" aria-label="复制 --blur-layer-8"><code>--blur-layer-8</code><span class="value">0.5px</span></button></li>
+  </ol>
+  <h2 id="blur-mask"><span data-en="Masks &amp; boundaries">蒙版与边界</span></h2>
+  <p><span data-en="Overlap adjacent layers with vertical gradient masks. Each transition spans 12.5% of the container height. Keep the filters behind text and controls, clip them to the container, and let pointer events pass through.">用纵向渐变蒙版衔接相邻层，每段过渡占容器高度的 12.5%。将滤镜放在文字和控件后方，限制在容器内部，并让指针事件穿透滤镜层。</span></p>
+  <h2 id="blur-fallback"><span data-en="Compatibility &amp; readability">兼容与可读性</span></h2>
+  <p><span data-en="Use the page background when backdrop filters are unavailable. Check text contrast over both light and dark images.">浏览器缺少背景滤镜支持时，使用页面底色。用深浅不同的图片检查前景文字的对比度。</span></p>
+</section>
+<section id="motion"><h1><span data-en="Motion">动效</span></h1>
+<p class="section-note"><span data-en="For background blur while scrolling, see">滚动时的背景虚化见</span> <a href="#effects"><span data-en="Effects · Progressive blur">视觉效果 · 渐进模糊</span></a><span data-en=".">。</span></p><p class="section-note"><span data-en="Hovering over a link reveals an underline or moves it slightly. Keyboard focus adds an outline. Reduced motion sets transition durations to zero.">链接悬停提供下划线或轻微位移，键盘焦点显示轮廓。开启减少动态效果时，过渡时长归零。</span></p>
+
+<h2 id="group-control-min"><span data-en="Controls &amp; focus">控件与焦点</span></h2>
+<div class="row"><span><span data-en="Minimum target height">最小操作高度</span></span><button type="button" class="copy" data-copy="--control-min" aria-label="复制 --control-min" style="--sample:var(--control-min)"><code>--control-min</code><span class="value">44px</span></button></div>
+<div class="row"><span><span data-en="Media radius">媒体圆角</span></span><button type="button" class="copy" data-copy="--radius-media" aria-label="复制 --radius-media" style="--sample:var(--radius-media)"><code>--radius-media</code><span class="value">0px</span></button></div>
+<div class="row"><span><span data-en="Control radius">控件圆角</span></span><button type="button" class="copy" data-copy="--radius-control" aria-label="复制 --radius-control" style="--sample:var(--radius-control)"><code>--radius-control</code><span class="value">4px</span></button></div>
+<div class="row"><span><span data-en="Focus outline">焦点轮廓</span></span><button type="button" class="copy" data-copy="--focus-width" aria-label="复制 --focus-width" style="--sample:var(--focus-width)"><code>--focus-width</code><span class="value">2px</span></button></div>
+<h2 id="group-duration-fast"><span data-en="Timing &amp; easing">时长与曲线</span></h2>
+<div class="row"><span><span data-en="Hover feedback">悬停反馈</span></span><button type="button" class="copy" data-copy="--duration-fast" aria-label="复制 --duration-fast" style="--sample:var(--duration-fast)"><code>--duration-fast</code><span class="value">180ms</span></button></div>
+<div class="row"><span><span data-en="Content entrance">内容入场</span></span><button type="button" class="copy" data-copy="--duration-normal" aria-label="复制 --duration-normal" style="--sample:var(--duration-normal)"><code>--duration-normal</code><span class="value">300ms</span></button></div>
+<div class="row"><span><span data-en="Ease-out curve">减速曲线</span></span><button type="button" class="copy" data-copy="--ease-out" aria-label="复制 --ease-out" style="--sample:var(--ease-out)"><code>--ease-out</code><span class="value">cubic-bezier(.22, 1, .36, 1)</span></button></div>
+</section>
+<section id="site-header" data-keywords="header 导航栏 毛玻璃 渐进模糊 渐进式模糊 progressive blur backdrop-filter">
+  <h1><span data-en="Header">顶部导航</span></h1>
+  <p class="section-note"><span data-en="The homepage header stays at the top of the viewport. As content moves up behind it, the blur increases while controls and labels stay sharp.">首页导航固定在视口顶部。页面内容从导航下缘移向上缘时逐渐变模糊，前景文字和控件保持清晰。</span></p>
+  <h2 id="header-demo"><span data-en="Scroll preview">滚动预览</span></h2>
+  <p><span data-en="Scroll inside the preview to see the name and project covers pass behind the header.">在下方首页内滚动，让姓名和项目封面经过导航。</span> <a href="index.html" target="_blank" rel="noopener"><span data-en="Open homepage ↗">打开完整首页 ↗</span></a></p>
+  <iframe class="header-demo" data-page="index.html" loading="lazy" title="首页顶部导航滚动预览" data-en-label="Homepage header scroll preview"></iframe>
+  <h2 id="header-layout"><span data-en="Layout &amp; controls">布局与操作</span></h2>
+  <p><span data-en="The header is 64px tall. At 900px and above, navigation sits in the center with the language switcher and Design System link on the right. At 540px and below, navigation and language options move into the menu. The Design System link stays visible.">导航高度为 64px。宽度达到 900px 时，主导航居中，语言切换与 Design System 入口靠右。宽度在 540px 及以下时，主导航和语言切换收进菜单，设计系统入口常驻。</span></p>
+  <h2 id="header-blur"><span data-en="Progressive blur">渐进模糊</span></h2>
+  <p><span data-en="The header is transparent. Blur stops at its lower edge. See the">导航使用透明底色，滤镜止于导航下缘。查看</span> <a href="#progressive-blur"><span data-en="progressive blur settings">渐进模糊的分层参数</span></a><span data-en=".">。</span></p>
+  <h2 id="header-checks"><span data-en="Contrast checks">使用检查</span></h2>
+  <p><span data-en="Test navigation labels against large headings and a range of project covers. Pay particular attention to black links over dark images.">用大标题和深浅不同的封面测试导航文字的对比度。深色图片经过黑色链接时，需重点检查可读性。</span></p>
+</section>
+<section id="buttons">
+  <h1><span data-en="Buttons">按钮</span></h1>
+  <p><span data-en="Use a primary action for the next step and a text link for secondary navigation.">主要操作使用强调按钮，次要导航使用文字链接。</span></p>
+  <div class="example">
+    <button class="action primary" type="button" id="example-search"><span data-en="Search tokens">搜索变量</span></button>
+    <a class="action" href="#motion"><span data-en="Focus and timing →">焦点和时长 →</span></a>
+  </div>
+</section>
+<section id="components"><h1><span data-en="Project Card">项目卡片</span></h1>
+<div class="examples">
+<article class="example"><img src="assets/figma/e3462.webp" alt="Tate Date 项目展示" data-en-label="Tate Date project cover" loading="lazy" width="552" height="350"><h2 id="project">Tate Date</h2><time datetime="2024">2024</time><a class="action primary" href="tate.html"><span data-en="View case study →">查看案例 →</span></a></article>
+</div></section>
+<section id="footer"><h1><span data-en="Footer">页脚</span></h1>
+<div class="examples"><article class="example inverse"><h2 id="footer-links"><span data-en="Navigation &amp; footer">站点导航与页脚</span></h2><a class="action" href="index.html#works">Works →</a><a class="action" href="interest.html">Interests →</a><a class="action" href="about.html">About →</a></article></div>
+</section>
+<section id="adoption"><h1><span data-en="Installation">安装</span></h1>        <h2 id="install"><span data-en="Load the stylesheet">引入样式</span></h2>
+<p><span data-en="Save the CSS file alongside the page and load it before your page styles. The font files come from the portfolio’s assets directory.">下载 CSS，放到页面同级目录。在页面样式前加载它。字体文件从作品集的 assets 目录读取。</span></p>
+<a class="action" href="design-tokens.css" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
+<pre>&lt;link rel="stylesheet" href="design-tokens.css"&gt;</pre>
+<h2><span data-en="Adoption guide">全站应用顺序</span></h2><p class="section-note"><span data-en="Start with shared components, then apply the system to individual pages.">先统一共用组件，再把规范应用到各页面。</span></p>
+<ol class="rule-list"><li><span data-en="Load">引入</span> <code>design-tokens.css</code><span data-en=" to standardize color, type and spacing.">，统一色彩、字号和留白。</span></li><li><span data-en="Update the header and footer, then the homepage, About, Interests and case studies.">更新导航与页脚，再应用到首页、About、Interests 和案例页。</span></li><li><span data-en="Check line breaks in both languages, mobile layouts, keyboard navigation and reduced motion before refining the copy.">检查中英文换行、移动端、键盘操作和减少动态效果，再打磨内容。</span></li></ol>
+</section>
+    </main>
+    <aside class="token-preview" hidden>
+      <h2><span data-en="Live preview">实时预览</span></h2>
+      <div class="preview-stage"></div>
+      <code class="preview-name"></code>
+      <div class="preview-value"></div>
+    </aside>
+  </div>
+  <dialog id="docs-search" aria-labelledby="search-title">
+    <form method="dialog"><button class="close-search"><span data-en="Close">关闭</span></button></form>
+    <h2 id="search-title"><span data-en="Search">搜索</span></h2>
+    <label for="query"><span data-en="Section, token name or value">章节、token 名称或值</span></label>
+    <input id="query" type="search" autocomplete="off">
+    <p id="search-status" role="status"></p>
+    <ul id="search-results"></ul>
+  </dialog>
+  <footer><div class="wrap"><a class="action" href="#main"><span data-en="Back to top ↑">回到顶部 ↑</span></a></div></footer>
+  <div id="feedback" role="status"></div>
+  <script>
+    const pageUrl = new URL(location.href);
+    let language = pageUrl.searchParams.get('lang');
+    if (!['en', 'zh'].includes(language)) {
+      try { language = localStorage.getItem('segway-language'); } catch {}
+    }
+    const english = language === 'en';
+    const languageCode = english ? 'en' : 'zh';
+    const trigger = document.querySelector('.language-trigger');
+    const options = document.querySelector('.language-options');
+    const mobileButton = document.querySelector('.menu-button');
+    const siteNav = document.querySelector('.site-nav');
+    const headerRight = document.querySelector('.header-right');
+    document.querySelector('#current-language').textContent = english ? 'EN' : '中';
+    function toggleLanguage(open) {
+      options.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+    function toggleNavigation(open) {
+      siteNav.classList.toggle('open', open);
+      headerRight.classList.toggle('menu-open', open);
+      mobileButton.setAttribute('aria-expanded', String(open));
+      mobileButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      toggleLanguage(false);
+    }
+    trigger.addEventListener('click', () => toggleLanguage(options.hidden));
+    mobileButton.addEventListener('click', () => toggleNavigation(!siteNav.classList.contains('open')));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.language')) toggleLanguage(false);
+      if (!event.target.closest('.language, .menu-button')) toggleNavigation(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (!options.hidden) { toggleLanguage(false); trigger.focus(); }
+      else if (siteNav.classList.contains('open')) { toggleNavigation(false); mobileButton.focus(); }
+    });
+    matchMedia('(max-width: 640px)').addEventListener('change', () => toggleNavigation(false));
+    options.querySelectorAll('button').forEach(option => {
+      const next = option.dataset.setLang;
+      option.setAttribute('aria-pressed', String(next === languageCode));
+      option.addEventListener('click', () => {
+        toggleNavigation(false);
+        try { localStorage.setItem('segway-language', next); } catch {}
+        const destination = new URL(location.href);
+        destination.searchParams.set('lang', next);
+        location.assign(destination);
+      });
+    });
+    if (english) {
+      document.documentElement.lang = 'en';
+      document.querySelectorAll('[data-en]').forEach(node => {
+        node.textContent = node.dataset.en;
+      });
+      document.querySelectorAll('[data-en-label]').forEach(node => {
+        const attribute = node.matches('img') ? 'alt' : node.matches('iframe') ? 'title' : 'aria-label';
+        node.setAttribute(attribute, node.dataset.enLabel);
+      });
+      document.querySelectorAll('[data-copy]').forEach(node => {
+        node.setAttribute('aria-label', 'Copy ' + node.dataset.copy);
+      });
+      document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(meta => {
+        meta.content = 'Design guidelines and CSS tokens for Zhenli Liu’s portfolio.';
+      });
+    }
+    document.querySelectorAll('a[href*=".html"]').forEach(link => {
+      const url = new URL(link.href);
+      url.searchParams.set('lang', languageCode);
+      link.href = url.href;
+    });
+    const preview = document.querySelector('.header-demo');
+    preview.src = preview.dataset.page + '?lang=' + languageCode;
+
+    const search = document.querySelector('#docs-search');
+    const query = document.querySelector('#query');
+    const results = document.querySelector('#search-results');
+    const searchStatus = document.querySelector('#search-status');
+    const openSearch = document.querySelector('#open-search');
+    document.querySelector('#example-search').addEventListener('click', () => openSearch.click());
+    const sections = [...document.querySelectorAll('main > section')];
+    const tokens = [...document.querySelectorAll('[data-copy]')];
+    tokens.forEach(button => { button.id = button.dataset.copy.slice(2); });
+    const index = [document.querySelector('#overview'), ...sections, ...tokens].map(target => ({
+      target,
+      label: target.dataset.copy || target.querySelector('h1').textContent,
+      terms: target.dataset.copy ? target.textContent + ' ' + getComputedStyle(target).getPropertyValue(target.dataset.copy) : [target.querySelector('h1').textContent, target.dataset.keywords].join(' ')
+    }));
+    function updateSearch() {
+      const term = query.value.trim().toLowerCase();
+      const matches = index.filter(item => term ? item.terms.toLowerCase().includes(term) : !item.target.dataset.copy);
+      searchStatus.textContent = english
+        ? (matches.length === 1 ? '1 result' : matches.length + ' results')
+        : matches.length ? '找到 ' + matches.length + ' 项' : '没有找到匹配结果';
+      results.replaceChildren(...matches.map(({ target, label }) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + target.id;
+        link.textContent = label;
+        link.addEventListener('click', () => {
+          search.close();
+          if (target.matches('section')) target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+        });
+        row.append(link);
+        return row;
+      }));
+    }
+    openSearch.hidden = false;
+    openSearch.addEventListener('click', () => {
+      toggleNavigation(false);
+      updateSearch();
+      search.showModal();
+      query.focus();
+    });
+    query.addEventListener('input', updateSearch);
+
+    document.querySelectorAll('.color-select').forEach(button => {
+      button.removeAttribute('aria-label');
+      button.setAttribute('aria-pressed', 'false');
+    });
+    const topics = [...document.querySelectorAll('main > [id]')];
+    const menu = document.querySelector('.docs-sidebar details');
+    const narrow = matchMedia('(max-width: 680px)');
+    function sizeMenu() {
+      menu.open = !narrow.matches;
+    }
+    sizeMenu();
+    narrow.addEventListener('change', sizeMenu);
+    const panel = document.querySelector('.token-preview');
+    const stage = panel.querySelector('.preview-stage');
+    let selectedButton;
+    function renderToken(button) {
+      selectedButton?.removeAttribute('data-preview');
+      if (selectedButton?.matches('.color-select')) selectedButton.setAttribute('aria-pressed', 'false');
+      selectedButton = button;
+      if (button.matches('.color-select')) button.setAttribute('aria-pressed', 'true');
+      button.dataset.preview = 'true';
+      const key = button.dataset.copy;
+      const value = 'var(' + key + ')';
+      const resolved = getComputedStyle(button).getPropertyValue(key).trim();
+      panel.querySelector('.preview-name').textContent = key;
+      panel.querySelector('.preview-value').textContent = resolved;
+      const sample = document.createElement('div');
+      sample.className = 'preview-sample';
+      sample.textContent = english ? 'View project →' : '查看项目 →';
+      stage.replaceChildren(sample);
+      if (key.startsWith('--color-')) {
+        const role = key.slice(8);
+        if (['canvas', 'surface', 'subtle', 'inverse', 'accent'].includes(role)) {
+          sample.style.background = value;
+          if (role === 'inverse' || role === 'accent') sample.style.color = 'white';
+        } else if (role === 'line') {
+          sample.style.borderBottom = '1px solid ' + value;
+        } else {
+          sample.style.color = value;
+          if (role.startsWith('nav-')) sample.textContent = role.slice(4).replace(/^./, c => c.toUpperCase());
+          if (role.startsWith('on-')) sample.style.background = 'var(--color-' + role.slice(3) + ')';
+        }
+      } else if (key.startsWith('--type-') || key.startsWith('--font-')) {
+        sample.classList.add('preview-text');
+        sample.textContent = key === '--type-display' ? 'Aa' : english ? 'Design research' : '设计研究';
+        if (key.startsWith('--type-')) sample.style.font = value;
+        else sample.style.fontFamily = value;
+      } else if (key.startsWith('--blur-')) {
+        sample.classList.add('preview-blur');
+        sample.textContent = 'Zhenli.';
+        sample.style.setProperty('--preview-blur', value);
+      } else if (key.startsWith('--space-') || key === '--layout-gap' || key === '--layout-gutter') {
+        sample.classList.add('preview-space');
+        sample.replaceChildren(document.createElement('span'), document.createElement('span'));
+        if (key === '--layout-gutter') sample.style.paddingInline = value;
+        else sample.style.gap = value;
+      } else if (key === '--layout-max' || key === '--layout-reading') {
+        sample.classList.add('preview-container');
+        const frame = document.createElement('div');
+        const label = document.createElement('span');
+        label.textContent = english ? 'Layout' : '布局';
+        frame.append(label);
+        frame.style.width = '100%';
+        frame.style.maxWidth = value;
+        sample.replaceChildren(frame);
+        // Scale the measured container to a 1440px reference viewport.
+        const bounds = document.createElement('div');
+        bounds.style.cssText = 'position:absolute;visibility:hidden;width:1440px';
+        bounds.style.maxWidth = value;
+        document.body.append(bounds);
+        frame.style.width = (100 * bounds.offsetWidth / 1440) + '%';
+        bounds.remove();
+        panel.querySelector('.preview-value').textContent += english ? ' · 1440px viewport' : ' · 1440px 视口';
+      } else if (key.startsWith('--radius-')) {
+        sample.style.borderRadius = value;
+        sample.style.background = 'var(--color-accent)';
+        sample.style.color = 'white';
+        if (key === '--radius-media') {
+          const image = new Image();
+          image.src = 'assets/figma/e3462.webp';
+          image.alt = 'Tate Date';
+          sample.style.padding = '0';
+          sample.replaceChildren(image);
+        }
+      } else if (key === '--focus-width') {
+        sample.style.outline = value + ' solid var(--color-accent)';
+        sample.style.outlineOffset = '4px';
+      } else if (key === '--control-min') {
+        sample.style.minHeight = value;
+        sample.style.paddingBlock = '0';
+      } else {
+        const replay = document.createElement('button');
+        replay.type = 'button';
+        replay.textContent = english ? 'Replay →' : '重播 →';
+        stage.replaceChildren(replay);
+        const play = () => {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          replay.animate([{transform:'translateX(-24px)'}, {transform:'translateX(0)'}], {
+            duration: key.startsWith('--duration-') ? parseFloat(resolved) : 600,
+            easing: key === '--ease-out' ? resolved : 'ease-out'
+          });
+        };
+        replay.addEventListener('click', play);
+        play();
+      }
+    }
+    tokens.forEach(button => {
+      for (const event of ['pointerenter', 'focus', 'click']) {
+        button.addEventListener(event, () => {
+          if (selectedButton !== button) renderToken(button);
+        });
+      }
+    });
+
+    function showTopic() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.id === 'main' && topics.some(topic => topic.hidden)) {
+        window.scrollTo(0, 0);
+        target.focus({ preventScroll: true });
+        return;
+      }
+      const active = target?.closest('main > [id]') || document.querySelector('#colors');
+      topics.forEach(topic => topic.hidden = topic !== active);
+      document.querySelectorAll('.docs-sidebar a').forEach(link => {
+        if (link.hash === '#' + active.id) {
+          link.setAttribute('aria-current', 'page');
+          link.closest('.nav-group').open = true;
+        }
+        else link.removeAttribute('aria-current');
+      });
+      document.title = active.querySelector('h1').textContent + ' · Design System | Zhenli Liu';
+      const selected = target?.matches('[data-copy]') ? target : active.querySelector('[data-copy]');
+      panel.hidden = !selected;
+      if (selected) renderToken(selected);
+      if (narrow.matches) menu.open = false;
+      if (target && active.contains(target) && target !== active) {
+        target.scrollIntoView();
+        if (target.matches('button')) target.focus({ preventScroll: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+    window.addEventListener('hashchange', showTopic);
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link?.hash && link.hash === location.hash) showTopic();
+    });
+    document.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (!search.open) openSearch.click();
+      }
+    });
+    showTopic();
+
+    const feedback = document.querySelector('#feedback');
+    let feedbackTimer;
+    async function copyText(text) {
+      clearTimeout(feedbackTimer);
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = english ? 'Copied ✓' : '已复制 ✓';
+      } catch {
+        feedback.textContent = (english ? 'Copy manually: ' : '请手动复制 ') + text;
+      }
+      feedbackTimer = setTimeout(() => feedback.textContent = '', 3000);
+    }
+    tokens.forEach(button => {
+      const control = button.parentElement.querySelector('.copy-token') || button;
+      control.title = english ? 'Copy token' : '复制变量';
+      control.addEventListener('click', () => copyText('var(' + button.dataset.copy + ')'));
+    });
+    document.querySelectorAll('main pre').forEach(block => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-box';
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.textContent = english ? 'Copy code' : '复制代码';
+      const cleanCode = block.cloneNode(true);
+      cleanCode.querySelectorAll('del').forEach(line => line.remove());
+      copy.addEventListener('click', () => copyText(cleanCode.textContent));
+      block.replaceWith(wrapper);
+      wrapper.append(copy, block);
+    });
+  </script>
+</body>
+</html>
