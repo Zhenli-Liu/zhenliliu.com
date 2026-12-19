@@ -156,15 +156,6 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
   background: inherit;
   pointer-events: none;
 }
-.home-page .header-divider { display: none; }
-@media (min-width: 900px) {
-  .home-page .site-nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    gap: 44px;
-  }
-}
 @media (max-width: 540px) {
   .home-page .site-nav { top: var(--header-height); }
   .home-page .header-right.menu-open .language { top: calc(var(--header-height) + 70px); }

@@ -1,0 +1,23 @@
+#type h1 { font: var(--type-title); }
+#type h2 { font: var(--type-heading-l); margin: var(--docs-section-gap) 0 var(--docs-title-gap); }
+#type .section-note { margin: 0 0 24px; }
+.type-case { padding-block: 24px 32px; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.type-case a { font: var(--type-meta); color: var(--color-secondary); text-underline-offset: 3px; }
+#type .type-case h3 { font: var(--type-heading-s); margin: 16px 0 12px; letter-spacing: var(--docs-tracking-heading); }
+.type-case p { font: var(--type-body-l); max-width: var(--docs-reading-en); margin: 0; text-wrap: pretty; }
+#type .row { grid-template-columns: minmax(0,1fr) minmax(152px,42%); }
+#type .sample { overflow-wrap: anywhere; }
+#type .value { display: block; font: var(--type-caption); }
+#type .copy { border-radius: 8px; }
+@media(max-width: 600px) {
+  #type .row { grid-template-columns: 1fr; gap: 4px; }
+  #type .copy { padding: 8px; }
+}
+
+.type-case p:lang(zh) { max-width: var(--docs-reading-zh); margin-top: var(--docs-paragraph-gap); }
+#type .sample:lang(en) { letter-spacing: -.015em; }
+#type .row { padding-block: 16px; }
+#type .value { font-variant-numeric: tabular-nums; margin-top: 4px; }
+#type .copy:hover { background: var(--color-surface); }
+
+#type .font-list { display: block; margin: -8px 0 24px; overflow-wrap: anywhere; }

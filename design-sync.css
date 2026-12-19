@@ -11,7 +11,6 @@
 .figure-canvas{position:absolute!important;width:432px!important;max-width:none!important;height:382px;left:50%;transform:translateX(-50%) scale(var(--figure-scale,1));transform-origin:top center}
 .figure-canvas .design-node{max-width:none}
 html[lang=en] .case-meta,html[lang=en] .hero-fields dt,html[lang=en] .contribution-label{color:#737373}
-.language-panel[lang=zh-CN] .design-node{font-family:MiSans,"Albert Sans",sans-serif!important}
 .language-label.zh,.language-alternative.zh{font-weight:380}
 .read-next{padding:26px 0 64px}
 .read-next .small-label{letter-spacing:0;font-weight:400}

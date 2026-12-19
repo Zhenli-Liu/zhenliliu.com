@@ -1,0 +1,155 @@
+/* Bridge the original portfolio templates to design-tokens.css. */
+html body.site-page.home-page, html body[data-case] {
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --secondary: var(--color-secondary);
+  --line: var(--color-line);
+  --blue: var(--color-accent);
+  --pink: var(--color-nav-interests);
+  --paper: var(--color-canvas);
+  --card: var(--color-surface);
+  --pad: var(--layout-gutter);
+  --ease: var(--ease-out);
+  font: var(--type-body);
+  color: var(--ink);
+  background: var(--paper);
+}
+body[data-case] { --paper: var(--color-surface); --paper-warm: var(--paper); }
+body[data-case] :is(.case-page,.publication-gallery) { background: var(--paper); }
+body :is(a,button):focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+body :is(.home-header,.editorial-header) nav a {
+  font: var(--type-nav);
+  min-height: var(--control-min);
+  display: flex;
+  align-items: center;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+body header :is(.language-trigger,.language-switch,.language-options button,.menu-button) {
+  font: var(--type-button);
+  min-height: var(--control-min);
+}
+body header nav a:nth-child(1):hover { color: var(--color-nav-works); }
+body header nav a:nth-child(2):hover { color: var(--color-nav-interests); }
+body header nav a:nth-child(3):hover { color: var(--color-nav-about); }
+
+.site-page.home-page main, .home-page .footer-inner, body[data-case] .case-page {
+  max-width: var(--layout-max);
+  margin-inline: auto;
+}
+.home-page .identity {
+  padding: var(--space-24) var(--layout-gutter);
+  gap: var(--space-16);
+  background: var(--color-surface);
+}
+.home-page .name { font: var(--type-display-xl); }
+.home-page .hero-intro { gap: var(--layout-gap); }
+.home-page .statement h2 { font: var(--type-display); color: var(--ink); }
+.home-page .about-link { font: var(--type-body); min-height: var(--control-min); }
+.home-page .hero-note { font: var(--type-meta); color: var(--muted); }
+.home-page .work-group { padding: var(--space-16) var(--layout-gutter); }
+.home-page .work-group + .work-group { padding-top: var(--space-8); }
+.home-page .work-group h2, .home-page .work-group + .work-group h2 { font: var(--type-heading-l); }
+.home-page .work-group > p {
+  font: var(--type-body);
+  color: var(--muted);
+  margin-top: var(--space-4);
+  max-width: var(--layout-reading);
+}
+.home-page .project-grid { gap: var(--space-12) var(--layout-gap); margin-top: var(--space-12); }
+.home-page .project-card {
+  background: var(--color-surface);
+  gap: var(--space-2);
+  transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.home-page .project-card, .home-page .project-card > img, .case-page :is(figure,.chapter) img {
+  border-radius: var(--radius-media);
+}
+.home-page .project-caption { padding: var(--space-4); gap: var(--space-2); }
+.home-page .project-caption h3 { font: var(--type-heading-s); }
+.home-page .project-caption time { font: var(--type-meta); color: var(--muted); }
+.home-page .brands { background: var(--color-subtle); padding: var(--space-12) var(--layout-gutter); }
+
+/* Both bilingual case templates use the same text roles. */
+body[data-case] .case-page { padding-top: var(--space-16); }
+body[data-case] .case-page.l2 { padding-top: calc(2 * var(--space-16)); }
+body[data-case] .refreshed-hero { padding-top: var(--space-16); }
+body[data-case] .case-page .reading-layout { gap: var(--layout-gap); margin-top: var(--space-16); }
+
+body[data-case] .l2-hero h1,
+body[data-case] .refreshed-hero .case-title,
+body[data-case] .refreshed-hero .case-title :is(div,p,span) { font: var(--type-title) !important; }
+body[data-case] .case-page .read-next h2 { font: var(--type-heading-l) !important; }
+body[data-case] .case-page :is(.read-next p,.role-evolution,.role-note,.toc a) { font: var(--type-body); }
+body[data-case] .case-page :is(.toc p,.small-label,.l2-field p:first-child) { font: var(--type-meta); }
+body[data-case] .case-page figcaption { font: var(--type-caption); color: var(--muted); margin-top: var(--space-2); }
+body[data-case] .case-page .toc a { min-height: var(--control-min); }
+body[data-case] .case-page .read-next p { max-width: var(--layout-reading); }
+body[data-case] .case-page .resource-link { color: var(--color-accent); }
+body[data-case] .case-page .role-note { color: var(--color-nav-interests); }
+
+html[lang] .home-page .home-footer, body[data-case] .case-colophon {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  font: var(--type-body);
+}
+.home-page .footer-inner, body[data-case] .case-colophon {
+  padding: var(--space-16) var(--layout-gutter);
+  gap: var(--space-12);
+}
+html[lang] body.home-page .footer-inner h2, body[data-case] .case-colophon h2 { font: var(--type-heading-l); }
+.home-page .footer-inner p, .home-page .footer-email, body[data-case] .case-colophon :is(.contact-copy,.contact-email,.signature,nav) {
+  font: var(--type-body);
+  color: var(--color-on-inverse);
+}
+body[data-case] .case-colophon .contact-columns { gap: var(--layout-gap); }
+@media (max-width: 799px) {
+  .home-page .identity { padding-block: var(--space-12); gap: var(--space-8); }
+  .home-page .statement { min-height: 0; gap: var(--space-6); }
+  .home-page .project-grid { gap: var(--space-6); margin-top: var(--space-8); }
+  body[data-case] .case-page .reading-layout { margin-top: var(--space-8); }
+}
+
+/* Case templates already reserve space for a fixed header. */
+body[data-case] .editorial-header.glass-header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-family: var(--font-body);
+}
+body[data-case] .editorial-header .nav-wrap { max-width: var(--layout-max); }
+body[data-case] .language-options, .home-page .language-options { border-radius: var(--radius-control); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body[data-case] .editorial-header.glass-header, .home-page .home-header { background: var(--paper); }
+}
+
+:lang(zh):is(.statement h2, .work-group h2, .project-caption h3, .case-title, .case-title *, .l2-hero h1, .footer-inner h2, .case-colophon h2, .chapter p) { letter-spacing: normal; }
+
+html:lang(zh) body[data-case] .case-page .language-panel p:not([style*="--type-"]) { font-weight: inherit; }
+
+body[data-case] .case-page [role="heading"][aria-level="2"] { font: var(--type-heading-l) !important; }
+body[data-case] .case-page :is(.case-title,.l2-hero h1,[role="heading"],.chapter p):lang(zh),
+.home-page :is(.statement h2,.work-group h2,.project-caption h3):lang(zh) {
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html:lang(zh) body[data-case], html:lang(zh) .home-page { letter-spacing: normal; }
+.home-page .statement { min-width: 0; }
+.home-page .statement h2 { overflow-wrap: anywhere; }
+.home-page .statement { height: auto; gap: var(--space-8); }
+.home-page .statement h2 { text-wrap: balance; }
+.home-page .statement h2 span[data-zh] { font-weight: inherit; }
+html:lang(zh) .home-page .work-group > p,
+html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
+/* Balance short final lines without inserting language-specific breaks. */
+.case-page :is(.case-title, .case-title p, .l2-hero h1, [role="heading"], [style*="--type-heading"]):lang(zh),
+.home-page :is(.hero-note p, .project-caption h3, .work-group h2) {
+  text-wrap: balance;
+}
+
+.l2-hero .title-phrase { display: inline-block; max-width: 100%; }

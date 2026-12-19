@@ -1,15 +1,14 @@
 @font-face {
-  font-family: "Albert Sans";
-  src: url("assets/albert-sans.ttf") format("truetype");
+  font-family: Inter;
+  src: url("assets/inter-variable.ttf") format("truetype");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: MiSans;
-  src: url("assets/misans.ttf") format("truetype");
-  font-weight: 150 700;
+  font-family: "Albert Sans";
+  src: url("assets/albert-sans.ttf") format("truetype");
+  font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 :root {
   --color-canvas: #ffffff;
@@ -28,13 +27,18 @@
   --color-on-accent: var(--color-canvas);
   --color-inverse: var(--color-ink);
   --color-on-inverse: var(--color-canvas);
-  --font-body: "Albert Sans", MiSans, "PingFang SC", sans-serif;
   --font-code: ui-monospace, monospace;
-  --type-display: 500 clamp(2.75rem, 8vw, 6rem)/1 var(--font-body);
-  --type-title: 500 clamp(2rem, 4.5vw, 4rem)/1.15 var(--font-body);
-  --type-heading: 500 clamp(1.5rem, 2.5vw, 2rem)/1.25 var(--font-body);
-  --type-body: 400 1rem/1.65 var(--font-body);
-  --type-meta: 400 .875rem/1.5 var(--font-body);
+  --font-body: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-heading: var(--font-body);
+  --font-brand: "Albert Sans", var(--font-body);
+  /* Linear interpolation between 390px and 1440px. */
+  --type-display: 600 clamp(44px, calc(44px + (100vw - 390px) * 36 / 1050), 80px)/1.1 var(--font-heading);
+  --type-title: 600 clamp(36px, calc(36px + (100vw - 390px) * 20 / 1050), 56px)/1.2 var(--font-heading);
+  --type-heading-l: 600 clamp(28px, calc(28px + (100vw - 390px) * 12 / 1050), 40px)/1.25 var(--font-heading);
+  --type-heading-s: 600 clamp(20px, calc(20px + (100vw - 390px) * 4 / 1050), 24px)/1.35 var(--font-heading);
+  --type-body-l: 400 clamp(18px, calc(18px + (100vw - 390px) * 2 / 1050), 20px)/1.6 var(--font-body);
+  --type-body: 400 16px/1.65 var(--font-body);
+  --type-caption: 400 clamp(12px, calc(12px + (100vw - 390px) * 1 / 1050), 13px)/1.5 var(--font-body);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -69,4 +73,51 @@
     --duration-fast: 0ms;
     --duration-normal: 0ms;
   }
+}
+
+/* Recompute roles at language boundaries, including bilingual specimens. */
+:root, [lang|="en"] {
+  --type-display-xl: 500 clamp(76px, 12vw, 172px)/1.1 var(--font-brand);
+  --type-heading: 500 clamp(24px, 2.5vw, 32px)/1.3 var(--font-heading);
+  --type-meta: 400 14px/1.5 var(--font-body);
+  --type-nav: 400 16px/1.5 var(--font-body);
+  --type-button: 500 14px/1.5 var(--font-body);
+}
+[lang|="zh"] {
+  --type-display-xl: 400 clamp(76px, 12vw, 172px)/1.16 var(--font-brand);
+  --type-heading: 420 clamp(24px, 2.5vw, 32px)/1.4 var(--font-heading);
+  --type-meta: 350 14px/1.65 var(--font-body);
+  --type-nav: 380 16px/1.5 var(--font-body);
+  --type-button: 400 14px/1.5 var(--font-body);
+}
+
+/* Documentation layout. The page and its gutters share the 1280px limit. */
+:root {
+  --docs-gutter: clamp(20px, 4vw, 64px);
+  --docs-gap: 3vw;
+  --docs-nav: 172px;
+  --docs-preview: clamp(224px, 22vw, 320px);
+  --docs-top: var(--space-12);
+  --docs-bottom: 72px;
+  --docs-section-gap: 40px;
+  --docs-title-gap: var(--space-4);
+  --docs-reading-en: 60ch;
+  --docs-reading-zh: 32em;
+  --docs-paragraph-gap: 20px;
+  --docs-tracking-title: -.035em;
+  --docs-tracking-heading: -.025em;
+  --docs-code: 14px/1.6 var(--font-code);
+}
+[lang|="zh"] {
+  --docs-tracking-title: normal;
+  --docs-tracking-heading: normal;
+}
+@media (max-width: 1150px) {
+  :root { --docs-nav: 148px; --docs-preview: 220px; --docs-gap: var(--space-6); }
+}
+@media (max-width: 920px) {
+  :root { --docs-nav: 146px; --docs-preview: 0px; }
+}
+@media (max-width: 680px) {
+  :root { --docs-nav: 0px; --docs-top: 28px; }
 }

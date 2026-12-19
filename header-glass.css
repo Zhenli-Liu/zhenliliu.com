@@ -7,7 +7,7 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border: 0;
-  font-family: 'Albert Sans', MiSans, sans-serif;
+  font-family: var(--font-body);
 }
 .glass-header > :last-child {
   position: relative;
@@ -38,17 +38,17 @@
   backdrop-filter: blur(var(--radius));
 }
 .header-blur > :first-child {
-  --radius: 64px;
+  --radius: var(--blur-layer-1);
   --band: linear-gradient(black 25%, transparent 37.5%);
 }
-.header-blur > :nth-child(2) { --radius: 32px; --start: 25%; }
-.header-blur > :nth-child(3) { --radius: 16px; --start: 37.5%; }
-.header-blur > :nth-child(4) { --radius: 8px; --start: 50%; }
-.header-blur > :nth-child(5) { --radius: 4px; --start: 62.5%; }
-.header-blur > :nth-child(6) { --radius: 2px; --start: 75%; }
-.header-blur > :nth-child(7) { --radius: 1px; --start: 87.5%; }
+.header-blur > :nth-child(2) { --radius: var(--blur-layer-2); --start: 25%; }
+.header-blur > :nth-child(3) { --radius: var(--blur-layer-3); --start: 37.5%; }
+.header-blur > :nth-child(4) { --radius: var(--blur-layer-4); --start: 50%; }
+.header-blur > :nth-child(5) { --radius: var(--blur-layer-5); --start: 62.5%; }
+.header-blur > :nth-child(6) { --radius: var(--blur-layer-6); --start: 75%; }
+.header-blur > :nth-child(7) { --radius: var(--blur-layer-7); --start: 87.5%; }
 .header-blur > :last-child {
-  --radius: .5px;
+  --radius: var(--blur-layer-8);
   --band: linear-gradient(transparent 87.5%, black);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -64,7 +64,7 @@
   min-height: 44px;
   padding-inline: 16px 7px;
   white-space: nowrap;
-  font: 300 15px/22px 'Albert Sans', MiSans, sans-serif;
+  font: 300 15px/22px var(--font-body);
 }
 .home-header .design-system-link::before {
   content: "";
@@ -100,3 +100,5 @@
 @media (min-width: 541px) and (max-width: 600px) {
   .home-page .header-right, .home-page .site-nav { gap: 10px; }
 }
+
+.glass-header :is(nav a, button, .language-switch) { font-family: var(--font-body); }

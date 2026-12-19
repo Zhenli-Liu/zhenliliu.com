@@ -10,7 +10,6 @@
 html[lang=zh-CN] .case-page>.reading-layout{grid-template-columns:204px minmax(0,1fr);gap:64px}
 .case-page>.read-next{margin:64px var(--pad) 0 calc(var(--pad) + 244px);padding-bottom:64px}
 html[lang=zh-CN] .case-page>.read-next{margin-left:calc(var(--pad) + 268px)}
-.refreshed-hero .language-panel[lang=zh-CN] .design-node,.case-page .language-panel[lang=zh-CN] .design-node{font-family:'Albert Sans',MiSans,sans-serif!important}
 .full-bleed-art{margin-top:0;overflow:hidden}
 .full-bleed-art img{display:block;width:100%;height:100%;object-fit:cover}
 .refreshed-hero .contribution-design-row{width:100%!important;flex:none!important;display:flex;flex-direction:row!important}
