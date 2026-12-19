@@ -86,8 +86,20 @@ body[data-case="segway"].over-index .design-system-link::before { background-col
 .j-record:hover .j-arrow { transform:translate(2px,-2px) }
 .journal .chapter blockquote { margin:var(--space-6) 0; padding-inline-start:var(--space-4); border-left:2px solid var(--accent) }
 .journal cite { display:block; font:var(--type-caption); color:var(--color-muted); margin-top:var(--space-3); letter-spacing:0 }
-html:has(.j-reader[open]) { overflow:hidden }
-.j-reader { margin:auto; width:min(1220px,96vw); height:94dvh; max-width:none; max-height:none; border:0; border-radius:var(--radius-control); padding:0; overflow:hidden; background:var(--color-canvas); color:var(--ink) }
+:root:has(.j-reader[open]) { overflow:hidden; scrollbar-gutter:auto }
+.j-reader {
+  margin:auto;
+  width:min(1220px,96vw);
+  height:94dvh;
+  max-width:none;
+  max-height:none;
+  border:0;
+  border-radius:var(--radius-featured-card);
+  padding:0;
+  overflow:hidden;
+  background:var(--color-canvas);
+  color:var(--ink);
+}
 .j-reader[open] { display:flex;flex-direction:column }
 .j-reader::backdrop { background:#09091199; backdrop-filter:blur(6px) }
 .j-toolbar {
@@ -96,8 +108,7 @@ html:has(.j-reader[open]) { overflow:hidden }
   align-items:center;
   justify-content:space-between;
   gap:var(--space-2);
-  padding:1px var(--space-5);
-  background:var(--color-surface);
+  padding:6px var(--space-3) 6px var(--space-6);
   border-bottom:1px solid var(--color-line);
 }
 .j-toolbar strong {
@@ -107,34 +118,20 @@ html:has(.j-reader[open]) { overflow:hidden }
   font:600 15px/1.2 var(--font-brand);
 }
 .j-toolbar strong img { border-radius:50% }
-.j-toolbar strong span { border-inline-start:1px solid #c9c9ce; padding-inline-start:var(--space-3) }
 .j-toolbar button {
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-height:var(--control-min);
-  padding-inline:12px 6px;
-  font:400 14px/1.3 var(--font-body);
-  white-space:nowrap;
+  display:grid;
+  place-items:center;
+  width:var(--control-min);
+  height:var(--control-min);
+  border-radius:50%;
+  transition:color var(--duration-fast);
 }
-.j-toolbar button::before {
-  content:"";
-  position:absolute;
-  inset:6px 0;
-  z-index:-1;
-  border:1px solid rgb(0 0 0 / 14%);
-  background:var(--color-canvas);
-  border-radius:9px;
-}
-.j-toolbar svg { border-radius:50%; background:#d6d7da; transition:background-color var(--motion-header),color var(--motion-header) }
-.j-toolbar button:is(:hover,:focus-visible) svg { background:var(--accent); color:var(--color-on-accent) }
-.journal .j-toolbar button:focus-visible { outline-offset:-2px; border-radius:10px }
+.j-toolbar button:is(:hover,:focus-visible) { color:var(--accent) }
+.journal .j-toolbar button:focus-visible { outline-offset:-3px }
 .j-reader iframe { flex:1; border:none; width:100%; min-height:0 }
 @media(max-width:699px){
- .j-reader { width:100vw; height:100dvh; border-radius:0 }
- .j-toolbar { padding-inline:var(--space-3) }
+ .j-reader { width:calc(100vw - var(--space-4)); height:calc(100dvh - var(--space-4)) }
+ .j-toolbar { padding:var(--space-1) var(--space-2) var(--space-1) var(--space-5) }
 }
 @container case-body (max-width:520px) {
  .journal .j-record { grid-template-columns:64px 1fr auto;gap:12px }
@@ -222,12 +219,43 @@ html:has(.j-reader[open]) { overflow:hidden }
 .j-forms button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
 .j-forms button[aria-pressed=true]::before { content:""; width:9px; height:9px; border-radius:50%; background:currentColor; position:absolute; top:8px; right:8px }
 .j-forms img { width:100%; height:auto; display:block; max-height:145px; object-fit:contain }
-.j-counts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:16px 0; gap:8px }
-.j-counts > div { display:flex; flex-wrap:wrap; gap:1.2cqw; align-items:center; background:#fff; padding:2cqw }
-.j-counts strong { flex:0 0 100%; font:500 14px/1.6 var(--font-code) }
-.j-counts i { width:3.35cqw; aspect-ratio:1; border-radius:50%; background:#adb1bc }
-.j-counts .both { background:var(--accent) }
-.j-counts .none { background:none; border:1px dashed var(--rule) }
+.j-choice { scroll-margin-top:100px }
+.j-choice .j-comparison summary {
+  flex-wrap:wrap; align-items:center; gap:var(--space-1) var(--space-2);
+  padding:var(--space-4) 0; margin-top:var(--space-4); font:var(--type-body); font-weight:600;
+}
+.j-comparison summary span:last-child { margin-left:auto; font:var(--type-caption); color:var(--color-secondary) }
+.j-comparison summary::after {
+  content:""; width:8px; height:8px; flex:none; margin:0 4px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.j-comparison[open] summary::after { transform:rotate(225deg) }
+.j-counts { padding:var(--space-2) var(--space-4); background:var(--paper) }
+.j-count {
+  display:grid; align-items:center; gap:clamp(6px,2cqw,20px);
+  grid-template-columns:clamp(46px,12cqw,96px) 4.6em minmax(0,1fr) 3em;
+  font:500 15px/1.4 var(--font-body); font-variant-numeric:tabular-nums;
+}
+.j-count img { display:block; width:100%; height:auto }
+.j-count [data-count] { text-align:right; white-space:nowrap }
+.j-track-count { background:var(--color-surface) }
+.j-track-count::before { content:""; display:block; height:10px; width:var(--share); background:#a3a5b1 }
+.j-count.is-pick { color:var(--accent); font-weight:600 }
+.j-count.is-pick .j-track-count::before { background:currentColor }
+.j-count.is-pick img + span { white-space:nowrap }
+.j-count.is-pick img + span::after { content:" ✓" }
+.j-choice .j-observation { max-width:none; margin-top:var(--space-4) }
+.j-choice .j-reverse {
+  display:inline-flex; align-items:center; gap:var(--space-2); margin-top:var(--space-1);
+  color:var(--accent); font:500 15px/1.4 var(--font-body);
+}
+.j-reverse:active { opacity:.65 }
+@container (max-width:420px) {
+  .j-comparison summary [data-question] { flex-basis:100% }
+  .j-comparison summary span:last-child { margin:0 auto 0 0 }
+  .j-counts { padding:var(--space-2) var(--space-3) }
+  .j-count { min-height:44px; font-size:13px; grid-template-columns:46px 4.6em minmax(0,1fr) 2.5em }
+}
 .j-schedule { background:white; padding:16px 3% 24px; margin-top:22px; font:500 14px/1.4 var(--font-body) }
 .j-schedule > div { display:grid; align-items:center; grid-template-columns:max(22%,78px) auto }
 .j-track { position:relative; background:repeating-linear-gradient(to right,#e4e4ea 0 1px,transparent 1px 10%); padding:8px 0 }

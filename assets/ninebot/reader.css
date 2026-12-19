@@ -93,3 +93,92 @@
 @media screen and (max-width:335px) {
   body main > article[id] > .archive-hero h1:lang(zh) { font-size:10.8vw }
 }
+
+/* Process materials sit beside the decision they illustrate. */
+main > article:target .process-board {
+  margin:var(--space-6) 0 var(--space-8);
+  container-type:inline-size;
+}
+.process-board:empty, .board-viewer [hidden] { display:none }
+.process-board > img[data-reviewed] { display:block; width:100%; height:auto }
+main > article:target .process-board figcaption {
+  font:var(--type-meta); color:var(--color-secondary); margin:var(--space-2) 0 0;
+  text-align:left; overflow-wrap:anywhere;
+}
+.process-board button, .board-viewer button {
+  margin:0; padding:0; border:0; background:transparent; color:var(--color-ink);
+  font:var(--type-body); border-radius:0; cursor:pointer;
+}
+.process-board .board-open {
+  display:block; width:100%; position:relative; background:var(--color-surface);
+  cursor:zoom-in; border:1px solid var(--color-line);
+}
+.board-open img {
+  display:block; width:100%; height:auto; max-height:max(48cqw,62dvh);
+  object-fit:contain;
+}
+@media (max-width:599px) {
+  .board-workflow img { margin:auto; width:min(100%,360px); max-height:none }
+}
+.board-open::after {
+  content:'⤢'; position:absolute; right:8px; bottom:8px; background:rgb(255 255 255 / .94);
+  border-radius:50%; width:32px; line-height:32px; color:var(--color-ink); font-size:20px;
+}
+.board-open:hover::after { color:var(--color-accent) }
+.board-strip { display:flex; gap:var(--space-2); margin-top:var(--space-3); flex-wrap:wrap }
+.board-strip button { width:clamp(46px,16cqw,104px); border:2px solid transparent; padding:2px; min-height:44px }
+.board-strip button[aria-pressed=true] { border-color:var(--color-accent) }
+.board-strip button:hover { background:var(--color-surface) }
+.board-strip img { display:block; width:100%; aspect-ratio:1.6; object-fit:contain }
+@container (max-width:340px) {
+  .board-strip { gap:4px }
+  .board-strip button { width:calc(20% - 4px) }
+}
+html:has(.board-viewer[open]) { overflow:hidden }
+dialog.board-viewer {
+  width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0;
+  background:var(--color-canvas); color:var(--color-ink); border:0; border-radius:0;
+}
+.board-viewer[open] { display:flex; flex-direction:column }
+.board-tools, .board-pages { display:flex; align-items:center; gap:8px; padding:4px 12px; flex:none }
+.board-tools { border-bottom:1px solid var(--color-line) }
+.board-tools #board-name { font:var(--type-meta); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.board-pages { justify-content:center; font:var(--type-meta); font-variant-numeric:tabular-nums }
+.board-viewer button { min-width:44px; min-height:44px; font-size:22px }
+.board-viewer button:is([data-close],[data-zoom]) {
+  font:var(--type-meta); color:var(--color-accent); white-space:nowrap; flex:none;
+}
+.board-viewer button:hover { color:var(--color-accent); background:var(--color-surface) }
+.board-scroll { overflow:auto; flex:1; display:flex; overscroll-behavior:contain; background:var(--color-surface) }
+.board-scroll img { margin:auto; flex:none; width:auto; height:auto; max-height:100%; max-width:100%; cursor:zoom-in }
+.enlarged .board-scroll img { max-height:none; max-width:none; min-width:150%; cursor:zoom-out }
+
+/* Public examples use the same fictional products as the journal. */
+.method-visual { padding:clamp(12px,3cqw,28px); background:var(--color-surface) }
+.method-grid, .compare-line { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; text-align:center }
+.method-grid.pairs { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.method-grid > div { background:white; padding:8px 0 14px; font:var(--type-meta) }
+.method-grid img { display:block; width:100%; max-height:180px; object-fit:contain; margin-bottom:6px }
+.compare-line { margin-top:8px; font:var(--type-meta); color:var(--color-accent) }
+.method-visual .method-steps {
+  list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr);
+  gap:var(--space-4); counter-reset:stage;
+}
+.method-visual .method-steps li { margin:0; border-top:2px solid var(--color-accent); padding:12px 0; counter-increment:stage }
+.method-steps li::before { content:counter(stage, decimal-leading-zero); color:var(--color-accent); font:var(--type-meta) }
+.method-steps b { display:block; margin:8px 0 }
+.method-steps span { font:var(--type-meta); color:var(--color-secondary) }
+@container (max-width:500px) {
+  .method-visual .method-steps { grid-template-columns:1fr; gap:4px }
+  .method-steps li::before { float:left; margin-right:12px }
+  .method-steps b { margin:0 0 4px }
+}
+.format-demo { display:flex; gap:3%; align-items:end; justify-content:center }
+.format-demo i {
+  width:20%; aspect-ratio:3/4; position:relative;
+  background:radial-gradient(circle at 70% 75%,#02feb3 0 23%,transparent 24%),var(--color-accent);
+}
+.format-demo i:nth-child(2) { aspect-ratio:1 }
+.format-demo i:nth-child(3) { aspect-ratio:16/9; width:30% }
+.format-demo i:last-child { aspect-ratio:9/16; width:16% }
+.format-demo i::before { content:''; position:absolute; inset:10% 35% auto 10%; height:9%; background:#fff }

@@ -11,6 +11,7 @@ html body.site-page:is(.home-page,.about-page,.interest-page), html body[data-ca
   --pink: var(--color-nav-interests);
   --paper: var(--color-canvas);
   --card: var(--color-surface);
+  --radius-featured-card: clamp(14px, 2vw, 24px);
   --pad: var(--layout-gutter);
   --ease: var(--ease-out);
   font: var(--type-body);
@@ -280,7 +281,7 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
   overflow: hidden;
   background: #16161a;
   color: #fff;
-  border-radius: clamp(14px,2vw,24px);
+  border-radius: var(--radius-featured-card);
 }
 .home-page .featured-project .project-card:focus-visible { outline-offset: -4px; }
 .home-page .featured-project .project-card > img {

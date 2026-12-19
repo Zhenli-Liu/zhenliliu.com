@@ -14,6 +14,7 @@ PUBLIC = (
     'assets/ninebot/practices.html', 'assets/ninebot/reader.css',
     'assets/ninebot/ninebot-theme.css', 'assets/ninebot/dclogo.svg',
     'assets/ninebot/fonts/*.woff', 'assets/ninebot/images/covers/*.webp',
+    'assets/ninebot/images/reviewed/*.jpeg', 'assets/ninebot/images/reviewed/*.webp',
     'assets/ninebot/images/design-lab-highlights.jpg', 'assets/ninebot/studies/*.svg',
 )
 

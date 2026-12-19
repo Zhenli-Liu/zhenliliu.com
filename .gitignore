@@ -42,3 +42,4 @@ dist/
 /assets/ninebot/images/*
 !/assets/ninebot/images/design-lab-highlights.jpg
 !/assets/ninebot/images/covers/
+!/assets/ninebot/images/reviewed/

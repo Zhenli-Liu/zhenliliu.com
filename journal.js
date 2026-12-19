@@ -70,17 +70,79 @@
     showPane('.j-map', index)
   })
 
-  // The two rows have different orders. Compare form families, never score a preference.
+  // One simulated sample. Each headset row and each bike column totals ten.
+  const examples = [
+    { counts:[1,3,6], zh:'圆润的曲线', en:'soft curves' },
+    { counts:[7,1,2], zh:'分明的折角', en:'sharp angles' },
+    { counts:[2,6,2], zh:'纤细的线条', en:'slender lines' }
+  ]
   const picks = []
-  journal.querySelectorAll('.j-forms').forEach((row, group) => {
+  let firstGroup
+  const choices = journal.querySelectorAll('.j-forms')
+  const comparison = journal.querySelector('.j-comparison')
+  const rows = comparison.querySelectorAll('.j-count')
+  function bilingual(node, zh, en) {
+    node.dataset.zh = zh
+    node.dataset.en = en
+    node.textContent = node.dataset[lang()]
+  }
+  function compareChoices() {
+    const [headset, bike] = picks
+    const bikeFirst = firstGroup === 1
+    const counts = bikeFirst ? examples.map(item => item.counts[bike]) : examples[headset].counts
+    const selected = bikeFirst ? headset : bike
+    const most = counts.indexOf(Math.max(...counts))
+    const feature = examples[bikeFirst ? most : headset]
+    const images = choices[1 - firstGroup].querySelectorAll('img')
+    const label = 'ABC'[headset]
+    const same = counts[selected]
+    bilingual(comparison.querySelector('[data-question]'),
+      bikeFirst ? `选 ${bike + 1} 号车的人更喜欢哪款耳机？` : `选耳机 ${label} 的人会选哪辆车？`,
+      bikeFirst ? `Which headphones did people who chose bike ${bike + 1} prefer?` : `Which bike did people who chose ${label} pick?`)
+    rows.forEach((row, i) => {
+      const count = counts[i]
+      row.querySelector('img').src = images[i].getAttribute('src')
+      bilingual(row.querySelector('img + span'),
+        bikeFirst ? `耳机 ${'ABC'[i]}` : `${i + 1} 号车`,
+        bikeFirst ? 'ABC'[i] : `Bike ${i + 1}`)
+      row.classList.toggle('is-pick', i === selected)
+      row.style.setProperty('--share', count * 10 + '%')
+      bilingual(row.querySelector('[data-count]'), count + ' 人', String(count))
+    })
+    const zhPick = bikeFirst ? `耳机 ${label}` : `${bike + 1} 号车`
+    const enPick = bikeFirst ? `headphones ${label}` : `bike ${bike + 1}`
+    const zh = `10 人里，${same} 人和你一样选了${bikeFirst ? '' : ' '}${zhPick}。`
+    const en = `${same} out of 10 picked ${enPick}, just like you. `
+    const match = most === selected
+    bilingual(comparison.querySelector('.j-observation'),
+      zh + (match
+        ? `耳机和车架都有${feature.zh}。你挑它们时，也留意到了这一点吗？`
+        : bikeFirst
+          ? `更多人选了耳机 ${'ABC'[most]}，它和车架都有${feature.zh}。耳机 ${label} 的哪个细节打动了你？`
+          : `更多人选了 ${most + 1} 号车，它和耳机都有${feature.zh}。你看中的是 ${bike + 1} 号车的哪个细节？`),
+      en + (match
+        ? `The headphones and frame share the same ${feature.en}. Did that catch your eye too?`
+        : bikeFirst
+          ? `Most picked headphones ${'ABC'[most]}, which share the ${feature.en} of the frame. What drew you to ${enPick}?`
+          : `Most chose bike ${most + 1}, which shares the ${feature.en} of the headphones. What drew you to ${enPick}?`))
+    comparison.hidden = false
+    comparison.open = true
+  }
+  comparison.querySelector('.j-reverse').addEventListener('click', () => {
+    firstGroup = 1 - firstGroup
+    compareChoices()
+  })
+  choices.forEach((row, group) => {
     const buttons = row.querySelectorAll('button')
     buttons.forEach((button, index) => button.addEventListener('click', () => {
+      firstGroup ??= group
       picks[group] = index
       buttons.forEach(other => other.setAttribute('aria-pressed', String(button === other)))
       const [headset, bike] = picks
-      const family = [1, 2, 0][bike]
-      if (headset == null || bike == null) showPane('.j-answer', group + 1)
-      else showPane('.j-answer', headset === family ? headset + 3 : 6)
+      const complete = headset != null && bike != null
+      journal.querySelector('.j-answer').hidden = complete
+      if (complete) compareChoices()
+      else showPane('.j-answer', group + 1)
     }))
   })
 
