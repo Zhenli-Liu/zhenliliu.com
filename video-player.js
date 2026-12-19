@@ -136,6 +136,8 @@
       labels()
       reveal()
     })
+    // Give viewers the full control timeout after the first frame arrives.
+    video.addEventListener('playing', reveal)
     video.addEventListener('pause', () => {
       cancelAnimationFrame(frame)
       progress()
@@ -148,7 +150,9 @@
     video.addEventListener('error', nativeFallback)
     player.addEventListener('fullscreenchange', () => { labels(); reveal() })
     player.addEventListener('pointermove', reveal)
-    player.addEventListener('pointerleave', () => {
+    player.addEventListener('pointerleave', event => {
+      // Touch and pen can leave on release, before the button receives its click.
+      if (event.pointerType !== 'mouse') return
       if (!video.paused && !seek.matches(':active')) player.classList.add('film-idle')
     })
     player.addEventListener('focusin', reveal)
