@@ -29,13 +29,7 @@
     try { localStorage.setItem('segway-language', lang); } catch {}
     const current = new URL(location.href); current.searchParams.set('lang', lang);
     history.replaceState(null, '', current);
-    // Carry the choice across local pages, including when storage is unavailable.
-    document.querySelectorAll('a[href]').forEach(link => {
-      const url = new URL(link.getAttribute('href'), location.href);
-      if (url.origin === location.origin && !link.getAttribute('href').startsWith('#')) {
-        url.searchParams.set('lang', lang); link.href = url.pathname + url.search + url.hash;
-      }
-    });
+    syncPortfolioLinks(lang);
     closeLanguage();
   }
   trigger.addEventListener('click', () => {
@@ -53,6 +47,7 @@
     menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     closeLanguage();
   });
+  matchMedia('(max-width: 640px)').addEventListener('change', closeMenu);
   nav.addEventListener('click', closeMenu);
   document.addEventListener('click', event => {
     if (!event.target.closest('.language')) closeLanguage();
@@ -63,7 +58,7 @@
     if (options && !options.hidden) { closeLanguage(); trigger.focus(); }
     else if (nav.classList.contains('open')) { closeMenu(); menu.focus(); }
   });
-  matchMedia($('.home-page') ? '(max-width:640px)' : '(max-width:540px)').addEventListener('change', closeMenu);
+  matchMedia('(max-width:640px)').addEventListener('change', closeMenu);
   const currentPage = location.pathname.split('/').pop();
   nav.querySelectorAll('a').forEach(link => {
     if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');

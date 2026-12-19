@@ -1,0 +1,20 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="539.5" cy="542" rx="166.5" ry="168" fill="#0AFEB2" fill-opacity=".72" filter="url(#rim)"/>
+  <ellipse cx="544" cy="550" rx="132" ry="123" fill="#0AFEB2" fill-opacity=".95" filter="url(#core)"/>
+  <ellipse cx="540" cy="540" rx="78" ry="71.5" fill="#2500FD" fill-opacity=".85" filter="url(#blue)"/>
+  <ellipse cx="603" cy="485.5" rx="53" ry="40.5" fill="#161618" fill-opacity=".34" filter="url(#shadow)"/>
+  <defs>
+    <filter id="rim" x="326" y="327" width="427" height="430" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="23.5"/>
+    </filter>
+    <filter id="core" x="345" y="360" width="398" height="380" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="33.5"/>
+    </filter>
+    <filter id="blue" x="399" y="405.5" width="282" height="269" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="31.5"/>
+    </filter>
+    <filter id="shadow" x="488" y="383" width="230" height="205" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="31"/>
+    </filter>
+  </defs>
+</svg>

@@ -1,0 +1,95 @@
+/* The enclosing dialog already supplies the header and the return action. */
+@media screen {
+  html { scroll-padding-top:var(--space-4) }
+  body main:has(>article:target) {
+    display:grid;
+    grid-template-columns:repeat(var(--case-columns),minmax(0,1fr));
+    gap:var(--case-column-gap);
+    max-width:var(--layout-max);
+    padding:var(--space-8) var(--layout-gutter) var(--space-16);
+  }
+  body main > article[id]:target {
+    grid-area:1 / span var(--case-content-span);
+    min-width:0;
+    scroll-margin-top:var(--space-16);
+    padding-bottom:0;
+    color:var(--color-ink);
+  }
+  body main:has(>article:target) > .project-toc {
+    grid-area:1 / 1 / auto / span var(--case-sidebar-span);
+    display:block;
+    position:sticky;
+    inset:var(--space-4) auto auto;
+    margin:0;
+    max-height:calc(100dvh - var(--space-8));
+    overflow:auto;
+  }
+  body .project-toc details, body .project-toc details[open], body .project-toc .toc-list {
+    margin:0;
+    max-width:none;
+    max-height:none;
+    padding:0;
+    border:0;
+    box-shadow:none;
+  }
+  body .project-toc details summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:var(--control-min);
+    cursor:pointer;
+    list-style:none;
+    font:600 16px/1.35 var(--font-body);
+    color:var(--color-ink);
+    margin-bottom:var(--space-2);
+  }
+  .project-toc summary::-webkit-details-marker { display:none }
+  .project-toc summary::after {
+    content:"";
+    width:7px;
+    height:7px;
+    margin-inline-end:var(--space-3);
+    border:solid currentColor;
+    border-width:0 1px 1px 0;
+    rotate:-45deg;
+  }
+  .project-toc [open] summary::after { rotate:45deg }
+  body .project-toc .toc-list button {
+    font:var(--type-body);
+    padding:var(--space-2) var(--space-3);
+    min-height:var(--control-min);
+    margin:0 0 var(--space-1);
+    border-radius:0 var(--space-2) var(--space-2) 0;
+    border-left:1px solid transparent;
+    overflow-wrap:anywhere;
+  }
+  body .project-toc .toc-list button[aria-current] {
+    color:var(--color-accent);
+    background:var(--color-surface);
+    border-left-color:currentColor;
+    font-weight:600;
+  }
+  body .project-toc :is(summary,button):focus-visible { outline-offset:-2px }
+  body main > article[id] > .archive-hero {
+    grid-template-columns:minmax(0,1fr) 3fr;
+    align-items:start;
+    min-height:0;
+    padding:0 0 var(--space-8);
+    background:var(--color-canvas);
+    gap:var(--case-column-gap);
+    border-bottom:1px solid var(--color-line);
+  }
+  body .archive-hero .case-cover { grid-area:1 / 1; width:100% }
+  body main > article[id] > .archive-hero h1 { font:var(--type-title); margin:0 0 var(--space-4) }
+  body main > article:target .story-lead { font:var(--case-type-summary); color:var(--color-ink) }
+  body main > article:target > h2 { font:var(--case-type-chapter); letter-spacing:-.035em }
+}
+@media screen and (max-width:699px) {
+  body main:has(>article:target) { display:block; padding-top:var(--space-2) }
+  body main:has(>article:target) > .project-toc { position:static; max-height:none; margin-bottom:var(--space-4); border-bottom:1px solid var(--color-line) }
+  body main > article[id] > .archive-hero { grid-template-columns:1fr }
+  body .archive-hero .case-cover { grid-area:auto; width:min(40%,10rem); justify-self:start }
+}
+@media screen and (max-width:335px) {
+  body main > article[id] > .archive-hero h1:lang(zh) { font-size:10.8vw }
+}

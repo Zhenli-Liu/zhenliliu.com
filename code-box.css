@@ -1,0 +1,57 @@
+.code-box {
+  margin-top: 20px;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 24px;
+  background: #f7f8fa;
+  color: #343740;
+}
+
+.code-box button, #halo-lab .code-box button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 4px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.code-box button::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='8' y='8' width='13' height='13' rx='2.5'/%3E%3Cpath d='M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.code-box button[data-copied]::before {
+  mask-image: none;
+  width: 16px;
+  height: 9px;
+  box-sizing: border-box;
+  background: none;
+  border: solid #08754d;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.code-box button:is(:hover,:focus-visible), #halo-lab .code-box button:is(:hover,:focus-visible) {
+  background: #e9ebef;
+}
+.code-box pre, .code-box code {
+  background: transparent;
+  font: var(--docs-code, 14px/1.6 ui-monospace, monospace);
+  padding: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.syntax-selector { color: #853398; }
+.syntax-property { color: #805200; }
+.syntax-token { color: #076635; }
+.code-box del, .code-box ins { text-decoration: none; }
+.code-box del { color: #961527; background: #ffe9eb; }
+.code-box ins { color: #116631; background: #d9fbe2; }
+.code-box del::before { content: "−"; }
+.code-box ins::before { content: "+"; }

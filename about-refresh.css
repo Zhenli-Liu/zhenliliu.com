@@ -1,13 +1,23 @@
 .about-page {
   --about-inset: clamp(24px, 9vw, 120px);
-  --about-date: min(28vw, 320px);
+  --about-date: clamp(110px, 26vw, 320px);
   --pad: var(--about-inset);
   font-family: 'Albert Sans', MiSans, sans-serif;
 }
-.about-page .about-title {padding: 70px var(--about-inset) 32px; font-weight: 600;}
+.about-page .about-title {
+  padding: 70px var(--about-inset) 32px;
+}
+.about-page .bio-author p:first-child {
+  font-family: var(--font-brand);
+  font-weight: 650;
+}
+.about-page .bio-text {
+  font-size: 16px;
+  line-height: 1.55;
+}
 .about-page .bio-wrap,
 .about-page .experience {padding: 0 var(--about-inset) 64px;}
-.about-page .experience h2 {font-size: 28px; margin-bottom: 32px;}
+.about-page .experience h2 {margin-bottom: 32px;}
 .about-page .experience-list {gap: 32px;}
 .about-page .experience summary {
   grid-template-columns: var(--about-date) minmax(0, 1fr) 13px;
@@ -15,21 +25,56 @@
 }
 .about-page .experience summary::after {left: calc(var(--about-date) + 32px);}
 .about-page .experience .detail {margin-left: calc(var(--about-date) + 32px);}
-.about-page .experience .role {font-size: 20px; padding-bottom: 16px;}
-.about-page .experience .role small {font-size: 18px;}
-.about-page .experience .date {font-size: 16px;}
+.about-page .experience {
+  font-family: var(--font-body);
+}
+.about-page .experience .role {
+  padding-bottom: 14px;
+  font: 450 clamp(16px, 1.75vw, 20px)/1.25 var(--font-body);
+}
+.about-page .experience .role small,
+.about-page .experience .date {
+  font: 400 clamp(14px, 1.45vw, 18px)/1.45 var(--font-body);
+  color: var(--color-muted);
+}
+.about-page .experience .role small {
+  margin-top: 4px;
+  font-size: clamp(13px, 1.3vw, 16px);
+}
+.about-page .experience .date { font-variant-numeric: tabular-nums; }
+.about-page .experience details[open] summary .role > span { color: var(--experience-accent); }
+.about-page .experience .detail {
+  padding: 8px 0 clamp(18px,3vw,32px);
+  color: var(--color-muted);
+  font: 350 clamp(13px, 1.3vw, 15px)/1.55 var(--font-body);
+}
+.about-page .experience .detail > :is(p,ul) { margin: 0; }
+.about-page .experience .detail > p + p { margin-top: .8em; }
+.about-page .experience .detail .experience-topics {
+  list-style: none;
+  padding: 0;
+  margin-block: 1.1em;
+}
+.about-page .experience-topics li + li { margin-top: .55em; }
+.about-page .experience-topics strong { font-weight: 550; }
+.about-page .experience .detail > a {
+  display: inline-block;
+  margin-top: .6em;
+  text-decoration: none;
+}
 .about-page .case-colophon h2,
 .about-page .case-colophon .contact-copy {white-space: pre-line;}
 .about-page .case-colophon {padding-top: 104px;}
 @media (max-width: 699px) {
   .about-page {--about-inset: clamp(24px, 5.625vw, 72px);}
-  .about-page .about-title {padding-top: 36px; font-size: 44px;}
+  .about-page .about-title {padding-top: 36px;}
   .about-page .experience summary {grid-template-columns: minmax(0, 1fr) auto; gap: 8px;}
   .about-page .experience summary::after {left: 0;}
   .about-page .experience .detail {margin-left: 0;}
   .about-page .experience .date {grid-column: 2; grid-row: 1; white-space: nowrap;}
-  .about-page .experience .role {grid-column: 1; grid-row: 1 / span 2; font-size: 18px;}
+  .about-page .experience .role {grid-column: 1; grid-row: 1 / span 2;}
   .about-page .experience .expand-icon {grid-column: 2; grid-row: 2; justify-self: end;}
-  .about-page .experience .role small {font-size: 16px;}
   .about-page .case-colophon {padding-top: 64px;}
 }
+
+body.site-page.about-page { --color-canvas: #f7f7f7; }

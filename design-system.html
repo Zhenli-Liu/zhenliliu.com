@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN" data-type="software">
 
-<head>
+<head><script src="orbit-motion.js"></script>
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#ffffff">
@@ -12,111 +12,216 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zhenli Liu 个人网站的设计规范与 Design Token Library">
   <title>Design System | Zhenli Liu</title>
-  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="design-tokens.css?v=palette">
   <link rel="stylesheet" href="shared-header.css">
-  <link rel="stylesheet" href="header-glass.css">
-  <link rel="stylesheet" href="design-system.css">
-  <link rel="stylesheet" href="typography-preview.css">
-<link rel="stylesheet" href="main-header.css">
+  <link rel="stylesheet" href="header-glass.css?v=tate">
+  <link rel="stylesheet" href="design-system.css?v=compact-tate">
+  <link rel="stylesheet" href="typography-preview.css?v=role-preview">
+<link rel="stylesheet" href="main-header.css?v=scroll-top-2">
   <link rel="stylesheet" href="principles.css">
   <script defer src="principles.js"></script>
-</head>
+  <link rel="stylesheet" href="brand.css?v=footer-links">
+  <script defer src="brand-aura.js"></script>
+  <script defer src="brand.js?v=preview-fit"></script>
+<script src="site-navigation.js?v=scroll-top-2"></script><link rel="stylesheet" href="section-navigation.css"><link rel="stylesheet" href="site-footer.css">
+<link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"></head>
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
-  <header class="home-header glass-header"><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html#works">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button>
-        <button id="open-search" type="button" hidden aria-label="搜索" data-en-label="Search" aria-keyshortcuts="Meta+k Control+k">
-          <img src="assets/search.svg" width="22" height="22" alt="">
-        </button>
-      </div>
-      <a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a>
-    </div></div></header>
+  <header class="home-header glass-header"><script defer src="nav-contrast.js?v=shared-header"></script><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button><button id="open-search" type="button" hidden aria-label="搜索" data-en-label="Search" aria-keyshortcuts="Meta+k Control+k"><img src="assets/search.svg" width="22" height="22" alt=""></button></div><a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a></div></div></header>
   <div class="wrap docs-layout">
     <aside class="docs-sidebar">
-      <details open>
-        <summary><span data-en="Documentation">文档导航</span></summary>
-        <nav aria-label="文档导航" data-en-label="Documentation">
-          <details class="nav-group">
-            <summary><span data-en="Getting Started">入门</span></summary>
-            <a href="#overview"><span data-en="Overview">概览</span></a>
-            <a href="#principles"><span data-en="Design Principles">设计原则</span></a>
-            <a href="#adoption"><span data-en="Installation">安装</span></a>
-          </details>
-          <details class="nav-group">
-            <summary><span data-en="Foundations">设计基础</span></summary>
-            <a href="#colors"><span data-en="Color">色彩</span></a>
-            <a href="#type"><span data-en="Typography">字体</span></a>
-            <a href="#spacing"><span data-en="Spacing">间距</span></a>
-            <a href="#layout"><span data-en="Layout">布局</span></a>
-            <a href="#effects"><span data-en="Effects">视觉效果</span></a>
-            <a href="#motion"><span data-en="Motion">动效</span></a>
-          </details>
-          <details class="nav-group">
-            <summary><span data-en="Components">组件</span></summary>
-            <a href="#site-header"><span data-en="Header">顶部导航</span></a>
-            <a href="#buttons"><span data-en="Buttons">按钮</span></a>
-            <a href="#components"><span data-en="Project Card">项目卡片</span></a>
-            <a href="#footer"><span data-en="Footer">页脚</span></a>
-          </details>
-        </nav>
-      </details>
+      <nav aria-label="文档导航" data-en-label="Documentation">
+        <details class="nav-group">
+          <summary><span data-en="Getting Started">入门</span></summary>
+          <a href="#overview"><span data-en="Overview">概览</span></a>
+          <a href="#principles"><span data-en="Design Principles">设计原则</span></a>
+          <a href="#adoption"><span data-en="Using Tokens">使用变量</span></a>
+        </details>
+        <details class="nav-group"><summary><span data-en="Brand Identity">品牌识别</span></summary>
+          <a href="#brand-concept"><span data-en="Brand Concept">品牌理念</span></a>
+          <a href="#brand-mark"><span data-en="Brand Mark">品牌标识</span></a>
+          <a href="#brand-language"><span data-en="Visual Language">视觉语言</span></a>
+          <a href="#brand-motion"><span data-en="Motion & Interaction">动效与交互</span></a>
+          <a href="#brand-applications"><span data-en="Applications">品牌应用</span></a>
+
+        </details>
+        <details class="nav-group">
+          <summary><span data-en="Foundations">设计基础</span></summary>
+          <a href="#colors"><span data-en="Color">色彩</span></a>
+          <a href="#type"><span data-en="Typography">字体</span></a>
+          <a href="#spacing"><span data-en="Spacing">间距</span></a>
+          <a href="#layout"><span data-en="Layout">布局</span></a>
+          <a href="#case-page-layout"><span data-en="Case Study Layout">案例页布局</span></a>
+          <a href="#effects"><span data-en="Effects">视觉效果</span></a>
+          <a href="#motion"><span data-en="Motion">动效</span></a>
+        </details>
+        <details class="nav-group">
+          <summary><span data-en="Components">组件</span></summary>
+          <a href="#site-header"><span data-en="Header">页头</span></a>
+          <a href="#site-navigation"><span data-en="Navigation">主导航</span></a>
+          <a href="#buttons"><span data-en="Buttons">按钮</span></a>
+          <a href="#components"><span data-en="Project Card">项目卡片</span></a>
+          <a href="#footer"><span data-en="Footer">页脚</span></a>
+        </details>
+        <details class="nav-group">
+          <summary><span data-en="Resources">资源</span></summary>
+          <a href="#changelog"><span data-en="Changelog">更新记录</span></a>
+        </details>
+      </nav>
     </aside>
     <main id="main" tabindex="-1">
       <div id="overview">
         <h1><span data-en="Overview">概览</span></h1>
-        <h2 id="contents"><span data-en="Table of contents">目录</span></h2>
-        <ul class="overview-links">
-          <li><a href="#principles"><span data-en="Design Principles">设计原则</span></a></li>
-          <li><a href="#explore"><span aria-hidden="true">🎨</span><span data-en="Find a token">查找设计变量</span></a></li>
-          <li><a href="#usage"><span aria-hidden="true">🛠️</span><span data-en="Use a CSS variable">引用 CSS 变量</span></a></li>
-          <li><a href="#examples"><span aria-hidden="true">🧩</span><span data-en="Explore components">浏览组件</span></a></li>
-        </ul>
-        <p class="lede"><span data-en="This guide brings together the colors, typography, spacing and interactions used across Zhenli Liu’s portfolio. Start with a visual sample, then copy the CSS for your page.">这里汇集了 Zhenli Liu 作品集的色彩、字体、间距与交互规范。你可以先预览效果，再复制页面所需的 CSS。</span></p>
-        <h2 id="explore"><span aria-hidden="true">🎨</span> <span data-en="Find a token">查找设计变量</span></h2>
-        <ul class="overview-steps">
-          <li><span data-en="Search by name or value, such as ">按名称或色值搜索，例如 </span><code>--color-accent</code> <span data-en="or">或</span> <code>#2500FD</code><span data-en=".">。</span></li>
-          <li><span data-en="Select a color to preview it. Use the copy icon to get its CSS reference.">选择颜色查看实际效果，点击复制图标获取 CSS 引用。</span> <a href="#color-accent"><span data-en="Try Accent Blue →">查看强调蓝 →</span></a></li>
-        </ul>
-        <h2 id="usage"><span aria-hidden="true">🛠️</span> <span data-en="Use a CSS variable">引用 CSS 变量</span></h2>
-        <p><a href="#adoption"><span data-en="Load the stylesheet">引入样式表</span></a><span data-en=", then use the surface token for the project card background.">后，用卡片背景变量设置项目卡片的底色。</span></p>
-        <pre><code><span class="syntax-selector">.project-card</span> {
-  <span class="syntax-property">background</span>: var(<span class="syntax-token">--color-surface</span>);
-}</code></pre>
-        <h2 id="examples"><span aria-hidden="true">🧩</span> <span data-en="Explore components">浏览组件</span></h2>
-        <ul class="overview-links">
-          <li><a href="#header-demo"><span data-en="Header scroll preview">顶部导航滚动预览</span></a></li>
-          <li><a href="#buttons"><span data-en="Buttons">按钮</span></a></li>
-          <li><a href="#components"><span data-en="Project card">项目卡片</span></a></li>
-          <li><a href="#footer"><span data-en="Footer">页脚</span></a></li>
-        </ul>
-      </div>
-<section id="colors"><h1><span data-en="Color">色彩</span></h1>
-<dl class="guidance">
-  <dt><span aria-hidden="true">✅</span><span data-en="Usage">用于</span></dt>
-  <dd><span data-en="Use Accent Blue for links, keyboard focus and the current selection.">用强调蓝标记链接、键盘焦点和当前选中项。</span></dd>
-  <dt><span aria-hidden="true">📐</span><span data-en="Specification">规格</span></dt>
-  <dd>Accent Blue · #2500FD · rgb(37, 0, 253) · 100%</dd>
-  <dt><span aria-hidden="true">🚫</span><span data-en="Don’t">禁止</span></dt>
-  <dd><span data-en="Avoid using Accent Blue for long passages or large decorative backgrounds.">避免用强调蓝排版长段正文或铺设大面积装饰背景。</span></dd>
-</dl>
-<h2><span data-en="Color tokens">色彩变量</span></h2>
-<h3 id="navigation"><span data-en="Interaction &amp; navigation">交互与导航</span></h3><div class="color-list">
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-accent" style="--sample:var(--color-accent)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Accent Blue">强调蓝</span></strong><code>--color-accent</code><span class="value">#2500fd</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-accent" data-en-label="Copy --color-accent"></button>
-  </div>
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-works" style="--sample:var(--color-nav-works)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Works hover">Works悬停</span></strong><code>--color-nav-works</code><span class="value">#02feb3</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-nav-works" data-en-label="Copy --color-nav-works"></button>
-  </div>
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-interests" style="--sample:var(--color-nav-interests)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Interests hover">Interests悬停</span></strong><code>--color-nav-interests</code><span class="value">#fe01f0</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-nav-interests" data-en-label="Copy --color-nav-interests"></button>
-  </div>
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-about" style="--sample:var(--color-nav-about)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="About hover">About悬停</span></strong><code>--color-nav-about</code><span class="value">var(--color-accent)</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-nav-about" data-en-label="Copy --color-nav-about"></button>
-  </div>
+<p><span data-en="Start with the design principles, then explore the rules behind the interface and the case studies.">从设计原则出发，了解作品集界面与案例内容的设计规则。</span></p>
+<h2 id="contents"><span data-en="Table of contents">目录</span></h2>
+<div class="topic-index">
+<div><h3><span data-en="Getting Started">入门</span></h3><div><a href="#principles"><span data-en="Design Principles">设计原则</span></a>
+<a href="#adoption"><span data-en="Using Tokens">使用变量</span></a></div></div>
+<div><h3><span data-en="Brand Identity">品牌识别</span></h3><div><a href="#brand-concept"><span data-en="Brand Concept">品牌理念</span></a>
+<a href="#brand-mark"><span data-en="Brand Mark">品牌标识</span></a>
+<a href="#brand-language"><span data-en="Visual Language">视觉语言</span></a>
+<a href="#brand-motion"><span data-en="Motion & Interaction">动效与交互</span></a>
+<a href="#brand-applications"><span data-en="Applications">品牌应用</span></a>
+</div></div>
+<div><h3><span data-en="Foundations">设计基础</span></h3><div><a href="#colors"><span data-en="Color">色彩</span></a>
+<a href="#type"><span data-en="Typography">字体</span></a>
+<a href="#spacing"><span data-en="Spacing">间距</span></a>
+<a href="#layout"><span data-en="Layout">布局</span></a>
+<a href="#case-page-layout"><span data-en="Case Study Layout">案例页布局</span></a>
+<a href="#effects"><span data-en="Effects">视觉效果</span></a>
+<a href="#motion"><span data-en="Motion">动效</span></a></div></div>
+<div><h3><span data-en="Components">组件</span></h3><div><a href="#site-header"><span data-en="Header">页头</span></a>
+<a href="#site-navigation"><span data-en="Navigation">主导航</span></a>
+<a href="#buttons"><span data-en="Buttons">按钮</span></a>
+<a href="#components"><span data-en="Project Card">项目卡片</span></a>
+<a href="#footer"><span data-en="Footer">页脚</span></a></div></div>
+<div><h3><span data-en="Resources">资源</span></h3><div><a href="#changelog"><span data-en="Changelog">更新记录</span></a></div></div>
 </div>
+      </div>
+<section class="brand-topic" id="brand-concept" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Brand Concept">品牌理念</span></h1>
+<div class="b-poster dark">
+  <div class="bp-art" aria-hidden="true">
+    <img src="assets/brand-glow-halo.svg" alt="" draggable="false">
+    <img src="assets/brand-glow-core.svg" alt="" draggable="false">
+  </div>
+  <div class="bp-bloom" aria-hidden="true"></div>
+  <div class="bp-copy">
+    <div lang="en" class="bp-title"><span data-line="Quiet">Quiet</span> <span data-line="Radicalism">Radicalism</span></div>
+    <div lang="zh-Hans" class="bp-sub">克制的先锋性</div>
+  </div>
+  <button type="button" aria-pressed="true" aria-label="深色模式" data-en-label="Dark mode">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <g class="bp-sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="bp-moon" d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z"/>
+    </svg>
+  </button>
+</div>
+<div class="b-story">
+<p><span data-en="My work is grounded in structure, clarity, and deliberate decisions.">我习惯用理性建立秩序，<br>用克制保持清晰。</span></p><p><span data-en="Beneath that discipline lives a curiosity for the unexpected — saturated colors, experimental interactions, and new ways of seeing and thinking.">在这套严谨的结构之下，我始终保留着对未知的好奇、对感知的敏锐，以及对实验性表达的兴趣。</span></p><p><span data-en="Restraint creates space for expression.">克制，为表达留出空间。</span></p>
+</div>
+<h2><span data-en="Identity and expression">身份与表达</span></h2><div class="b-line"><span data-en="Who I am">我的身份</span><strong>Designerly Researcher</strong></div><div class="b-line"><span data-en="How I think">我的思考方式</span><strong>Thinking in systems.<br>Speaking through design.</strong></div><div class="b-line"><span data-en="How I express">我的表达方式</span><strong>Quiet Radicalism</strong></div>
+<h2><span data-en="Brand personality">品牌气质</span></h2><p><span data-en="A precise grid holds vivid color. As the pointer approaches the restrained typography, light moves through the letters. Five symbols share a geometric rule and regroup into an interactive orbit.">网格精确，色彩鲜活。排版保持克制，鼠标靠近时，字形里的光开始流动。五个符号遵循同一套几何规则，也可以重新组合成一个可探索的圆盘。</span></p>
+<picture class="b-sequence">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand-orbit.webp">
+  <img loading="lazy" width="960" height="480" src="assets/brand-sequence-zh.gif" alt="Zhenli. 字标淡出，五个设计原则围绕标识聚合，再展开成首页色块" data-en-label="The Zhenli. wordmark fades, five principles orbit the mark, then unfold into the homepage strip.">
+</picture>
+<footer><a href="#principles">← <span data-en="Design Principles">设计原则</span></a><a href="#brand-mark"><span data-en="Brand Mark">品牌标识</span> →</a></footer></section>
+<section class="brand-topic" id="brand-mark" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Brand Mark">品牌标识</span></h1>
+<div class="b-tools" role="group" aria-label="标识视图" data-en-label="Mark views">
+  <button data-mode="0" aria-pressed="true"><span data-en="Interactive">跟随旋转</span></button>
+  <button data-mode="1" aria-pressed="false"><span data-en="Construction">几何构成</span></button>
+  <button data-mode="2" aria-pressed="false"><span data-en="Monochrome">单色版</span></button>
+</div>
+<div class="b-surface" data-mode="0" tabindex="0" role="group" aria-label="标识预览，按左右方向键旋转" data-en-label="Mark preview. Rotate with the left and right arrows.">
+  <div class="b-logo"><i></i></div>
+  <div class="b-logo" aria-hidden="true"><i></i></div>
+  <svg class="bm-plan" viewBox="-95 -82 190 164" aria-hidden="true">
+    <g fill="none" stroke="#a6a6ae" stroke-width=".35">
+      <rect x="-75" y="-75" width="150" height="150" stroke-dasharray="2 2"/>
+      <path d="M-75 0H75M0-75V75M-50-58V58M50-58V58M-38 0V62M38 0V62" stroke-dasharray="1 2"/>
+      <path stroke="currentColor" d="M-50-55H50M-50-57v4M50-57v4M-38 59H38M-38 57v4M38 57v4M0-38.18 38.18 0 0 38.18-38.18 0Z"/>
+      <circle r="50" stroke="var(--blue)" stroke-width=".55"/><circle r="38" stroke="var(--pink)" stroke-width=".55"/>
+      <path d="M0-38.18 38.18 0 0 38.18-38.18 0Z" stroke="#008960" stroke-width=".65"/>
+      <path d="M-75-25H-50M-75-27v4M-50-27v4"/>
+    </g>
+    <g font-size="6" text-anchor="middle" fill="currentColor" stroke="#f6f6f7" stroke-width="2" paint-order="stroke">
+      <text y="-60">Ø 100</text><text y="67">Ø 76</text><text x="-62.5" y="-29">25</text>
+      <text transform="translate(15 -15) rotate(45)">54</text>
+    </g>
+  </svg>
+  <output aria-hidden="true">45°</output>
+</div>
+<div class="bm-note" aria-live="polite">
+  <p><span data-en="Move the pointer or drag to rotate the square. The arrow keys turn it in 15° steps.">移动指针或拖动，让方形随方向旋转。按左右方向键，每次旋转 15°。</span></p>
+  <p hidden><span data-en="The circles and square share a center. The square starts at 45°. The dashed frame shows the suggested clear space of ¼ of the outer diameter on each side.">两圆与方形共用一个中心，方形初始旋转 45°。虚线框标出建议安全区，四周各留外圆直径的四分之一。</span></p>
+  <p hidden><span data-en="On light backgrounds use a black outer circle and square. On dark backgrounds reverse both, leaving the inner ring open.">浅底用黑色外圆和方形，深底反白。中间的圆环保留底色。</span></p>
+</div>
+<div class="bm-spec">
+  <div><span data-en="Outer circle">外圆直径</span><b>100</b><code>#2500FD</code></div>
+  <div><span data-en="Inner circle">内圆直径</span><b>76</b><code>#FE01F0</code></div>
+  <div><span data-en="Square side">方形边长</span><b>54</b><code>#02FEB3</code></div>
+</div>
+<h2><span data-en="Identity lockup">字标与身份说明</span></h2>
+<div class="b-lock"><span>Zhenli.</span><small><span data-en="Designerly Researcher">设计研究者</span></small></div>
+<p><span data-en="Center both lines and keep the period in Zhenli. The wordmark and descriptor scale with the homepage headline down to 28px and 14px respectively. Keep the wordmark’s touch target at least 44px tall.">字标和身份说明居中对齐，保留 Zhenli. 末尾的点。两行随首页主标题等比缩放，最小字号分别为 28px 和 14px。字标的触控区域至少高 44px。</span></p>
+<footer><a href="#brand-concept">← <span data-en="Brand Concept">品牌理念</span></a><a href="#brand-language"><span data-en="Visual Language">视觉语言</span> →</a></footer></section>
+<section class="brand-topic" id="brand-language" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Visual Language">视觉语言</span></h1>
+<div class="vl-controls" role="group" aria-label="符号排列" data-en-label="Symbol arrangement">
+<button aria-pressed="true"><span data-en="Strip">横排</span></button>
+<button aria-pressed="false"><span data-en="Orbit">圆盘</span></button>
+</div>
+<div class="vl-demo">
+<div class="b-symbols">
+  <div class="vl-orbit" aria-hidden="true"><div class="vl-halo"></div><div class="vl-glint-frame"><div class="orbit-glint"></div></div><div class="b-logo"><i></i></div></div>
+  <button style="--fill:var(--blue);--fg:white;--x:10%;--angle:-234deg" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M16 50H84"/></svg><span data-en="Restraint">克制</span></button>
+  <button style="--fill:var(--mint);--fg:#161618;--x:30%;--angle:-162deg" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><g><path id="brand-axis" d="M50 10V90"/><use href="#brand-axis" transform="rotate(60 50 50)"/><use href="#brand-axis" transform="rotate(120 50 50)"/></g></svg><span data-en="Systems">系统</span></button>
+  <button style="--fill:#161618;--fg:var(--mint);--x:50%;--angle:-90deg" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><text x="50" y="90" font-size="110">?</text></svg><span data-en="Thinking">思考</span></button>
+  <button style="--fill:var(--pink);--fg:#161618;--x:70%;--angle:-18deg" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><text x="50" y="87" font-size="100">&amp;</text></svg><span data-en="Empathy">共情</span></button>
+  <button style="--fill:#eeeef0;--fg:var(--blue);--x:90%;--angle:54deg" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M7 50H91M59 17L92 50 59 83"/></svg><span data-en="Intent">意图</span></button>
+</div>
+<div class="vl-reading" aria-live="polite"><div><h3><span data-en="Clarity through restraint.">克制建立清晰度</span></h3><p><span data-en="A single horizontal stroke reminds me to remove distractions.">减号留下一条水平线，提醒我删去干扰阅读的细节。</span></p></div>
+<div hidden><h3><span data-en="Think in systems.">系统优先</span></h3><p><span data-en="Three equal strokes intersect at 60° intervals. The same rule builds the full snowflake (fractal).">三条等长的线每隔 60° 相交，用一条规则构成完整的雪花（fractal）。</span></p></div>
+<div hidden><h3><span data-en="Make thinking visible.">让思考过程可见</span></h3><p><span data-en="The question mark keeps the inquiry visible. Show the question that shaped the decision.">问号保留了提问的动作。展示方案时，也写下促成选择的问题。</span></p></div>
+<div hidden><h3><span data-en="Start with people.">从人出发</span></h3><p><span data-en="The ampersand joins two perspectives, the designer’s and the reader’s.">连接号把两方放在一起，提醒我同时考虑设计者和使用者的视角。</span></p></div>
+<div hidden><h3><span data-en="Design with intent.">让每个设计决定都有目的</span></h3><p><span data-en="An arrow points to a destination. Make it clear where each action leads.">箭头给出明确方向。每个跳转都应让人知道下一步会去哪里。</span></p></div>
+</div></div>
+<h2><span data-en="Geometry and placement">几何与位置</span></h2><p><span data-en="Five symbols sit 72° apart around the mark. Choose any symbol to rotate it to the right. As the circles unfold into rectangles, the same sequence runs left to right. Each symbol keeps its color.">圆盘里，五个符号围绕标识每隔 72° 排列。点击任一符号，它会沿轨道转到最右侧。展开时，圆形变为矩形，阅读顺序从左到右，符号和配色保持不变。</span></p><h2><span data-en="Three uses of color">色彩的三种用法</span></h2><div class="vl-colors"><div><div class="vl-solid" aria-hidden="true"></div><h3><span data-en="Solid">纯色</span></h3><p><span data-en="Blue, mint and pink pair with neutrals to distinguish the five principles.">蓝、绿、粉与黑白灰搭配，让五条原则各有辨识度。</span></p></div>
+<div><div class="vl-type" aria-hidden="true"><span>Zhenli.</span></div><h3><span data-en="Gradient">渐变</span></h3><p><span data-en="The wordmark moves from near-black to cool gray. Color appears where light crosses the letters.">字标从近黑过渡到冷灰，光线经过时，局部显露品牌色。</span></p></div>
+<div><div class="vl-light" aria-hidden="true"><i></i></div><h3><span data-en="Light">光晕</span></h3><p><span data-en="Three colors travel around the ring. Soft edges draw the eye back to the center.">三种颜色沿环流动，柔光向外扩散，引导视线回到中心。</span></p></div>
+</div><a href="#colors"><span data-en="Color guidelines">查看色彩规范</span> ↗</a>
+<footer><a href="#brand-mark">← <span data-en="Brand Mark">品牌标识</span></a><a href="#brand-motion"><span data-en="Motion & Interaction">动效与交互</span> →</a></footer></section>
+<section class="brand-topic" id="brand-motion" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Motion & Interaction">动效与交互</span></h1>
+<p><span data-en="The opening gathers five design principles into an orbit, then unfolds them into a row for reading. Scrub through the sequence or try the halo effect below.">开场时，五条设计原则先聚成圆盘，再展开为便于阅读的横排。拖动时间轴拆解过程，或在下方试调光环效果。</span></p>
+<iframe data-lab title="品牌动画与光环实验区" data-en-label="Brand motion and halo playground" height="980"></iframe><h2><span data-en="Interaction rules">交互规则</span></h2><p><span data-en="The wordmark leads into the logo and halo. Five symbols unfold into the strip. After playback, hover or tap the wordmark to regroup them. Leave or press Esc to return.">开场先显示字标，再出现标识与光环。五个符号从圆盘展开为色块。播放结束后，悬停或点击字标重新聚合，移出或按 Esc 返回。</span></p><p><span data-en="A 680ms hover opens the orbit. On a principle, the headline shows its slogan. Reduced motion skips the opening.">指针停留 680ms 后展开圆盘。触及原则时，标题切换为对应宣言。开启减少动态效果时直接显示首页。</span></p>
+<footer><a href="#brand-language">← <span data-en="Visual Language">视觉语言</span></a><a href="#brand-applications"><span data-en="Applications">品牌应用</span> →</a></footer></section>
+<section class="brand-topic" id="brand-applications" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Applications">品牌应用</span></h1>
+<div class="b-tools"><button data-width="1280" aria-pressed="true">1280px</button><button data-width="768" aria-pressed="false">768px</button><button data-width="390" aria-pressed="false">390px</button></div><div class="b-window"><iframe data-home title="Homepage"></iframe></div><p><span data-en="This is the live homepage. The header keeps the standalone mark, narrow layouts hide the strip labels, and the headline stays on two lines.">预览使用真实首页。导航栏保留独立标识，窄屏隐藏色块标签，主标题始终分为两行。</span></p>
+<footer><a href="#principles">← <span data-en="Design Principles">设计原则</span></a></footer></section>
+<section id="colors" data-initial-token="color-brand-blue" data-keywords="Color palette Quiet Radicalism mint pink blue gradient light dark 品牌色 中性色 色彩角色 渐变 光晕 深色模式">
+<h1 data-en="Color">色彩</h1>
+<p data-en="Quiet Radicalism starts with a quiet reading surface. Black, white and gray carry the text. Blue, mint and pink draw attention to the identity, a design principle or an action.">Quiet Radicalism 的色彩从阅读开始。黑白灰让文字清晰，蓝、薄荷绿和品红则把视线引向品牌标识、设计原则和可操作的细节。</p>
+<h2 id="brand-palette" data-en="Brand Palette">品牌色彩</h2>
+<p data-en="Blue outlines the mark, pink forms the inner ring and mint fills the square. On the homepage, charcoal and pale gray complete the five principles.">标识的外圆用蓝色，内环用品红，中心方形用薄荷绿。首页加入炭黑与浅灰，五种底色依次对应五条设计原则。</p>
+<div class="type-strip palette-strip" aria-hidden="true"></div>
+<p class="palette-note" data-en="Hover or focus a row to preview it. Select the variable or copy icon to copy its CSS reference.">悬停或聚焦色彩行查看预览，点击变量或复制图标获取 CSS 引用。</p>
+<div class="color-list"><div class="color-row">
+<button type="button" class="color-select" data-copy="--color-brand-blue" style="--sample:var(--color-brand-blue)"><span class="swatch" aria-hidden="true"></span><strong data-en="Blue · Restraint">蓝 · 克制</strong><code>--color-brand-blue</code><span class="value"></span></button>
+<button type="button" class="copy-token" aria-label="复制 --color-brand-blue" data-en-label="Copy --color-brand-blue"></button></div>
+<div class="color-row">
+<button type="button" class="color-select" data-copy="--color-brand-mint" style="--sample:var(--color-brand-mint)"><span class="swatch" aria-hidden="true"></span><strong data-en="Mint · Systems">薄荷绿 · 系统</strong><code>--color-brand-mint</code><span class="value"></span></button>
+<button type="button" class="copy-token" aria-label="复制 --color-brand-mint" data-en-label="Copy --color-brand-mint"></button></div>
+<div class="color-row">
+<button type="button" class="color-select" data-copy="--color-brand-charcoal" style="--sample:var(--color-brand-charcoal)"><span class="swatch" aria-hidden="true"></span><strong data-en="Charcoal · Thinking">炭黑 · 思考</strong><code>--color-brand-charcoal</code><span class="value"></span></button>
+<button type="button" class="copy-token" aria-label="复制 --color-brand-charcoal" data-en-label="Copy --color-brand-charcoal"></button></div>
+<div class="color-row">
+<button type="button" class="color-select" data-copy="--color-brand-pink" style="--sample:var(--color-brand-pink)"><span class="swatch" aria-hidden="true"></span><strong data-en="Pink · Empathy">品红 · 共情</strong><code>--color-brand-pink</code><span class="value"></span></button>
+<button type="button" class="copy-token" aria-label="复制 --color-brand-pink" data-en-label="Copy --color-brand-pink"></button></div>
+<div class="color-row">
+<button type="button" class="color-select" data-copy="--color-brand-mist" style="--sample:var(--color-brand-mist)"><span class="swatch" aria-hidden="true"></span><strong data-en="Mist · Intent">浅灰 · 意图</strong><code>--color-brand-mist</code><span class="value"></span></button>
+<button type="button" class="copy-token" aria-label="复制 --color-brand-mist" data-en-label="Copy --color-brand-mist"></button></div>
+</div>
+<h2 id="neutral-palette" data-en="Neutral Palette">中性色</h2>
+<p data-en="On a white case page, black titles lead into charcoal body text. A lighter gray marks credits and dates. Fine dividers separate chapters.">案例页用白底、黑色标题和深灰正文。署名与日期再浅一级，章节之间用细灰线分隔。</p>
 <h3 id="neutral"><span data-en="Surfaces &amp; text">背景与文字</span></h3><div class="color-list">
   <div class="color-row">
     <button type="button" class="color-select" data-copy="--color-canvas" style="--sample:var(--color-canvas)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Page">页面</span></strong><code>--color-canvas</code><span class="value">#ffffff</span></button>
@@ -147,7 +252,31 @@
     <button type="button" class="copy-token" aria-label="复制 --color-muted" data-en-label="Copy --color-muted"></button>
   </div>
 </div>
-<h3 id="contrast"><span data-en="Inverted colors">反色组合</span></h3><div class="color-list">
+
+<h2 id="color-roles" data-en="Color Roles">色彩角色</h2>
+<p data-en="Blue marks the current section and keyboard focus. The three navigation items each have a distinct hover color. Mint and pink are hard to read on white, so keep labels visible and use a second cue for selection.">蓝色标记当前章节和键盘焦点。三个导航项各有悬停色。薄荷绿和品红在白底上对比较低，选中状态应同时保留文字和边线等提示。</p>
+<div class="palette-header"><iframe title="首页导航，点击月亮或太阳切换模式" data-en-label="Homepage navigation, toggle the moon or sun to change theme" loading="lazy"></iframe></div>
+<h3 id="navigation"><span data-en="Interaction &amp; navigation">交互与导航</span></h3><div class="color-list">
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-accent" style="--sample:var(--color-accent)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Accent Blue">强调蓝</span></strong><code>--color-accent</code><span class="value">#2500fd</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-accent" data-en-label="Copy --color-accent"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-nav-works" style="--sample:var(--color-nav-works)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Works hover">Works 悬停</span></strong><code>--color-nav-works</code><span class="value">#02feb3</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-nav-works" data-en-label="Copy --color-nav-works"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-nav-interests" style="--sample:var(--color-nav-interests)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Interests hover">Interests 悬停</span></strong><code>--color-nav-interests</code><span class="value">#fe01f0</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-nav-interests" data-en-label="Copy --color-nav-interests"></button>
+  </div>
+  <div class="color-row">
+    <button type="button" class="color-select" data-copy="--color-nav-about" style="--sample:var(--color-nav-about)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="About hover">About 悬停</span></strong><code>--color-nav-about</code><span class="value">var(--color-accent)</span></button>
+    <button type="button" class="copy-token" aria-label="复制 --color-nav-about" data-en-label="Copy --color-nav-about"></button>
+  </div>
+</div>
+<h3 id="contrast"><span data-en="Inverted colors">反色组合</span></h3>
+<p data-en="The footer sets Contact in white on black. On the homepage, the first principle pairs a white minus sign with brand blue.">页脚用黑底白字突出「联系」。首页的第一条原则「克制」用品牌蓝衬托白色减号。</p>
+<div class="inverse-pair"><div class="inverse-contact"><strong data-en="Contact">联系</strong><small>liuzl0921@gmail.com</small></div><div class="inverse-sign"><span data-en="Restraint">克制</span></div></div><div class="color-list">
   <div class="color-row">
     <button type="button" class="color-select" data-copy="--color-inverse" style="--sample:var(--color-inverse)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Footer background">页脚背景</span></strong><code>--color-inverse</code><span class="value">var(--color-ink)</span></button>
     <button type="button" class="copy-token" aria-label="复制 --color-inverse" data-en-label="Copy --color-inverse"></button>
@@ -161,80 +290,122 @@
     <button type="button" class="copy-token" aria-label="复制 --color-on-accent" data-en-label="Copy --color-on-accent"></button>
   </div>
 </div>
-<h3 id="career"><span data-en="Résumé">个人经历</span></h3><div class="color-list">
+<h3 id="career" data-en="Experience and education">个人经历</h3><p data-en="On About, hovering, focusing or opening a role highlights work in brand blue and education in brand pink.">在「关于」页悬停、聚焦或展开条目，工作经历以品牌蓝突出，教育经历以品牌品红突出。</p><div class="color-list">
   <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-experience" style="--sample:var(--color-experience)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Experience">工作经历</span></strong><code>--color-experience</code><span class="value">#3300ff</span></button>
+    <button type="button" class="color-select" data-copy="--color-experience" style="--sample:var(--color-experience)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Experience">工作经历</span></strong><code>--color-experience</code><span class="value">#2500fd</span></button>
     <button type="button" class="copy-token" aria-label="复制 --color-experience" data-en-label="Copy --color-experience"></button>
   </div>
   <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-education" style="--sample:var(--color-education)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Education">教育经历</span></strong><code>--color-education</code><span class="value">#fe01f1</span></button>
+    <button type="button" class="color-select" data-copy="--color-education" style="--sample:var(--color-education)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Education">教育经历</span></strong><code>--color-education</code><span class="value">#fe01f0</span></button>
     <button type="button" class="copy-token" aria-label="复制 --color-education" data-en-label="Copy --color-education"></button>
   </div>
 </div>
-<h2 id="color-code"><span data-en="Code">代码</span></h2>
-<p><span data-en="When you Tab to a project card, Accent Blue highlights the link and its focus ring. Load the token stylesheet first. Copy code gives you the updated rule.">用 Tab 键选中首页项目卡片时，强调蓝会标出链接和焦点轮廓。请先加载变量样式表。复制按钮会提取更新后的规则。</span></p>
-<pre><code><span class="syntax-selector">.project-card:focus-visible</span> {
-<del>  color: var(--blue);
-</del><del>  outline: 2px solid var(--blue);
-</del><ins>  color: var(--color-accent);
-</ins><ins>  outline: var(--focus-width) solid var(--color-accent);</ins>
-  <span class="syntax-property">outline-offset</span>: 5px;
-  <span class="syntax-property">box-shadow</span>: 0 8px 24px #00000012;
-}</code></pre>
+
+<h2 id="gradient-light" data-en="Gradient &amp; Light">渐变与光</h2>
+<p data-en="The wordmark shifts from near black to cool gray. Move across the letters to reveal color, then follow the glow over the footer. The halo blends blue with #0AFEB2 and #FE01EF at low opacity.">字标从近黑过渡到冷灰。移动指针，让色彩掠过字形，再观察页脚光晕如何跟随。光晕将蓝色与低透明度的 #0AFEB2 和 #FE01EF 叠加。</p>
+<div class="palette-light"><div class="vl-type"><span>Zhenli.</span></div>
+<div class="footer-aura"><div class="bp-art" aria-hidden="true"><img src="assets/brand-glow-halo.svg" alt=""><img src="assets/brand-glow-core.svg" alt=""></div><div class="bp-bloom"></div><span data-en="Contact">联系</span></div></div>
+<h2 id="palette-practice" data-en="In Practice">实际应用</h2>
+<p data-en="The homepage changes its reading surface and interface accent in dark mode. The blue mark stays blue. The footer uses white on black in both modes.">首页切换深色模式时，阅读背景与界面强调色一起变化，标识的蓝色保持不变。两种模式的页脚都用黑底白字。</p>
+<div class="palette-modes"><div class="palette-day"><strong data-en="Light">浅色</strong><p data-en="Selected Works">精选作品</p><span>Segway-Ninebot · 2026</span><code></code></div><div class="palette-dark"><strong data-en="Dark">深色</strong><p data-en="Selected Works">精选作品</p><span>Segway-Ninebot · 2026</span><code></code></div></div>
+<h3 id="color-code" data-en="Color resources">色彩资源</h3>
 </section>
-<section id="type" data-keywords="Inter Albert Sans PingFang SC Microsoft YaHei Noto Sans SC Typography 字体">
+<section id="type" data-initial-token="font-brand" data-keywords="Typography Typeface Brand Typography Type Scale Bilingual Typography In Practice Inter Albert Sans MiSans PingFang SC Microsoft YaHei Noto Sans SC 字体 字型 品牌排版 排版层级 双语排版 中英混排 实际应用">
 <h1><span data-en="Typography">字体</span></h1>
-<p class="section-note"><span data-en="Inter sets headings and body text. Albert Sans is reserved for the Zhenli. wordmark. Chinese text uses locally installed fonts in the order below, with natural letter spacing.">标题与正文使用 Inter。Albert Sans 仅用于 Zhenli. 字标。中文按以下顺序调用本机字体，保留自然字距。</span></p>
-<code class="font-list">Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif</code>
-<article class="type-case">
-  <a href="boeing.html#chapter-1"><span data-en="Boeing · Pet Air Transport ↗">波音 · 宠物航空运输服务创新 ↗</span></a>
-  <h3><span data-en="Checking in with a pet">托运旅程中的沟通负担</span></h3>
-  <p lang="en">The check-in stage involves intensive interaction between pet owners and airline ground staff, often intensified by strict time constraints and emotional stress.</p>
-  <p lang="zh-CN">办理托运时，宠物主人和航空地勤需要频繁沟通。严格的时间限制和情绪压力进一步加重了负担。</p>
-</article>
-<h2 id="group-type-display"><span data-en="Type scale">排版层级</span></h2>
-<p class="section-note"><span data-en="Sizes in pixels at 390 → 1440 px, followed by line height and weight. The seven core roles share the same scale in both languages.">依次为 390 → 1440px 视口下的字号、行高与字重。七个核心层级的中英文参数一致。</span></p>
+<p id="type-usage"><span data-en="Albert Sans connects the Zhenli. wordmark to the Contact heading in the footer. Inter sets body copy and interface text. On the homepage, MiSans pairs with Albert Sans for the Chinese introduction.">从 Zhenli. 字标到页脚的 Contact，Albert Sans 贯穿品牌表达。正文和界面以 Inter 为主，首页首屏的中文用 MiSans 与 Albert Sans 搭配。</span></p>
+
+<h2 id="group-font-body"><span data-en="Typeface">字体选择</span></h2>
+<div class="type-faces" id="type-anatomy">
+  <div class="type-face">
+    <button type="button" class="copy" data-copy="--font-brand" aria-label="复制 --font-brand"><span style="font-family:var(--font-brand)">Albert Sans</span><code>--font-brand</code></button>
+    <p><span data-en="Use Albert Sans for the wordmark, main navigation, project titles and Contact. The homepage statement uses weight 450. Case and chapter titles use 650.">字标、主导航、项目标题和页脚都用 Albert Sans。首页宣言用 450，案例主标题和章节标题加重到 650。</span></p>
+  </div>
+  <div class="type-face">
+    <button type="button" class="copy" data-copy="--font-body" aria-label="复制 --font-body"><span>Inter</span><code>--font-body</code></button>
+    <p><span data-en="Use Inter for case summaries, long passages and interface text such as the Design System link. Keep body text at 16px with a line height of 1.65.">案例摘要、长段正文和「设计系统」入口等界面文字使用 Inter。正文保持 16px 字号和 1.65 倍行高。</span></p>
+  </div>
+  <div class="type-face">
+    <button type="button" class="copy" data-copy="--font-hero" aria-label="复制 --font-hero"><span>MiSans</span><code>--font-hero</code></button>
+    <p><span data-en="In the homepage introduction, MiSans sets the Chinese role and statement. Latin letters and numbers stay in Albert Sans.">首页首屏的身份说明与宣言用 MiSans 显示中文，英文和数字继续使用 Albert Sans。</span></p>
+  </div>
+</div>
+<p class="type-hint"><span data-en="Hover or focus a variable to preview it. Select it to copy the CSS reference.">悬停或用键盘聚焦变量即可预览，点击可复制 CSS 引用。</span></p>
+
+<h2 id="type-brand"><span data-en="Brand Typography">品牌排版</span></h2>
+<div class="type-home">
+  <div class="type-wordmark">Zhenli.</div>
+  <div class="type-role" data-en="Designerly Researcher">设计研究者</div>
+  <div class="type-statement"><span data-en="Thinking in systems,">以系统思考</span><span data-en="Speaking through Design.">以设计表达</span></div>
+  <div class="type-strip" aria-hidden="true"></div>
+</div>
+<p><span data-en="On the homepage, left-align the wordmark and role with the two-line statement. This example scales to the documentation column. Keep the period in Zhenli. and leave 4px between the name and role. Their minimum sizes are 28px and 14px.">首页字标、身份说明与两行宣言左对齐，示例按文档栏宽缩放。保留 Zhenli. 末尾的点，字标和身份说明相隔 4px，最小字号分别为 28px 和 14px。</span></p>
+<p><span data-en="The statement scales with the column width and viewport height. English uses −0.052em tracking and 1.16 line height. Chinese uses natural spacing and 1.18 line height.">宣言字号随栏宽和视口高度调整。英文用 −0.052em 字距和 1.16 倍行高，中文保留自然字距，行高为 1.18 倍。</span></p>
+
+<h2 id="group-type-display"><span data-en="Type Scale">排版层级</span></h2>
+<p class="section-note"><span data-en="The figures show size in pixels at 390px and 1440px, followed by line height and weight. A single size stays fixed.">数值依次表示 390px 与 1440px 视口下的字号、行高倍数和字重。固定字号只列一个数值。</span></p>
+<h3 id="type-variants"><span data-en="Portfolio and case studies">作品与案例</span></h3>
+<table class="type-roles"><thead><tr><th scope="col" data-en="Role">文字角色</th><th scope="col" data-en="Size / line height · weight">字号 / 行高 · 字重</th></tr></thead>
+<tbody>
+<tr tabindex="0" aria-controls="foundation-live" data-role-font="--type-project-group"><th scope="row" data-en="Project group">作品分组</th><td>28 → 48 / 1.12 · 400</td></tr>
+<tr tabindex="0" aria-controls="foundation-live" data-role-font="--type-project-card"><th scope="row" data-en="Project card">项目卡片</th><td>17 → 23.76 / 1.16 · 500</td></tr>
+<tr tabindex="0" aria-controls="foundation-live" data-role-font="--case-type-statement"><th scope="row" data-en="Case title">案例主标题</th><td>38 → 86 / 1.02 · 650</td></tr>
+<tr tabindex="0" aria-controls="foundation-live" data-role-font="--case-type-summary"><th scope="row" data-en="Summary">案例摘要</th><td>16 → 20 / 1.6 · 400</td></tr>
+<tr tabindex="0" aria-controls="foundation-live" data-role-font="--case-type-chapter"><th scope="row" data-en="Chapter title">章节标题</th><td>28 → 46 / 1.14 · 650</td></tr>
+</tbody></table>
+<p class="type-hint"><span data-en="Use the case title and chapter styles for project pages. The homepage navigation takes its size and weight from Navigation and its family from Albert Sans.">项目页使用案例专属的主标题和章节标题。首页主导航沿用 Navigation 的字号与字重，字体换为 Albert Sans。</span></p>
+<h3 id="type-tokens"><span data-en="General styles">通用样式</span></h3>
+<p class="section-note"><span data-en="Samples are reduced to fit. The preview shows the selected style. Switch the site language to compare Display XL, Heading M, Body S, Navigation and Button.">左侧为缩略示意，可在实时预览中查看所选样式。切换网站语言，可比较 Display XL、Heading M、Body S、Navigation 和 Button 的中英文参数。</span></p>
 <div class="row"><div class="sample" style="--sample:var(--type-display-xl)" data-en="Z">Z</div><button type="button" class="copy" data-copy="--type-display-xl" aria-label="复制 --type-display-xl"><code>--type-display-xl</code><span class="value" data-en="Display XL · 76 → 172 / 1.1 · 500">Display XL · 76 → 172 / 1.16 · 400</span></button></div>
 <div class="row"><div class="sample" style="--sample:var(--type-display)" data-en="Aa">设计</div><button type="button" class="copy" data-copy="--type-display" aria-label="复制 --type-display"><code>--type-display</code><span class="value">Display · 44 → 80 / 1.1 · 600</span></button></div>
 <div class="row"><div class="sample" style="--sample:var(--type-title)" data-en="Design">研究</div><button type="button" class="copy" data-copy="--type-title" aria-label="复制 --type-title"><code>--type-title</code><span class="value">H1 · 36 → 56 / 1.2 · 600</span></button></div>
 <div class="row"><div class="sample" style="--sample:var(--type-heading-l)" data-en="Research">项目背景</div><button type="button" class="copy" data-copy="--type-heading-l" aria-label="复制 --type-heading-l"><code>--type-heading-l</code><span class="value">H2 · 28 → 40 / 1.25 · 600</span></button></div>
 <div class="row"><div class="sample" style="--sample:var(--type-heading)" data-en="Discover">探索</div><button type="button" class="copy" data-copy="--type-heading" aria-label="复制 --type-heading"><code>--type-heading</code><span class="value" data-en="Heading M · 24 → 32 / 1.3 · 500">Heading M · 24 → 32 / 1.4 · 420</span></button></div>
 <div class="row"><div class="sample" style="--sample:var(--type-heading-s)" data-en="Background">用户访谈</div><button type="button" class="copy" data-copy="--type-heading-s" aria-label="复制 --type-heading-s"><code>--type-heading-s</code><span class="value">H3 · 20 → 24 / 1.35 · 600</span></button></div>
-<div class="row"><div class="sample" style="--sample:var(--type-body-l)" data-en="Pet air transport">宠物航空运输</div><button type="button" class="copy" data-copy="--type-body-l" aria-label="复制 --type-body-l"><code>--type-body-l</code><span class="value">Body Large · 18 → 20 / 1.6 · 400</span></button></div>
-<div class="row"><div class="sample" style="--sample:var(--type-body)" data-en="Service design">服务设计</div><button type="button" class="copy" data-copy="--type-body" aria-label="复制 --type-body"><code>--type-body</code><span class="value">Body · 16 → 16 / 1.65 · 400</span></button></div>
-<div class="row"><div class="sample" style="--sample:var(--type-meta)" data-en="Boeing · 2022">波音 · 2022</div><button type="button" class="copy" data-copy="--type-meta" aria-label="复制 --type-meta"><code>--type-meta</code><span class="value" data-en="Body S · 14 / 1.5 · 400">Body S · 14 / 1.65 · 350</span></button></div>
-<div class="row"><div class="sample" style="--sample:var(--type-caption)" data-en="Fig. 01  /  Check-in">图 01  办理托运</div><button type="button" class="copy" data-copy="--type-caption" aria-label="复制 --type-caption"><code>--type-caption</code><span class="value">Caption · 12 → 13 / 1.5 · 400</span></button></div>
-<div class="row"><div class="sample" style="--sample:var(--type-nav)" data-en="Works">作品</div><button type="button" class="copy" data-copy="--type-nav" aria-label="复制 --type-nav"><code>--type-nav</code><span class="value" data-en="Navigation · 16 / 1.5 · 400">Navigation · 16 / 1.5 · 380</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-body-l)" data-en="Gallery visits">展厅参观</div><button type="button" class="copy" data-copy="--type-body-l" aria-label="复制 --type-body-l"><code>--type-body-l</code><span class="value">Body Large · 18 → 20 / 1.6 · 400</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-body)" data-en="Service design">服务设计</div><button type="button" class="copy" data-copy="--type-body" aria-label="复制 --type-body"><code>--type-body</code><span class="value">Body · 16 / 1.65 · 400</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-meta)" data-en="Tate Date">泰特美术馆</div><button type="button" class="copy" data-copy="--type-meta" aria-label="复制 --type-meta"><code>--type-meta</code><span class="value" data-en="Body S · 14 / 1.5 · 400">Body S · 14 / 1.65 · 350</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-caption)" data-en="Fig. 01  /  Gallery">图 01  展厅</div><button type="button" class="copy" data-copy="--type-caption" aria-label="复制 --type-caption"><code>--type-caption</code><span class="value">Caption · 12 → 13 / 1.5 · 400</span></button></div>
+<div class="row"><div class="sample" style="--sample:var(--type-nav)" data-en="Works">Works</div><button type="button" class="copy" data-copy="--type-nav" aria-label="复制 --type-nav"><code>--type-nav</code><span class="value" data-en="Navigation · 16 / 1.5 · 400">Navigation · 16 / 1.5 · 380</span></button></div>
 <div class="row"><div class="sample" style="--sample:var(--type-button)" data-en="View project →">查看项目 →</div><button type="button" class="copy" data-copy="--type-button" aria-label="复制 --type-button"><code>--type-button</code><span class="value" data-en="Button · 14 / 1.5 · 500">Button · 14 / 1.5 · 400</span></button></div>
-<h2 id="group-font-body"><span data-en="Font stacks">字体栈</span></h2>
-<div class="row"><span data-en="Zhenli. wordmark">Zhenli. 字标</span><button type="button" class="copy" data-copy="--font-brand" aria-label="复制 --font-brand"><code>--font-brand</code><span class="value">Albert Sans</span></button></div>
-<div class="row"><span data-en="Headings and project titles">章节与项目标题</span><button type="button" class="copy" data-copy="--font-heading" aria-label="复制 --font-heading"><code>--font-heading</code><span class="value">Inter</span></button></div>
-<div class="row"><span data-en="Body, navigation and buttons">正文、导航与按钮</span><button type="button" class="copy" data-copy="--font-body" aria-label="复制 --font-body"><code>--font-body</code><span class="value">Inter</span></button></div>
-<div class="row"><span data-en="Tokens and code">变量与代码</span><button type="button" class="copy" data-copy="--font-code" aria-label="复制 --font-code"><code>--font-code</code><span class="value">ui-monospace</span></button></div>
-<h2 id="bilingual-reading"><span data-en="Bilingual reading">中英文阅读</span></h2>
-<p class="section-note"><span data-en="Use Body for documentation and Body Large for the paired case excerpts above. Limit English to 60ch and Chinese to 32em. Keep the left edges aligned and leave 20px between translations.">文档正文使用 Body，上方的双语案例使用 Body Large。英文段落最宽 60ch，中文最宽 32em。两段左对齐，译文与原文间隔 20px。</span></p>
-<div class="row docs-rule"><span data-en="English excerpt">英文案例行宽</span><button class="copy" type="button" data-copy="--docs-reading-en" aria-label="复制 --docs-reading-en"><code>--docs-reading-en</code><span class="value"></span></button></div>
-<div class="row docs-rule"><span data-en="Chinese excerpt">中文案例行宽</span><button class="copy" type="button" data-copy="--docs-reading-zh" aria-label="复制 --docs-reading-zh"><code>--docs-reading-zh</code><span class="value"></span></button></div>
-<div class="row docs-rule"><span data-en="Translation gap">译文间距</span><button class="copy" type="button" data-copy="--docs-paragraph-gap" aria-label="复制 --docs-paragraph-gap"><code>--docs-paragraph-gap</code><span class="value"></span></button></div>
-<h2 id="docs-hierarchy"><span data-en="Headings and code">标题与代码</span></h2>
-<p class="section-note"><span data-en="Use H1 for a page, H2 for a section and H3 for a subsection. Tighten English titles by 0.035em and section headings by 0.025em. Keep natural spacing in Chinese.">页面标题用 H1，章节用 H2，小节用 H3。英文页面标题收紧 0.035em，章节标题收紧 0.025em。中文保留自然字距。</span></p>
-<div class="row docs-rule"><span data-en="Page title tracking">页面标题字距</span><button class="copy" type="button" data-copy="--docs-tracking-title" aria-label="复制 --docs-tracking-title"><code>--docs-tracking-title</code><span class="value"></span></button></div>
-<div class="row docs-rule"><span data-en="Section heading tracking">章节标题字距</span><button class="copy" type="button" data-copy="--docs-tracking-heading" aria-label="复制 --docs-tracking-heading"><code>--docs-tracking-heading</code><span class="value"></span></button></div>
-<div class="row docs-rule"><span data-en="Code blocks">代码块</span><button class="copy" type="button" data-copy="--docs-code" aria-label="复制 --docs-code"><code>--docs-code</code><span class="value"></span></button></div>
-<pre>.excerpt {
-  font: var(--type-body-l);
-  max-width: var(--docs-reading-en);
-  text-wrap: pretty;
-}
 
-.excerpt:lang(zh) {
-  max-width: var(--docs-reading-zh);
-  letter-spacing: normal;
-  margin-top: var(--docs-paragraph-gap);
-}</pre>
+<div class="row"><span data-en="Documentation headings">文档标题</span><button type="button" class="copy" data-copy="--font-heading" aria-label="复制 --font-heading"><code>--font-heading</code><span class="value">Inter</span></button></div>
+<div class="row"><span data-en="Tokens and code">变量与代码</span><button type="button" class="copy" data-copy="--font-code" aria-label="复制 --font-code"><code>--font-code</code><span class="value">ui-monospace</span></button></div>
+
+<h2 id="bilingual-reading"><span data-en="Bilingual Typography">双语排版</span></h2>
+<p><span data-en="Outside the homepage introduction, Chinese text falls back to PingFang SC, Microsoft YaHei or Noto Sans SC, in that order. Keep Latin names and numbers in the surrounding Latin family.">除首页首屏外，常规中文按顺序使用设备上的苹方、微软雅黑或 Noto Sans SC。项目名和数字沿用所在段落的西文字体。</span></p>
+<p><span data-en="Keep natural spacing in Chinese body text. The Tate Date title uses −0.065em in English and −0.025em in Chinese. Its chapter headings use −0.045em in both languages.">中文正文保留自然字距。Tate Date 主标题的英文字距为 −0.065em，中文为 −0.025em。这个案例的中英文章节标题都使用 −0.045em。</span></p>
+<article class="type-case">
+  <div class="reading-switch" role="group" aria-label="阅读模式" data-en-label="Reading mode">
+    <button type="button" data-reading="en" data-en="English">英文</button>
+    <button type="button" data-reading="zh" data-en="Chinese">中文</button>
+    <button type="button" data-reading="mixed" data-en="Mixed">混排</button>
+    <button type="button" data-reading="pair" data-en="Both">双语对照</button>
+  </div>
+  <div class="type-excerpt" aria-live="polite">
+  <p lang="en">Tate Date explores how art can help young museum visitors start conversations. We researched what visitors seek beyond the art, proposed a Hinge × Tate partnership, and designed a visitor journey, interface concepts and conversation scenarios for the gallery.</p>
+  <p lang="zh-CN">一件艺术品，如何让两位年轻的观众聊起来？我们研究了观众在欣赏作品之外的需求，并为泰特美术馆设计了参观路线、界面和展厅里的对话场景。</p>
+  <p lang="zh-CN" data-mixed><span lang="en">Tate Date</span> 探索艺术如何帮助年轻的博物馆访客开启对话。我们研究访客在艺术之外的需求，提出 <span lang="en">Hinge × Tate</span> 合作概念，并设计了访客旅程、界面概念以及美术馆内的对话场景。</p>
+  </div>
+  <div class="type-hint" data-en="English and Mixed use the original Tate Date summaries. The Chinese sample rephrases the summary without Latin text.">英文与混排使用 Tate Date 原文，中文模式展示改写后的纯中文段落。</div>
+</article>
+
+<h2 id="type-practice"><span data-en="In Practice">实际应用</span></h2>
+<h3 data-en="From project card to case study">从项目卡片到案例页</h3>
+<p><span data-en="The card pairs a project name with its year. The case title describes the goal, and the summary explains the work. Both examples scale to this column.">卡片用项目名和年份帮助读者辨认作品。案例主标题点出项目目的，摘要再交代研究与设计内容。以下示例按文档栏宽缩放。</span></p>
+<a class="type-project" href="tate.html"><img src="assets/figma/e3462.webp" srcset="assets/figma/e3462-640w.webp 640w, assets/figma/e3462.webp 1104w" sizes="100vw" alt="" loading="lazy" width="552" height="350"><div class="type-caption"><h3 data-en="Tate Date - UX for Museum" data-zh="Tate Date — 博物馆用户体验">Tate Date - UX for Museum</h3><time>2024</time></div><span class="type-open" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+<article class="type-intro">
+  <img loading="lazy" src="assets/figma/1ff85-640w.webp" width="640" height="640" alt="两位观众通过一件艺术品互动" data-en-label="Two visitors connecting through a shared artwork">
+  <div>
+    <h3 data-en="Connecting people through art">以艺术 连接人与人</h3>
+    <p class="type-summary"></p>
+  </div>
+</article>
+<h3 id="type-guidance" data-en="Contact">联系</h3>
+<p><span data-en="The footer returns to Albert Sans at weight 400, with a line height of 0.98 and tracking of −0.07em. Its title scales with the column, while the email stays at reading size.">页脚标题回到 Albert Sans，字重 400，行高 0.98，字距 −0.07em。标题随栏宽放大，邮箱地址保持正文字号。</span></p>
+<h3 data-en="Typography resources">排版资源</h3>
 </section>
 <section id="spacing"><h1><span data-en="Spacing">间距</span></h1>
-<p><span data-en="Spacing follows a 4px grid.">间距以 4px 为基础。</span></p>
+<p><span data-en="Choose spacing in 4px increments within and between elements. For columns and breakpoints, see Layout.">间距以 4px 为基础，决定元素内部和彼此之间的留白。栅格与断点见布局。</span></p>
 <h2 id="group-space-1"><span data-en="Spacing scale">间距刻度</span></h2>
 <div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-1)"></span><button type="button" class="copy" data-copy="--space-1" aria-label="复制 --space-1" style="--sample:var(--space-1)"><code>--space-1</code><span class="value">4px</span></button></div>
 <div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-2)"></span><button type="button" class="copy" data-copy="--space-2" aria-label="复制 --space-2" style="--sample:var(--space-2)"><code>--space-2</code><span class="value">8px</span></button></div>
@@ -247,12 +418,23 @@
 <div class="row"><span class="measure" aria-hidden="true" style="--sample:var(--space-24)"></span><button type="button" class="copy" data-copy="--space-24" aria-label="复制 --space-24" style="--sample:var(--space-24)"><code>--space-24</code><span class="value">96px</span></button></div>
 </section>
 <section id="layout"><h1><span data-en="Layout">布局</span></h1>
-<p><span data-en="Stack projects on narrow screens and align text and media to the same margins.">窄屏项目按阅读顺序堆叠，文字与媒体对齐同一组容器边线。</span></p>
+<p><span data-en="Layout sets container widths, columns and breakpoints. Align text and media to the same edges.">布局定义容器宽度、栅格和断点。文字与媒体对齐同一组容器边线。</span></p>
 <h2 id="group-layout-max"><span data-en="Containers &amp; gutters">容器与栏距</span></h2>
 <div class="row"><span><span data-en="Maximum width">容器最大宽度</span></span><button type="button" class="copy" data-copy="--layout-max" aria-label="复制 --layout-max" style="--sample:var(--layout-max)"><code>--layout-max</code><span class="value">1280px</span></button></div>
 <div class="row"><span><span data-en="Reading width">正文行宽</span></span><button type="button" class="copy" data-copy="--layout-reading" aria-label="复制 --layout-reading" style="--sample:var(--layout-reading)"><code>--layout-reading</code><span class="value">68ch</span></button></div>
 <div class="row"><span><span data-en="Page margins">页面边距</span></span><button type="button" class="copy" data-copy="--layout-gutter" aria-label="复制 --layout-gutter" style="--sample:var(--layout-gutter)"><code>--layout-gutter</code><span class="value">clamp(20px, 5vw, 64px)</span></button></div>
 <div class="row"><span><span data-en="Column gap">栏间距</span></span><button type="button" class="copy" data-copy="--layout-gap" aria-label="复制 --layout-gap" style="--sample:var(--layout-gap)"><code>--layout-gap</code><span class="value">clamp(16px, 3vw, 40px)</span></button></div>
+<!-- case-layout-tokens:start -->
+<h2><span data-en="Case study grid &amp; type">案例栅格与文字</span></h2>
+<div class="row"><span><code>--case-columns</code></span><button type="button" class="copy" data-copy="--case-columns" aria-label="复制 --case-columns" style="--sample:var(--case-columns)"><code>--case-columns</code><span class="value">12</span></button></div>
+<div class="row"><span><code>--case-sidebar-span</code></span><button type="button" class="copy" data-copy="--case-sidebar-span" aria-label="复制 --case-sidebar-span" style="--sample:var(--case-sidebar-span)"><code>--case-sidebar-span</code><span class="value">3</span></button></div>
+<div class="row"><span><code>--case-content-span</code></span><button type="button" class="copy" data-copy="--case-content-span" aria-label="复制 --case-content-span" style="--sample:var(--case-content-span)"><code>--case-content-span</code><span class="value">9</span></button></div>
+<div class="row"><span><code>--case-column-gap</code></span><button type="button" class="copy" data-copy="--case-column-gap" aria-label="复制 --case-column-gap" style="--sample:var(--case-column-gap)"><code>--case-column-gap</code><span class="value">clamp(16px, 2vw, 32px)</span></button></div>
+<div class="row"><span><code>--case-cover-height</code></span><button type="button" class="copy" data-copy="--case-cover-height" aria-label="复制 --case-cover-height" style="--sample:var(--case-cover-height)"><code>--case-cover-height</code><span class="value">clamp(360px, 58svh, 620px)</span></button></div>
+<div class="row"><span><code>--case-type-statement</code></span><button type="button" class="copy" data-copy="--case-type-statement" aria-label="复制 --case-type-statement" style="--sample:var(--case-type-statement)"><code>--case-type-statement</code><span class="value">650 clamp(38px, 6vw, 86px)/1.02 var(--font-brand)</span></button></div>
+<div class="row"><span><code>--case-type-summary</code></span><button type="button" class="copy" data-copy="--case-type-summary" aria-label="复制 --case-type-summary" style="--sample:var(--case-type-summary)"><code>--case-type-summary</code><span class="value">400 clamp(16px, 1.7vw, 20px)/1.6 var(--font-body)</span></button></div>
+<div class="row"><span><code>--case-type-chapter</code></span><button type="button" class="copy" data-copy="--case-type-chapter" aria-label="复制 --case-type-chapter" style="--sample:var(--case-type-chapter)"><code>--case-type-chapter</code><span class="value">650 clamp(28px, 3.2vw, 46px)/1.14 var(--font-brand)</span></button></div>
+<!-- case-layout-tokens:end -->
 <h2 id="docs-grid"><span data-en="Documentation grid">文档栅格</span></h2>
 <p><span data-en="This guide uses a centered 1280px container including gutters. Blue marks the reading column. When a page has no tokens, the article takes the preview space.">本页使用居中的 1280px 容器，宽度包含左右内边距。蓝色代表阅读栏。没有 Token 的页面会将预览空间留给正文。</span></p>
 <ul class="doc-modes">
@@ -273,9 +455,16 @@
 <div class="row docs-rule"><span data-en="Before a section heading">章节标题上方</span><button class="copy" type="button" data-copy="--docs-section-gap" aria-label="复制 --docs-section-gap"><code>--docs-section-gap</code><span class="value"></span></button></div>
 <div class="row docs-rule"><span data-en="After a heading">标题下方</span><button class="copy" type="button" data-copy="--docs-title-gap" aria-label="复制 --docs-title-gap"><code>--docs-title-gap</code><span class="value"></span></button></div>
 </section>
-<section id="effects" data-keywords="effects 毛玻璃 渐进模糊 渐进式模糊 progressive blur backdrop-filter mask-image">
+<section id="effects" data-keywords="effects radius elevation transparency 阴影 圆角 透明度 毛玻璃 渐进模糊 渐进式模糊 progressive blur backdrop-filter mask-image">
   <h1><span data-en="Effects">视觉效果</span></h1>
   <p class="section-note"><span data-en="Backdrop blur keeps controls in focus while preserving the colors of the image behind them.">背景模糊让前景控件保持清晰，同时保留后方图片的色彩。</span> <a href="#header-demo"><span data-en="Try the scrolling header →">在顶部导航中试滚动 →</span></a></p>
+<h2 id="radius"><span data-en="Radius">圆角</span></h2>
+<div class="row"><span><span data-en="Media radius">媒体圆角</span></span><button type="button" class="copy" data-copy="--radius-media" aria-label="复制 --radius-media" style="--sample:var(--radius-media)"><code>--radius-media</code><span class="value">0px</span></button></div>
+<div class="row"><span><span data-en="Control radius">控件圆角</span></span><button type="button" class="copy" data-copy="--radius-control" aria-label="复制 --radius-control" style="--sample:var(--radius-control)"><code>--radius-control</code><span class="value">4px</span></button></div>
+<h2 id="elevation"><span data-en="Elevation">层次与阴影</span></h2>
+<p><span data-en="Separate flat surfaces with spacing or a divider. Reserve shadows for floating controls.">用留白或分隔线区分平面内容。阴影留给浮层控件。</span></p>
+<h2 id="transparency"><span data-en="Transparency">透明度</span></h2>
+<p><span data-en="Let the cover show through the header. Check icon contrast against both light and dark images.">让封面透过顶部导航显示，并在深浅两种图片上检查图标对比度。</span></p>
   <h2 id="progressive-blur"><span data-en="Progressive blur">渐进模糊</span></h2>
   <p><span data-en="Eight layers run from the top edge down to the content. Select a radius to copy its CSS variable.">从上到下排列八层背景滤镜。第一层靠近视口顶部，最后一层贴近内容。点击数值复制对应的 CSS 变量。</span></p>
   <ol class="blur-scale" aria-label="各层模糊半径，从顶部到底部" data-en-label="Blur radii from top to bottom">
@@ -294,12 +483,10 @@
   <p><span data-en="Use the page background when backdrop filters are unavailable. Check text contrast over both light and dark images.">浏览器缺少背景滤镜支持时，使用页面底色。用深浅不同的图片检查前景文字的对比度。</span></p>
 </section>
 <section id="motion"><h1><span data-en="Motion">动效</span></h1>
-<p class="section-note"><span data-en="For background blur while scrolling, see">滚动时的背景虚化见</span> <a href="#effects"><span data-en="Effects · Progressive blur">视觉效果 · 渐进模糊</span></a><span data-en=".">。</span></p><p class="section-note"><span data-en="Keyboard focus adds an outline. Reduced motion sets transition durations to zero.">键盘焦点显示轮廓。开启减少动态效果时，过渡时长归零。</span></p>
+<p class="section-note"><span data-en="For background blur while scrolling, see">滚动时的背景虚化见</span> <a href="#progressive-blur"><span data-en="Effects · Progressive blur">视觉效果 · 渐进模糊</span></a><span data-en=".">。</span></p><p class="section-note"><span data-en="Keyboard focus adds an outline. Reduced motion sets transition durations to zero.">键盘焦点显示轮廓。开启减少动态效果时，过渡时长归零。</span></p>
 
 <h2 id="group-control-min"><span data-en="Controls &amp; focus">控件与焦点</span></h2>
 <div class="row"><span><span data-en="Minimum target height">最小操作高度</span></span><button type="button" class="copy" data-copy="--control-min" aria-label="复制 --control-min" style="--sample:var(--control-min)"><code>--control-min</code><span class="value">44px</span></button></div>
-<div class="row"><span><span data-en="Media radius">媒体圆角</span></span><button type="button" class="copy" data-copy="--radius-media" aria-label="复制 --radius-media" style="--sample:var(--radius-media)"><code>--radius-media</code><span class="value">0px</span></button></div>
-<div class="row"><span><span data-en="Control radius">控件圆角</span></span><button type="button" class="copy" data-copy="--radius-control" aria-label="复制 --radius-control" style="--sample:var(--radius-control)"><code>--radius-control</code><span class="value">4px</span></button></div>
 <div class="row"><span><span data-en="Focus outline">焦点轮廓</span></span><button type="button" class="copy" data-copy="--focus-width" aria-label="复制 --focus-width" style="--sample:var(--focus-width)"><code>--focus-width</code><span class="value">2px</span></button></div>
 <h2 id="header-motion"><span data-en="Header transitions">导航栏过渡</span></h2>
 <p class="section-note"><span data-en="Navigation text changes color while the language, search and arrow buttons change background. Both directions use 400ms ease, with no delay or movement.">左侧导航切换文字颜色，右侧语言、搜索和箭头切换底色。移入和移出均使用 400ms ease，无延迟，图标保持原位。</span></p>
@@ -309,35 +496,375 @@
 <div class="row"><span><span data-en="Content entrance">内容入场</span></span><button type="button" class="copy" data-copy="--duration-normal" aria-label="复制 --duration-normal" style="--sample:var(--duration-normal)"><code>--duration-normal</code><span class="value">300ms</span></button></div>
 <div class="row"><span><span data-en="Ease-out curve">减速曲线</span></span><button type="button" class="copy" data-copy="--ease-out" aria-label="复制 --ease-out" style="--sample:var(--ease-out)"><code>--ease-out</code><span class="value">cubic-bezier(.22, 1, .36, 1)</span></button></div>
 </section>
-<section id="site-header" data-keywords="header 导航栏 毛玻璃 渐进模糊 渐进式模糊 progressive blur backdrop-filter">
-  <h1><span data-en="Header">顶部导航</span></h1>
-  <p class="section-note"><span data-en="The homepage header stays at the top of the viewport. As content moves up behind it, the blur increases while controls and labels stay sharp.">首页导航固定在视口顶部。页面内容从导航下缘移向上缘时逐渐变模糊，前景文字和控件保持清晰。</span></p>
-  <h2 id="header-demo"><span data-en="Scroll preview">滚动预览</span></h2>
-  <p><span data-en="Scroll inside the preview to see the name and project covers pass behind the header.">在下方首页内滚动，让姓名和项目封面经过导航。</span> <a href="index.html" target="_blank" rel="noopener"><span data-en="Open homepage ↗">打开完整首页 ↗</span></a></p>
-  <iframe class="header-demo" data-page="index.html" loading="lazy" title="首页顶部导航滚动预览" data-en-label="Homepage header scroll preview"></iframe>
-  <h2 id="header-layout"><span data-en="Layout &amp; controls">布局与操作</span></h2>
-  <p><span data-en="The homepage and documentation share a 64px header. A thin divider separates the logo from Works, Interests and About. Language and search precede the Design System link on the far right. The round language button shows the other language. It stays beside search even when navigation collapses at 640px.">首页与文档页共用 64px 高的导航栏。浅色竖线分隔标志和主导航。右侧依次为语言、搜索和设计系统入口。圆形语言按钮显示可切换的语言，点击即可切换。宽度不超过 640px 时，主导航折叠，语言按钮仍紧邻搜索。</span></p>
-  <h2 id="header-blur"><span data-en="Progressive blur">渐进模糊</span></h2>
-  <p><span data-en="The header is transparent. Blur stops at its lower edge. See the">导航使用透明底色，滤镜止于导航下缘。查看</span> <a href="#progressive-blur"><span data-en="progressive blur settings">渐进模糊的分层参数</span></a><span data-en=".">。</span></p>
-  <h2 id="header-checks"><span data-en="Contrast checks">使用检查</span></h2>
-  <p><span data-en="Test navigation labels against large headings and a range of project covers. Pay particular attention to black links over dark images.">用大标题和深浅不同的封面测试导航文字的对比度。深色图片经过黑色链接时，需重点检查可读性。</span></p>
+<section class="pattern" id="site-header">
+<h1><span data-en="Header">页头</span></h1>
+<h2 id="header-demo"><span data-en="Usage">用于</span></h2>
+<p><span data-en="Keep site navigation in reach while scrolling.">滚动时始终保留站点入口。</span></p>
+<h2 id="header-layout"><span data-en="Anatomy">结构</span></h2>
+<p><span data-en="The 64px header groups the logo and primary links on the left. Language, search and Design System sit on the right.">64px 高的导航栏左侧放标志与主导航，右侧放语言、搜索和设计系统入口。</span></p>
+<h2 id="header-blur"><span data-en="Variants &amp; states">变体与状态</span></h2>
+<p><span data-en="Scroll the preview to see eight layers of blur. On small screens the links collapse into a menu.">滚动预览可观察八层渐进模糊。窄屏下主导航收进菜单。</span></p>
+<h2 id="site-header-4"><span data-en="Tokens used">关联变量</span></h2>
+<div class="token-links"><a href="#type-nav"><code>--type-nav</code></a><a href="#motion-header"><code>--motion-header</code></a><a href="#blur-layer-8"><code>--blur-layer-8</code></a></div>
+<h2 id="header-checks"><span data-en="Do &amp; don’t">使用建议</span></h2>
+<p><span data-en="Check the labels over dark covers. Keep the blur behind the controls.">在深色封面上检查文字对比度。模糊只作用于控件背后的内容。</span></p>
+<a href="index.html"><span data-en="Open homepage ↗">打开首页 ↗</span></a></section>
+<section class="pattern" id="site-navigation">
+<h1><span data-en="Navigation">主导航</span></h1>
+<h2 id="examples"><span data-en="Usage">用于</span></h2>
+<p><span data-en="Help readers move between the three areas of the portfolio.">让读者在作品、兴趣与个人介绍之间切换。</span></p>
+<h2 id="navigation-2"><span data-en="Anatomy">结构</span></h2>
+<p><span data-en="Keep Works, Interests and About in that order.">主导航依次为 Works、Interests、About。</span></p>
+<h2 id="navigation-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
+<p><span data-en="Hover each link to see its accent. Tab through links to check focus.">悬停查看各入口的强调色，使用 Tab 检查键盘焦点。</span></p>
+<h2 id="navigation-4"><span data-en="Tokens used">关联变量</span></h2>
+<div class="token-links"><a href="#type-nav"><code>--type-nav</code></a><a href="#color-nav-works"><code>--color-nav-works</code></a><a href="#color-nav-interests"><code>--color-nav-interests</code></a><a href="#color-nav-about"><code>--color-nav-about</code></a><a href="#motion-header"><code>--motion-header</code></a></div>
+<h2 id="navigation-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
+<p><span data-en="Keep labels visible and provide a focus outline alongside color feedback.">保留文字标签，并在颜色反馈之外提供焦点轮廓。</span></p>
 </section>
-<section id="buttons">
-  <h1><span data-en="Buttons">按钮</span></h1>
-  <p><span data-en="Use a primary action for the next step and a text link for secondary navigation.">主要操作使用强调按钮，次要导航使用文字链接。</span></p>
-  <div class="example">
-    <button class="action primary" type="button" id="example-search"><span data-en="Search tokens">搜索变量</span></button>
-    <a class="action" href="#motion"><span data-en="Focus and timing →">焦点和时长 →</span></a>
+<section class="pattern" id="buttons">
+<h1><span data-en="Buttons">按钮</span></h1>
+<h2 id="buttons-1"><span data-en="Usage">用于</span></h2>
+<p><span data-en="Give the next action a clear label.">用明确的动词说明下一步操作。</span></p>
+<h2 id="buttons-2"><span data-en="Anatomy">结构</span></h2>
+<p><span data-en="Combine an action label with an optional directional arrow.">操作文字可搭配方向箭头。</span></p>
+<h2 id="buttons-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
+<p><span data-en="Use a filled button for search and a text link for related topics.">搜索使用实心按钮，关联主题使用文字链接。</span></p>
+<h2 id="buttons-4"><span data-en="Tokens used">关联变量</span></h2>
+<div class="token-links"><a href="#type-button"><code>--type-button</code></a><a href="#control-min"><code>--control-min</code></a><a href="#radius-control"><code>--radius-control</code></a><a href="#focus-width"><code>--focus-width</code></a></div>
+<h2 id="buttons-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
+<p><span data-en="Give one action priority. Avoid two competing primary buttons.">突出一个主要操作，避免并排放置两个强调按钮。</span></p>
+</section>
+<section class="pattern" id="components">
+<h1><span data-en="Project Card">项目卡片</span></h1>
+<h2 id="project"><span data-en="Usage">用于</span></h2>
+<p><span data-en="Let readers choose a project before opening its case study.">帮助读者在进入案例之前选择项目。</span></p>
+<h2 id="components-2"><span data-en="Anatomy">结构</span></h2>
+<p><span data-en="Pair a cover with the project title, year and link.">组合封面、项目名称、年份和案例链接。</span></p>
+<h2 id="components-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
+<p><span data-en="Keep the same reading order when cards stack on mobile.">手机端卡片纵向排列时保持相同阅读顺序。</span></p>
+<h2 id="components-4"><span data-en="Tokens used">关联变量</span></h2>
+<div class="token-links"><a href="#color-surface"><code>--color-surface</code></a><a href="#radius-media"><code>--radius-media</code></a><a href="#space-6"><code>--space-6</code></a><a href="#type-meta"><code>--type-meta</code></a></div>
+<h2 id="components-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
+<p><span data-en="Show the subject of the project and avoid cropping essential details.">让封面呈现项目主题，避免裁掉关键信息。</span></p>
+</section>
+<section class="pattern" id="footer">
+<h1><span data-en="Footer">页脚</span></h1>
+<h2 id="footer-links"><span data-en="Usage">用于</span></h2>
+<p><span data-en="Offer a way to continue after reading the page.">为读完页面的访客提供下一步入口。</span></p>
+<h2 id="footer-2"><span data-en="Anatomy">结构</span></h2>
+<p><span data-en="Repeat the main destinations in the header order.">沿用顶部主导航的入口顺序。</span></p>
+<h2 id="footer-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
+<p><span data-en="On a dark background, switch to the inverse text color.">深色背景上使用反白文字。</span></p>
+<h2 id="footer-4"><span data-en="Tokens used">关联变量</span></h2>
+<div class="token-links"><a href="#color-inverse"><code>--color-inverse</code></a><a href="#color-on-inverse"><code>--color-on-inverse</code></a><a href="#type-nav"><code>--type-nav</code></a></div>
+<h2 id="footer-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
+<p><span data-en="Keep links legible and avoid duplicating the full site directory.">保持链接清晰可读，避免重复整个站点目录。</span></p>
+</section>
+
+
+
+
+
+
+      <section id="case-page-layout" data-keywords="case study portfolio grid 12 columns case introduction chapters cover typography next case 案例页 栅格 介绍 章节 封面 下一案例">
+<h1><span data-en="Case Study Layout">案例页布局</span></h1>
+<h2 id="case-usage"><span data-en="Usage">用于</span></h2>
+<p><span data-en="Use this pattern for the portfolio case-study detail pages. Tate Date is the reference implementation.">用于作品集的案例详情页，以 Tate Date 为参考实现。</span></p>
+<p><a class="case-reference" href="tate.html"><span data-en="View Tate Date">查看 Tate Date</span></a></p>
+<h2 id="case-anatomy"><span data-en="Anatomy">结构</span></h2>
+<p><span data-en="Select a row to highlight it in the preview. The blue blocks show where it sits.">选择下方模块，预览图会用蓝色标出它在页面中的位置。</span></p>
+<ul class="case-options">
+<li><button type="button" data-part="cover" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Cover">封面</span></strong><span data-en="Project artwork extends behind the shared header.">项目封面横跨视口，并延伸至公共页眉后方。</span></span></button></li>
+<li><button type="button" data-part="introduction" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Introduction">项目介绍</span></strong><span data-en="Supporting image, primary message, summary, then role, team and credits.">左侧配图，右侧依次放主标题、摘要、角色、团队与署名。</span></span></button></li>
+<li><button type="button" data-part="reading" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Reading layout">阅读区</span></strong><span data-en="Chapter navigation and reading content share the introduction grid.">章节目录与正文沿用介绍区的栅格。</span></span></button></li>
+<li><button type="button" data-part="next-case" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Next Case">下一个案例</span></strong><span data-en="One linked title and short description, aligned to the reading column.">与正文栏左对齐的单向案例入口，含标题和简短说明。</span></span></button></li>
+<li><button type="button" data-part="contact" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Contact">联系区</span></strong><span data-en="Shared contact footer without the homepage logo strip.">使用共用的联系页脚，案例页不含首页 Logo 条。</span></span></button></li>
+</ul>
+<figure class="case-layout-map">
+ <div class="case-map-viewport">
+  <div class="case-map-header"><span data-en="Shared Header">公共页眉</span></div>
+  <div class="case-map-box map-cover"><strong><span data-en="Cover">项目封面</span></strong><small><span data-en="Full viewport width · 58svh">全视口宽 · 58svh</span></small></div>
+  <div class="case-map-grid">
+   <div class="case-map-columns" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div>
+   <div class="case-map-box map-image"><strong><span data-en="Supporting image">介绍配图</span></strong><small><span data-en="3 columns">3 栏</span></small></div>
+   <div class="case-map-box map-intro"><strong><span data-en="Primary message">主标题</span></strong><small><span data-en="Summary · role · team · credits">摘要 · 角色 · 团队 · 署名</span></small><small><span data-en="9 columns">9 栏</span></small></div>
+   <div class="case-map-divider"></div>
+   <div class="case-map-box map-toc"><strong><span data-en="Chapters">章节目录</span></strong><small><span data-en="3 columns">3 栏</span></small></div>
+   <div class="case-map-box map-reading"><strong><span data-en="Chapter headline">章节标题</span></strong><small><span data-en="Body · evidence · figure captions">正文 · 研究证据 · 图注</span></small><small><span data-en="9 columns">9 栏</span></small></div>
+   <div class="case-map-box map-next"><strong><span data-en="Next Case →">下一个案例 →</span></strong><small><span data-en="Aligned with reading column">与正文栏对齐</span></small></div>
   </div>
-</section>
-<section id="components"><h1><span data-en="Project Card">项目卡片</span></h1>
-<div class="examples">
-<article class="example"><img src="assets/figma/e3462.webp" alt="Tate Date 项目展示" data-en-label="Tate Date project cover" loading="lazy" width="552" height="350"><h2 id="project">Tate Date</h2><time datetime="2024">2024</time><a class="action primary" href="tate.html"><span data-en="View case study →">查看案例 →</span></a></article>
+  <div class="case-map-footer">Contact</div>
+ </div>
+ <figcaption><span data-en="12-column grid. The blue line marks the shared alignment: the introduction, chapter content and next-case entry share the same left edge. The cover and Contact extend across the viewport.">12 栏栅格图。蓝色对齐线标示介绍、章节正文与下一个案例入口共用的左边线。封面及 Contact 横跨视口。</span></figcaption>
+ </figure>
+<h2 id="case-variants"><span data-en="Variants &amp; states">变体与状态</span></h2>
+<ul class="case-options">
+<li><button type="button" data-part="desktop" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Desktop">桌面</span> · ≥ 700px</strong><span data-en="12-column reading container, split 3 + 9. Full-bleed cover uses the cover-height token and center crop.">阅读容器为 12 栏，按 3 + 9 分配。头图使用封面高度变量，居中裁切。</span></span></button></li>
+<li><button type="button" data-part="narrow" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Narrow screen">窄屏</span> · ≤ 699px</strong><span data-en="One column. Original-ratio cover below the header; introduction copy, image, manual chapter disclosure, then content.">单栏。头图按原比例放在页眉下方，随后是介绍文字、配图、可手动折叠的目录与正文。</span></span></button></li>
+<li><button type="button" data-part="next-case-interaction" aria-controls="case-live"><span class="case-mini" aria-hidden="true"></span><span><strong><span data-en="Next Case interaction">下一案例交互</span></strong><span data-en="The entire entry is a link. Reveal the brand-blue square and white arrow on hover or keyboard focus; show it continuously on touch.">整个入口可点击，悬停或键盘聚焦时显示品牌蓝方块和白箭头，触屏端持续显示。</span></span></button></li>
+</ul>
+<h2 id="case-tokens"><span data-en="Tokens used">关联变量</span></h2>
+<div class="token-links"><a href="#layout-max"><code>--layout-max</code></a><a href="#layout-gutter"><code>--layout-gutter</code></a><a href="#layout-reading"><code>--layout-reading</code></a><a href="#case-columns"><code>--case-columns</code></a><a href="#case-sidebar-span"><code>--case-sidebar-span</code></a><a href="#case-content-span"><code>--case-content-span</code></a><a href="#case-column-gap"><code>--case-column-gap</code></a><a href="#case-cover-height"><code>--case-cover-height</code></a><a href="#case-type-statement"><code>--case-type-statement</code></a><a href="#case-type-summary"><code>--case-type-summary</code></a><a href="#case-type-chapter"><code>--case-type-chapter</code></a><a href="#type-body"><code>--type-body</code></a><a href="#type-meta"><code>--type-meta</code></a><a href="#type-caption"><code>--type-caption</code></a><a href="#space-4"><code>--space-4</code></a><a href="#space-6"><code>--space-6</code></a><a href="#color-accent"><code>--color-accent</code></a></div>
+<table class="case-type-table"><thead><tr><th><span data-en="Text role">文字角色</span></th><th>Token</th></tr></thead><tbody>
+<tr><th scope="row"><span data-en="Primary message">主标题</span></th><td><a href="#case-type-statement"><code>--case-type-statement</code></a></td></tr>
+<tr><th scope="row"><span data-en="Summary">摘要</span></th><td><a href="#case-type-summary"><code>--case-type-summary</code></a></td></tr>
+<tr><th scope="row"><span data-en="Chapter title">章节主标题</span></th><td><a href="#case-type-chapter"><code>--case-type-chapter</code></a></td></tr>
+<tr><th scope="row"><span data-en="Body text">正文</span></th><td><a href="#type-body"><code>--type-body</code></a></td></tr>
+<tr><th scope="row"><span data-en="Role and credits">角色与署名</span></th><td><a href="#type-meta"><code>--type-meta</code></a></td></tr>
+<tr><th scope="row"><span data-en="Caption">图注</span></th><td><a href="#type-caption"><code>--type-caption</code></a></td></tr>
+</tbody></table>
+<h2 id="case-guidance"><span data-en="Do &amp; don’t">使用建议</span></h2>
+<h3 class="case-rule-title"><span aria-hidden="true">✅</span> <span data-en="Do">建议</span></h3>
+<ul class="case-spec-list">
+<li><span aria-hidden="true">↳</span><span data-en="Align the introduction, chapter text and next-case link to the same left edge.">介绍文字、章节正文和下一案例入口左对齐。</span></li>
+<li><span aria-hidden="true">↳</span><span data-en="Start short topics with a bold label and a colon. Give major sections their own headings.">短话题用加粗标签加冒号起头，主要章节单独设标题。</span></li>
+<li><span aria-hidden="true">↳</span><span data-en="Keep the project summary brief.">用简短的摘要介绍项目。</span></li>
+<li><span aria-hidden="true">↳</span><span data-en="Keep research diagrams at their original proportions with all labels visible.">研究图表保留原始比例和完整标注。</span></li>
+</ul>
+<h3 class="case-rule-title"><span aria-hidden="true">⚠️</span> <span data-en="Avoid">避免</span></h3>
+<ul class="case-spec-list">
+<li><span aria-hidden="true">↳</span><span data-en="Cropping key details out of the artwork.">裁掉画面中的关键信息。</span></li>
+<li><span aria-hidden="true">↳</span><span data-en="Using equally prominent headings for different levels.">让不同层级的标题同样醒目。</span></li>
+<li><span aria-hidden="true">↳</span><span data-en="Repeating project details in multiple blocks.">在多个区域重复列出项目信息。</span></li>
+</ul>
+<div class="case-source"><div class="case-source-controls">
+<button type="button" aria-controls="source-preview" aria-pressed="false"><span data-en="Preview">预览</span></button>
+<button type="button" aria-controls="source-prompt" aria-pressed="false">Prompt</button>
+<button type="button" aria-controls="source-css" aria-pressed="true">CSS</button>
+<button type="button" aria-controls="source-json" aria-pressed="false">JSON</button>
+</div><div id="source-preview" hidden><iframe data-page="tate.html" title="Tate Date 案例预览" data-en-label="Tate Date case study preview"></iframe></div>
+<div id="source-prompt" hidden><pre tabindex="0" aria-label="Prompt"><code><span data-en="Build a responsive portfolio case study from my project materials using the Tate Date layout. Lead with one sentence about the project&#x27;s value. Organize chapters around the evidence provided. Mark gaps as TBD and do not invent findings, metrics or credits.
+
+Page structure
+1. Cover — Project artwork extends behind the shared header.
+2. Introduction — Supporting image, primary message, summary, then role, team and credits.
+3. Reading layout — Chapter navigation and reading content share the introduction grid.
+4. Next Case — One linked title and short description, aligned to the reading column.
+5. Contact — Shared contact footer without the homepage logo strip.
+
+Layout and interaction
+- Desktop ≥ 700px — 12-column reading container, split 3 + 9. Full-bleed cover uses the cover-height token and center crop.
+- Narrow screen ≤ 699px — One column. Original-ratio cover below the header; introduction copy, image, manual chapter disclosure, then content.
+- Next Case interaction — The entire entry is a link. Reveal the brand-blue square and white arrow on hover or keyboard focus; show it continuously on touch.
+
+Align the introduction text, chapter content and next-case link. Preserve diagram proportions and labels. Check desktop and mobile layouts, chapter links and keyboard access before delivery.
+
+Project materials (replace this line or attach files)">请用我提供的项目资料制作一个响应式作品集案例页，参考 Tate Date 的布局。用一句话概括项目的核心价值，再根据真实材料组织章节。缺失信息标为待补充，不要虚构研究发现、数据或署名。
+
+页面结构
+1. 封面 — 项目封面横跨视口，并延伸至公共页眉后方。
+2. 项目介绍 — 左侧配图，右侧依次放主标题、摘要、角色、团队与署名。
+3. 阅读区 — 章节目录与正文沿用介绍区的栅格。
+4. 下一个案例 — 与正文栏左对齐的单向案例入口，含标题和简短说明。
+5. 联系区 — 使用共用的联系页脚，案例页不含首页 Logo 条。
+
+布局与交互
+- 桌面 ≥ 700px — 阅读容器为 12 栏，按 3 + 9 分配。头图使用封面高度变量，居中裁切。
+- 窄屏 ≤ 699px — 单栏。头图按原比例放在页眉下方，随后是介绍文字、配图、可手动折叠的目录与正文。
+- 下一案例交互 — 整个入口可点击，悬停或键盘聚焦时显示品牌蓝方块和白箭头，触屏端持续显示。
+
+请对齐介绍文字、章节正文与下一案例入口。保留研究图表的比例与标注。交付前检查桌面和手机布局、目录跳转及键盘操作。
+
+项目资料（替换此行或附上文件）</span></code></pre></div>
+<div id="source-css"><a download href="design-tokens.css" aria-label="下载 CSS" data-en-label="Download CSS"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a><pre tabindex="0" aria-label="design-tokens.css"><code>@font-face {
+  font-family: Inter;
+  src: url("assets/inter-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url("assets/albert-sans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: MiSans;
+  src: url("assets/misans.ttf") format("truetype");
+  font-weight: 150 700;
+  font-display: swap;
+  unicode-range: U+2000-206F, U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-3134F;
+}
+:root {
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-subtle: #fafafa;
+  --color-ink: #000000;
+  --color-secondary: #424242;
+  --color-muted: #737373;
+  --color-line: #dadada;
+  --color-brand-blue: #2500fd;
+  --color-brand-mint: #02feb3;
+  --color-brand-pink: #fe01f0;
+  --color-brand-charcoal: #161618;
+  --color-brand-mist: #eeeef0;
+  --color-accent: var(--color-brand-blue);
+  --color-nav-works: var(--color-brand-mint);
+  --color-nav-interests: var(--color-brand-pink);
+  --color-nav-about: var(--color-accent);
+  --color-experience: var(--color-brand-blue);
+  --color-education: var(--color-brand-pink);
+  --color-on-accent: var(--color-canvas);
+  --color-inverse: var(--color-ink);
+  --color-on-inverse: var(--color-canvas);
+  --font-code: ui-monospace, monospace;
+  --font-body: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-heading: var(--font-body);
+  --font-hero: "Albert Sans", MiSans, var(--font-body);
+  --font-brand: "Albert Sans", var(--font-body);
+  /* Linear interpolation between 390px and 1440px. */
+  --type-display: 600 clamp(44px, calc(44px + (100vw - 390px) * 36 / 1050), 80px)/1.1 var(--font-heading);
+  --type-title: 600 clamp(36px, calc(36px + (100vw - 390px) * 20 / 1050), 56px)/1.2 var(--font-heading);
+  --type-heading-l: 600 clamp(28px, calc(28px + (100vw - 390px) * 12 / 1050), 40px)/1.25 var(--font-heading);
+  --type-heading-s: 600 clamp(20px, calc(20px + (100vw - 390px) * 4 / 1050), 24px)/1.35 var(--font-heading);
+  --type-body-l: 400 clamp(18px, calc(18px + (100vw - 390px) * 2 / 1050), 20px)/1.6 var(--font-body);
+  --type-body: 400 16px/1.65 var(--font-body);
+  --type-caption: 400 clamp(12px, calc(12px + (100vw - 390px) * 1 / 1050), 13px)/1.5 var(--font-body);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --layout-max: 1280px;
+  --layout-reading: 68ch;
+  --layout-gutter: clamp(20px, 5vw, 64px);
+  --layout-gap: clamp(16px, 3vw, 40px);
+  --case-columns: 12;
+  --case-sidebar-span: 3;
+  --case-content-span: 9;
+  --case-column-gap: clamp(16px, 2vw, 32px);
+  --case-cover-height: clamp(360px, 58svh, 620px);
+  --case-type-statement: 650 clamp(38px, 6vw, 86px)/1.02 var(--font-brand);
+  --case-type-summary: 400 clamp(16px, 1.7vw, 20px)/1.6 var(--font-body);
+  --case-type-chapter: 650 clamp(28px, 3.2vw, 46px)/1.14 var(--font-brand);
+
+  --control-min: 44px;
+  --radius-media: 0px;
+  --radius-control: 4px;
+  --focus-width: 2px;
+  --blur-layer-1: 64px;
+  --blur-layer-2: 32px;
+  --blur-layer-3: 16px;
+  --blur-layer-4: 8px;
+  --blur-layer-5: 4px;
+  --blur-layer-6: 2px;
+  --blur-layer-7: 1px;
+  --blur-layer-8: 0.5px;
+  --duration-fast: 180ms;
+  --duration-normal: 300ms;
+  --motion-header: 400ms ease;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --motion-header: 0ms ease;
+  }
+}
+
+/* Recompute roles at language boundaries, including bilingual specimens. */
+:root, [lang|="en"] {
+  --type-display-xl: 500 clamp(76px, 12vw, 172px)/1.1 var(--font-brand);
+  --type-heading: 500 clamp(24px, 2.5vw, 32px)/1.3 var(--font-heading);
+  --type-meta: 400 14px/1.5 var(--font-body);
+  --type-nav: 400 16px/1.5 var(--font-body);
+  --type-button: 500 14px/1.5 var(--font-body);
+}
+[lang|="zh"] {
+  --type-display-xl: 400 clamp(76px, 12vw, 172px)/1.16 var(--font-brand);
+  --type-heading: 420 clamp(24px, 2.5vw, 32px)/1.4 var(--font-heading);
+  --type-meta: 350 14px/1.65 var(--font-body);
+  --type-nav: 380 16px/1.5 var(--font-body);
+  --type-button: 400 14px/1.5 var(--font-body);
+}
+
+/* Documentation layout. The page and its gutters share the 1280px limit. */
+:root {
+  --docs-gutter: clamp(20px, 4vw, 64px);
+  --docs-gap: 3vw;
+  --docs-nav: 172px;
+  --docs-preview: clamp(224px, 22vw, 320px);
+  --docs-top: var(--space-12);
+  --docs-bottom: 72px;
+  --docs-section-gap: 40px;
+  --docs-title-gap: var(--space-4);
+  --docs-reading-en: 60ch;
+  --docs-reading-zh: 32em;
+  --docs-paragraph-gap: 20px;
+  --docs-tracking-title: -.035em;
+  --docs-tracking-heading: -.025em;
+  --docs-code: 14px/1.6 var(--font-code);
+}
+[lang|="zh"] {
+  --docs-tracking-title: normal;
+  --docs-tracking-heading: normal;
+}
+@media (max-width: 1150px) {
+  :root { --docs-nav: 148px; --docs-preview: 220px; --docs-gap: var(--space-6); }
+}
+@media (max-width: 920px) {
+  :root { --docs-nav: 146px; --docs-preview: 0px; }
+}
+@media (max-width: 680px) {
+  :root { --docs-nav: 0px; --docs-top: 28px; }
+}
+</code></pre></div>
+<div id="source-json" hidden><a download href="patterns/case-study-layout.json" aria-label="下载 JSON" data-en-label="Download JSON"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a><pre tabindex="0" aria-label="case-study-layout.json"><code>{
+  "id": "case-study-layout",
+  "type": "pattern",
+  "reference": "tate.html",
+  "stylesheet": "case-grid.css",
+  "tokenStylesheet": "design-tokens.css",
+  "title": {"en": "Case Study Layout", "zh": "案例页布局"},
+  "usage": {
+    "en": "Use this pattern for the portfolio case-study detail pages. Tate Date is the reference implementation.",
+    "zh": "用于作品集的案例详情页，以 Tate Date 为参考实现。"
+  },
+  "anatomy": [
+    {"id":"cover","columns":"full-viewport","en":"Cover","zh":"封面","description":{"en":"Project artwork extends behind the shared header.","zh":"项目封面横跨视口，并延伸至公共页眉后方。"}},
+    {"id":"introduction","columns":"3+9","en":"Introduction","zh":"项目介绍","description":{"en":"Supporting image, primary message, summary, then role, team and credits.","zh":"左侧配图，右侧依次放主标题、摘要、角色、团队与署名。"}},
+    {"id":"reading","columns":"3+9","en":"Reading layout","zh":"阅读区","description":{"en":"Chapter navigation and reading content share the introduction grid.","zh":"章节目录与正文沿用介绍区的栅格。"}},
+    {"id":"next-case","columns":"9","en":"Next Case","zh":"下一个案例","description":{"en":"One linked title and short description, aligned to the reading column.","zh":"与正文栏左对齐的单向案例入口，含标题和简短说明。"}},
+    {"id":"contact","columns":"full-viewport","en":"Contact","zh":"联系区","description":{"en":"Shared contact footer without the homepage logo strip.","zh":"使用共用的联系页脚，案例页不含首页 Logo 条。"}}
+  ],
+  "variants": [
+    {"id":"desktop","minWidthPx":700,"en":"Desktop","zh":"桌面","description":{"en":"12-column reading container, split 3 + 9. Full-bleed cover uses the cover-height token and center crop.","zh":"阅读容器为 12 栏，按 3 + 9 分配。头图使用封面高度变量，居中裁切。"}},
+    {"id":"narrow","maxWidthPx":699,"en":"Narrow screen","zh":"窄屏","description":{"en":"One column. Original-ratio cover below the header; introduction copy, image, manual chapter disclosure, then content.","zh":"单栏。头图按原比例放在页眉下方，随后是介绍文字、配图、可手动折叠的目录与正文。"}},
+    {"id":"next-case-interaction","en":"Next Case interaction","zh":"下一案例交互","description":{"en":"The entire entry is a link. Reveal the brand-blue square and white arrow on hover or keyboard focus; show it continuously on touch.","zh":"整个入口可点击，悬停或键盘聚焦时显示品牌蓝方块和白箭头，触屏端持续显示。"}}
+  ],
+  "typography": [
+    {"en":"Primary message","zh":"主标题","token":"--case-type-statement"},
+    {"en":"Summary","zh":"摘要","token":"--case-type-summary"},
+    {"en":"Chapter title","zh":"章节主标题","token":"--case-type-chapter"},
+    {"en":"Body text","zh":"正文","token":"--type-body"},
+    {"en":"Role and credits","zh":"角色与署名","token":"--type-meta"},
+    {"en":"Caption","zh":"图注","token":"--type-caption"}
+  ],
+  "tokens": [
+    "--layout-max", "--layout-gutter", "--layout-reading", "--case-columns",
+    "--case-sidebar-span", "--case-content-span", "--case-column-gap", "--case-cover-height",
+    "--case-type-statement", "--case-type-summary", "--case-type-chapter",
+    "--type-body", "--type-meta", "--type-caption", "--space-4", "--space-6", "--color-accent"
+  ],
+  "guidance": [
+    {"kind":"do","en":"Align the introduction, chapter text and next-case link to the same left edge.","zh":"介绍文字、章节正文和下一案例入口左对齐。"},
+    {"kind":"do","en":"Start short topics with a bold label and a colon. Give major sections their own headings.","zh":"短话题用加粗标签加冒号起头，主要章节单独设标题。"},
+    {"kind":"do","en":"Keep the project summary brief.","zh":"用简短的摘要介绍项目。"},
+    {"kind":"do","en":"Keep research diagrams at their original proportions with all labels visible.","zh":"研究图表保留原始比例和完整标注。"},
+    {"kind":"dont","en":"Cropping key details out of the artwork.","zh":"裁掉画面中的关键信息。"},
+    {"kind":"dont","en":"Using equally prominent headings for different levels.","zh":"让不同层级的标题同样醒目。"},
+    {"kind":"dont","en":"Repeating project details in multiple blocks.","zh":"在多个区域重复列出项目信息。"}
+  ]
+}
+</code></pre></div>
 </div></section>
-<section id="footer"><h1><span data-en="Footer">页脚</span></h1>
-<div class="examples"><article class="example inverse"><h2 id="footer-links"><span data-en="Navigation &amp; footer">站点导航与页脚</span></h2><a class="action" href="index.html#works">Works →</a><a class="action" href="interest.html">Interests →</a><a class="action" href="about.html">About →</a></article></div>
-</section>
-      <section id="principles" data-keywords="design principles 设计原则 Restraint 克制 Systems 系统 Thinking 思考 Empathy 共情 Intent 意图">
+<section id="principles" data-keywords="design principles 设计原则 Restraint 克制 Systems 系统 Thinking 思考 Empathy 共情 Intent 意图">
         <h1><span data-en="Design Principles">设计原则</span></h1>
         <div class="principle-strip">
           <article style="--delay:0ms">
@@ -392,31 +919,97 @@
           </article>
         </div>
       </section>
-<section id="adoption"><h1><span data-en="Installation">安装</span></h1>        <h2 id="install"><span data-en="Load the stylesheet">引入样式</span></h2>
+<section id="adoption" data-keywords="installation 安装 CSS using tokens"><h1><span data-en="Using Tokens">使用变量</span></h1>        <h2 id="install"><span data-en="Load the stylesheet">引入样式</span></h2>
 <p><span data-en="Save the CSS file alongside the page and load it before your page styles. The font files come from the portfolio’s assets directory.">下载 CSS，放到页面同级目录。在页面样式前加载它。字体文件从作品集的 assets 目录读取。</span></p>
 <a class="action" href="design-tokens.css" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
 <pre>&lt;link rel="stylesheet" href="design-tokens.css"&gt;</pre>
-<h2><span data-en="Adoption guide">全站应用顺序</span></h2><p class="section-note"><span data-en="Start with shared components, then apply the system to individual pages.">先统一共用组件，再把规范应用到各页面。</span></p>
-<ol class="rule-list"><li><span data-en="Load">引入</span> <code>design-tokens.css</code><span data-en=" to standardize color, type and spacing.">，统一色彩、字号和留白。</span></li><li><span data-en="Update the header and footer, then the homepage, About, Interests and case studies.">更新导航与页脚，再应用到首页、About、Interests 和案例页。</span></li><li><span data-en="Check line breaks in both languages, mobile layouts, keyboard navigation and reduced motion before refining the copy.">检查中英文换行、移动端、键盘操作和减少动态效果，再打磨内容。</span></li></ol>
-</section>
+<h2 id="explore"><span data-en="Find a token">查找变量</span></h2>
+<p><span data-en="Search for a name or value such as #2500FD. Use the copy button beside a token to copy its CSS reference.">按名称或色值搜索，例如 #2500FD。点击变量旁的复制按钮，获取 CSS 引用。</span></p>
+<h2 id="usage"><span data-en="Use a CSS variable">引用 CSS 变量</span></h2>
+<pre><code>.project-card {
+  background: var(--color-surface);
+  padding: var(--space-6);
+}</code></pre>
+<a href="#color-surface"><span data-en="Card background">卡片背景</span></a> · <a href="#space-6"><span data-en="Card padding">卡片内边距</span></a></section>
+<section id="changelog"><h1><span data-en="Changelog">更新记录</span></h1><table><thead><tr><th scope="col"><span data-en="Version">版本</span></th><th scope="col"><span data-en="Date">日期</span></th><th scope="col"><span data-en="Changes">改动</span></th></tr></thead><tbody>
+<tr><td><code>05dc422</code></td><td><time>2026-12-16</time></td><td><span data-en="Added five design principles and aligned header transitions.">加入五条设计原则，统一顶部导航动效。</span></td></tr>
+<tr><td><code>d526720</code></td><td><time>2026-12-15</time></td><td><span data-en="Added bilingual documentation and shared progressive blur.">引入双语设计文档和共用的渐进模糊导航。</span></td></tr>
+</tbody></table></section>
     </main>
     <aside class="token-preview" hidden>
       <h2><span data-en="Live preview">实时预览</span></h2>
       <div class="preview-stage"></div>
+      <div id="case-live" data-demo="case-page-layout" hidden>
+        <div class="case-modes">
+          <button type="button" data-mode="desktop"><span data-en="Desktop">桌面</span></button>
+          <button type="button" data-mode="narrow"><span data-en="Mobile">窄屏</span></button>
+        </div>
+        <div class="case-drawing" aria-hidden="true"></div>
+        <div aria-live="polite"><strong></strong><div class="case-note"></div></div>
+      </div>
+      <script defer src="case-preview.js?v=tate-links"></script>
+<div class="pattern-demo" data-demo="site-header" hidden>
+  <iframe class="header-demo" data-page="index.html" loading="lazy" title="首页顶部导航滚动预览" data-en-label="Homepage header scroll preview"></iframe>
+
+</div>
+<div class="pattern-demo" data-demo="site-navigation" hidden>
+<div class="nav-demo"><a href="index.html#works">Works</a><a href="interest.html">Interests</a><a href="about.html">About</a></div>
+</div>
+<div class="pattern-demo" data-demo="buttons" hidden>
+  <div class="example">
+    <button class="action primary" type="button" id="example-search"><span data-en="Search tokens">搜索变量</span></button>
+    <a class="action" href="#motion"><span data-en="Focus and timing →">焦点和时长 →</span></a>
+  </div>
+
+</div>
+<div class="pattern-demo" data-demo="components" hidden>
+<article class="example"><img src="assets/figma/e3462.webp" alt="Tate Date 项目展示" data-en-label="Tate Date project cover" loading="lazy" width="552" height="350"><h2>Tate Date</h2><time datetime="2024">2024</time><a class="action primary" href="tate.html"><span data-en="View case study →">查看案例 →</span></a></article>
+</div>
+<div class="pattern-demo" data-demo="footer" hidden>
+<article class="example inverse"><h2><span data-en="Navigation &amp; footer">站点导航与页脚</span></h2><a class="action" href="index.html#works">Works →</a><a class="action" href="interest.html">Interests →</a><a class="action" href="about.html">About →</a></article>
+</div>
+<div class="pattern-demo" data-demo="article" hidden>
+<article><strong><span data-en="Checking in with a pet">托运旅程中的沟通负担</span></strong><p><span data-en="Time pressure makes it harder for pet owners to communicate with ground staff.">时间压力让宠物主人与地勤之间的沟通更困难。</span></p>
+</article>
+</div>
+<div class="pattern-demo" data-demo="project-overview" hidden>
+<article><small>Boeing</small><br><strong><span data-en="Pet Air Transport">宠物航空运输服务创新</span></strong><p><span data-en="How can airlines reduce uncertainty at check-in?">如何减少宠物托运时的不确定感？</span></p>
+</article>
+</div>
+<div class="pattern-demo" data-demo="chapter-navigation" hidden>
+<div class="chapter-demo"><a href="boeing.html#chapter-1">01 / <span data-en="Discover">探索</span> ↗</a><a href="boeing.html#chapter-2">02 / <span data-en="Define">定义</span> ↗</a><a href="boeing.html#chapter-3">03 / <span data-en="Deliver">交付</span> ↗</a></div>
+</div>
+<div class="pattern-demo" data-demo="figure" hidden>
+<a href="assets/figma/30df2.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figma/30df2.png" alt="宠物主人与航空服务各方的关系图" data-en-label="Map of pet owners and airline service providers"></a>
+</div>
+<div class="pattern-demo" data-demo="caption" hidden>
+<figure><img loading="lazy" src="assets/figma/30df2.png" alt="宠物主人与航空服务各方的关系图" data-en-label="Map of pet owners and airline service providers"><figcaption><span data-en="Pet owners and airline service providers">宠物主人与航空服务各方的关系</span></figcaption></figure>
+</div>
+<div class="pattern-demo" data-demo="next-project" hidden>
+<a href="tate.html"><small><span data-en="Next project">下一个项目</span></small><br><strong>Tate Date →</strong></a>
+</div>
       <code class="preview-name"></code>
       <div class="preview-value"></div>
     </aside>
   </div>
   <dialog id="docs-search" aria-labelledby="search-title">
-    <form method="dialog"><button class="close-search"><span data-en="Close">关闭</span></button></form>
+    <form method="dialog"><button class="close-search" aria-label="关闭" data-en-label="Close">×</button></form>
     <h2 id="search-title"><span data-en="Search">搜索</span></h2>
-    <label for="query"><span data-en="Section, token name or value">章节、token 名称或值</span></label>
-    <input id="query" type="search" autocomplete="off">
+    <div class="docs-query"><img src="assets/search.svg" alt="">
+      <input id="query" type="search" autocomplete="off" aria-label="章节、变量名或值" data-en-label="Section, token name or value">
+      <button type="button" class="clear-search" aria-label="清除搜索" data-en-label="Clear search" hidden>×</button>
+    </div>
     <p id="search-status" role="status"></p>
     <ul id="search-results"></ul>
   </dialog>
-  <footer><div class="wrap"><a class="action" href="#main"><span data-en="Back to top ↑">回到顶部 ↑</span></a></div></footer>
+
+<footer class="portfolio-footer"><div class="footer-aura">
+<div class="bp-art" aria-hidden="true"><img src="assets/brand-glow-halo.svg" alt="" loading="lazy"><img src="assets/brand-glow-core.svg" alt="" loading="lazy"></div>
+<div class="bp-bloom" aria-hidden="true"></div><div class="footer-intro"><div class="footer-title"><h2 data-en="Contact" data-zh="联系">联系</h2></div><p><a href="mailto:liuzl0921@gmail.com">liuzl0921@gmail.com</a></p></div><div class="footer-bottom"><span>© 2026 Zhenli Liu</span></div></div></footer>
   <div id="feedback" role="status"></div>
+  <script src="code-diff.js"></script>
+  <script src="palette.js"></script>
+  <script src="foundations.js?v=palette"></script>
   <script>
     const pageUrl = new URL(location.href);
     let language = pageUrl.searchParams.get('lang');
@@ -455,6 +1048,9 @@
       if (siteNav.classList.contains('open')) { toggleNavigation(false); mobileButton.focus(); }
     });
     matchMedia('(max-width: 640px)').addEventListener('change', () => toggleNavigation(false));
+    document.querySelectorAll('main > [id]').forEach(topic => {
+      topic.dataset.zhTitle = topic.querySelector('h1').textContent;
+    });
     if (english) {
       document.documentElement.lang = 'en';
       document.querySelectorAll('[data-en]').forEach(node => {
@@ -471,10 +1067,36 @@
         meta.content = 'Design guidelines and CSS tokens for Zhenli Liu’s portfolio.';
       });
     }
-    document.querySelectorAll('a[href*=".html"]').forEach(link => {
-      const url = new URL(link.href);
-      url.searchParams.set('lang', languageCode);
-      link.href = url.href;
+    syncPortfolioLinks(languageCode);
+    document.querySelectorAll('.palette-modes > div').forEach(box => {
+      const style = getComputedStyle(box);
+      box.querySelector('code').textContent = ['canvas','ink','accent'].map(name => style.getPropertyValue('--color-'+name).trim()).join('  ');
+    });
+    const word = document.querySelector('.palette-light .vl-type');
+    word.onpointermove = event => {
+      const rect = word.getBoundingClientRect();
+      word.firstElementChild.style.backgroundPosition = (event.clientX-rect.left)/rect.width*100+'% 50%';
+    };
+    word.onpointerleave = () => word.firstElementChild.style.backgroundPosition = '';
+    const modes = document.querySelectorAll('[data-reading]');
+    function setReading(mode) {
+      modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.reading === mode));
+      document.querySelectorAll('.type-case p').forEach(p => {
+        const reading = p.hasAttribute('data-mixed') ? 'mixed' : p.lang.slice(0, 2);
+        p.hidden = mode === 'pair' ? reading === 'zh' : reading !== mode;
+      });
+    }
+    modes.forEach(button => button.addEventListener('click', () => setReading(button.dataset.reading)));
+    setReading(english ? 'en' : 'mixed');
+    const excerpt = document.querySelector(english ? '.type-excerpt p:lang(en)' : '.type-excerpt [data-mixed]');
+    document.querySelector('.type-summary').textContent = excerpt.textContent;
+    // Reuse the brand chapter's five symbols without duplicating SVG IDs or controls.
+    const strip = document.querySelector('.type-strip:not(.palette-strip)');
+    document.querySelectorAll('#brand-language .b-symbols button svg').forEach(symbol => {
+      const copy = symbol.cloneNode(true);
+      copy.querySelector('[id]')?.removeAttribute('id');
+      strip.append(copy);
+      document.querySelector('.palette-strip').append(copy.cloneNode(true));
     });
     const preview = document.querySelector('.header-demo');
     preview.src = preview.dataset.page + '?lang=' + languageCode;
@@ -485,7 +1107,6 @@
     const searchStatus = document.querySelector('#search-status');
     const openSearch = document.querySelector('#open-search');
     document.querySelector('#example-search').addEventListener('click', () => openSearch.click());
-    const sections = [...document.querySelectorAll('main > section')];
     const tokens = [...document.querySelectorAll('[data-copy]')];
     tokens.forEach(button => { button.id = button.dataset.copy.slice(2); });
     const docRules = document.querySelectorAll('.docs-rule button');
@@ -496,15 +1117,31 @@
       });
     }
     syncDocRules();
-    const index = [document.querySelector('#overview'), ...sections, ...tokens].map(target => ({
+    const orderedTopics = [...document.querySelectorAll('.docs-sidebar a')].map(link => {
+      const topic = document.getElementById(link.hash.slice(1));
+      topic.dataset.translation = link.querySelector('span').dataset.en + ' ' + topic.dataset.zhTitle;
+      return topic;
+    });
+    const index = [...orderedTopics, ...tokens].map(target => ({
       target,
       label: target.dataset.copy || target.querySelector('h1').textContent,
-      terms: target.dataset.copy ? (target.closest('.docs-rule') || target).textContent + ' ' + getComputedStyle(target).getPropertyValue(target.dataset.copy) : [target.querySelector('h1').textContent, target.dataset.keywords].join(' ')
+      terms: target.dataset.copy ? (target.closest('.docs-rule') || target).textContent + ' ' + getComputedStyle(target).getPropertyValue(target.dataset.copy) : [target.querySelector('h1').textContent, target.dataset.keywords, target.dataset.translation].join(' ')
     }));
+    const recommendedTopics = ['overview', 'adoption', 'principles', 'brand-concept', 'type', 'colors', 'components', 'changelog'];
+    const clearSearch = search.querySelector('.clear-search');
+    query.placeholder = english ? 'Search sections and tokens' : '搜索章节和变量';
+    clearSearch.addEventListener('click', () => {
+      query.value = '';
+      updateSearch();
+      query.focus();
+    });
     function updateSearch() {
       const term = query.value.trim().toLowerCase();
-      const matches = index.filter(item => term ? item.terms.toLowerCase().includes(term) : !item.target.dataset.copy);
-      searchStatus.textContent = english
+      const matches = term ? index.filter(item => item.terms.toLowerCase().includes(term))
+        : recommendedTopics.map(id => index.find(item => item.target.id === id)).filter(Boolean);
+      clearSearch.hidden = !query.value;
+      results.classList.toggle('recommended', !term);
+      searchStatus.textContent = !term ? (english ? "Recommended links" : "推荐入口") : english
         ? (matches.length === 1 ? '1 result' : matches.length + ' results')
         : matches.length ? '找到 ' + matches.length + ' 项' : '没有找到匹配结果';
       results.replaceChildren(...matches.map(({ target, label }) => {
@@ -531,31 +1168,43 @@
     query.addEventListener('input', updateSearch);
 
     document.querySelectorAll('.color-select').forEach(button => {
+      button.querySelector('.value').textContent = getComputedStyle(button).getPropertyValue(button.dataset.copy).trim().toUpperCase();
       button.removeAttribute('aria-label');
       button.setAttribute('aria-pressed', 'false');
     });
-    const topics = [...document.querySelectorAll('main > [id]')];
-    const menu = document.querySelector('.docs-sidebar details');
-    const narrow = matchMedia('(max-width: 680px)');
-    function sizeMenu() {
-      menu.open = !narrow.matches;
-    }
-    sizeMenu();
-    narrow.addEventListener('change', sizeMenu);
     const panel = document.querySelector('.token-preview');
     const stage = panel.querySelector('.preview-stage');
     let selectedButton;
     window.addEventListener('resize', () => {
       syncDocRules();
-      if (selectedButton?.dataset.copy.startsWith('--docs-')) renderToken(selectedButton);
+      if (!stage.hidden && selectedButton?.dataset.copy?.startsWith('--docs-')) renderToken(selectedButton);
     });
+    buildFoundations(english, renderToken);
+    const palettePreview = setupPalette(panel, english, renderToken);
     function renderToken(button) {
+      if (button.matches('.color-select') && !palettePreview.select(button)) return;
+      const topic = button.closest('main > section');
+      topic.querySelectorAll('[data-example]').forEach(row => {
+        row.setAttribute('aria-pressed', row.dataset.example === button.id);
+      });
       selectedButton?.removeAttribute('data-preview');
       if (selectedButton?.matches('.color-select')) selectedButton.setAttribute('aria-pressed', 'false');
       selectedButton = button;
       if (button.matches('.color-select')) button.setAttribute('aria-pressed', 'true');
       button.dataset.preview = 'true';
-      const key = button.dataset.copy;
+      drawToken(button,panel);
+      const local = topic.querySelector('[id$="-source-preview"]:not([hidden])');
+      if (local) drawToken(button,local);
+    }
+    document.querySelectorAll('.type-roles [data-role-font]').forEach(row => {
+      const previewRole = () => renderToken(row);
+      row.addEventListener('pointerenter', previewRole);
+      row.addEventListener('focus', previewRole);
+      row.addEventListener('click', previewRole);
+    });
+    function drawToken(button,panel) {
+      const stage = panel.querySelector('.preview-stage');
+      const key = button.dataset.roleFont || button.dataset.copy;
       const resolved = getComputedStyle(button).getPropertyValue(key).trim();
       const value = button.closest('#type') ? resolved : 'var(' + key + ')';
       panel.querySelector('.preview-name').textContent = key;
@@ -564,7 +1213,21 @@
       sample.className = 'preview-sample';
       sample.textContent = english ? 'View project →' : '查看项目 →';
       stage.replaceChildren(sample);
-      if (key === '--motion-header') {
+      if (button.dataset.roleFont) {
+        const examples = {
+          '--type-project-group': ['精选作品', 'Selected Works', '-.045em'],
+          '--type-project-card': ['Tate Date', 'Tate Date', english ? '-.36px' : 'normal'],
+          '--case-type-statement': ['以艺术', 'Art', english ? '-.065em' : '-.025em'],
+          '--case-type-summary': ['Tate Date 探索艺术如何帮助年轻的博物馆访客开启对话。', 'Tate Date explores how art can help young museum visitors start conversations.', 'normal'],
+          '--case-type-chapter': ['探索与研究', 'Research', '-.045em']
+        };
+        const [zh, en, tracking] = examples[key];
+        sample.classList.add('preview-text', 'role-specimen');
+        sample.style.font = resolved;
+        sample.style.letterSpacing = tracking;
+        sample.textContent = english ? en : zh;
+        panel.querySelector('.preview-name').textContent = button.querySelector('th').textContent;
+      } else if (key === '--motion-header') {
         const demo = document.createElement('button');
         demo.type = 'button';
         demo.className = 'motion-demo';
@@ -608,7 +1271,12 @@
         }
       } else if (key.startsWith('--color-')) {
         const role = key.slice(8);
-        if (['canvas', 'surface', 'subtle', 'inverse', 'accent'].includes(role)) {
+        if (palettePreview.draw(role,stage)) return;
+        if (role.startsWith('brand-') || role.startsWith('nav-') || ['experience','education'].includes(role)) {
+          sample.style.background = value;
+          sample.style.color = ['brand-charcoal','brand-blue','experience','nav-about'].includes(role) ? 'white' : '#161618';
+          sample.textContent = button.querySelector('strong').textContent;
+        } else if (['canvas', 'surface', 'subtle', 'inverse', 'accent'].includes(role)) {
           sample.style.background = value;
           if (role === 'inverse' || role === 'accent') sample.style.color = 'white';
         } else if (role === 'line') {
@@ -618,16 +1286,58 @@
           if (role.startsWith('nav-')) sample.textContent = role.slice(4).replace(/^./, c => c.toUpperCase());
           if (role.startsWith('on-')) sample.style.background = 'var(--color-' + role.slice(3) + ')';
         }
+      } else if (key.startsWith('--case-type-')) {
+        sample.classList.add('preview-text');
+        sample.style.font = value;
+        sample.textContent = english ? 'Aa' : '案例';
+      } else if (key === '--case-cover-height') {
+        sample.classList.add('preview-container');
+        sample.style.height = 'min(96px, 12svh)';
+        const cover = document.createElement('div');
+        cover.style.height = value;
+        cover.style.position = 'absolute';
+        cover.style.visibility = 'hidden';
+        document.body.append(cover);
+        const ratio = cover.offsetHeight / innerHeight;
+        cover.removeAttribute('style');
+        cover.style.height = Math.min(100, ratio * 100) + '%';
+        sample.replaceChildren(cover);
+      } else if (['--case-columns','--case-sidebar-span','--case-content-span'].includes(key)) {
+        sample.className = 'case-column-sample';
+        const count = Number(getComputedStyle(button).getPropertyValue('--case-columns'));
+        const start = key === '--case-content-span' ? count - Number(resolved) : 0;
+        sample.replaceChildren();
+        for (let i = 0; i < count; i++) {
+          const bar = document.createElement('span');
+          if (i >= start && i < start + Number(resolved)) bar.className = 'highlight';
+          sample.append(bar);
+        }
       } else if (key.startsWith('--type-') || key.startsWith('--font-')) {
         sample.classList.add('preview-text');
-        sample.textContent = key === '--type-display-xl' ? 'Z' : key === '--type-display' ? (english ? 'A' : '研') : english ? 'Research' : '研究';
-        if (key.startsWith('--type-')) sample.style.font = value;
-        else sample.style.fontFamily = value;
+        const specimen = button.closest('.row')?.querySelector('.sample');
+        sample.textContent = specimen?.textContent || (english ? 'Research' : '研究');
+        if (key.startsWith('--type-')) {
+          sample.style.font = value;
+          if (key === '--type-title') sample.textContent = english ? 'Type' : '字体';
+          if (key === '--type-heading-l') sample.textContent = english ? 'Scale' : '层级';
+        }
+        else {
+          sample.style.fontFamily = value;
+          const faces = {'--font-brand': 'Zhenli.', '--font-body': 'Tate Date', '--font-hero': '以系统思考', '--font-code': '16px / 1.65'};
+          sample.textContent = faces[key] || sample.textContent;
+          if (key === '--font-hero') sample.lang = 'zh-CN';
+          if (key === '--font-brand') {
+            sample.style.fontWeight = english ? '500' : '400';
+            sample.style.letterSpacing = '-.074em';
+          }
+          if (key === '--font-hero') sample.style.fontWeight = '450';
+          sample.style.fontSize = key === '--font-brand' ? '48px' : key === '--font-code' ? '18px' : '28px';
+        }
       } else if (key.startsWith('--blur-')) {
         sample.classList.add('preview-blur');
         sample.textContent = 'Zhenli.';
         sample.style.setProperty('--preview-blur', value);
-      } else if (key.startsWith('--space-') || key === '--layout-gap' || key === '--layout-gutter') {
+      } else if (key.startsWith('--space-') || key === '--layout-gap' || key === '--case-column-gap' || key === '--layout-gutter') {
         sample.classList.add('preview-space');
         sample.replaceChildren(document.createElement('span'), document.createElement('span'));
         if (key === '--layout-gutter') sample.style.paddingInline = value;
@@ -692,13 +1402,13 @@
 
     function showTopic() {
       const target = document.getElementById(location.hash.slice(1));
-      if (target?.id === 'main' && topics.some(topic => topic.hidden)) {
+      if (target?.id === 'main' && orderedTopics.some(topic => topic.hidden)) {
         window.scrollTo(0, 0);
         target.focus({ preventScroll: true });
         return;
       }
-      const active = target?.closest('main > [id]') || document.querySelector('#colors');
-      topics.forEach(topic => topic.hidden = topic !== active);
+      const active = target?.closest('main > [id]') || document.querySelector('#overview');
+      orderedTopics.forEach(topic => topic.hidden = topic !== active);
       document.querySelectorAll('.docs-sidebar a').forEach(link => {
         if (link.hash === '#' + active.id) {
           link.setAttribute('aria-current', 'page');
@@ -707,10 +1417,14 @@
         else link.removeAttribute('aria-current');
       });
       document.title = active.querySelector('h1').textContent + ' · Design System | Zhenli Liu';
-      const selected = target?.matches('[data-copy]') ? target : active.querySelector('[data-copy]');
-      panel.hidden = !selected;
+      const selected = target?.matches('[data-copy]') ? target :
+        document.getElementById(active.dataset.initialToken) || active.querySelector('[data-copy]');
+      const demo = panel.querySelector('[data-demo="' + active.id + '"]');
+      panel.querySelectorAll('[data-demo]').forEach(item => item.hidden = item !== demo);
+      panel.querySelectorAll('.preview-stage, .preview-name, .preview-value').forEach(item => item.hidden = !!demo);
+      panel.hidden = !selected && !demo;
+      palettePreview.activate(active.id === 'colors');
       if (selected) renderToken(selected);
-      if (narrow.matches) menu.open = false;
       if (target && active.contains(target) && target !== active) {
         target.scrollIntoView();
         if (target.matches('button')) target.focus({ preventScroll: true });
@@ -731,36 +1445,54 @@
     });
     showTopic();
     if (location.hash === '#search') {
-      history.replaceState(null, '', location.pathname + location.search + '#colors');
+      history.replaceState(null, '', location.pathname + location.search + '#overview');
       openSearch.click();
     }
 
     const feedback = document.querySelector('#feedback');
     let feedbackTimer;
-    async function copyText(text) {
+    async function copyText(text, icon) {
       clearTimeout(feedbackTimer);
       try {
         await navigator.clipboard.writeText(text);
+        if (icon) {
+          icon.dataset.copied = '';
+          setTimeout(() => delete icon.dataset.copied, 1600);
+        }
         feedback.textContent = english ? 'Copied ✓' : '已复制 ✓';
       } catch {
-        feedback.textContent = (english ? 'Copy manually: ' : '请手动复制 ') + text;
+        if (icon?.closest('.case-source')) {
+          const block = icon.nextElementSibling;
+          block.focus();
+          window.getSelection().selectAllChildren(block);
+          feedback.textContent = english ? 'Code selected. Copy manually.' : '已选中代码，请手动复制';
+        } else feedback.textContent = (english ? 'Copy manually: ' : '请手动复制 ') + text;
       }
       feedbackTimer = setTimeout(() => feedback.textContent = '', 3000);
     }
     tokens.forEach(button => {
       const control = button.parentElement.querySelector('.copy-token') || button;
+      if (control !== button) button.addEventListener('click', () => copyText('var(' + button.dataset.copy + ')'));
       control.title = english ? 'Copy token' : '复制变量';
       control.addEventListener('click', () => copyText('var(' + button.dataset.copy + ')'));
     });
     document.querySelectorAll('main pre').forEach(block => {
       const wrapper = document.createElement('div');
       wrapper.className = 'code-box';
+      const download = block.closest('.case-source') && block.parentElement.querySelector(':scope > a[download]');
+      if (download) {
+        download.title = download.getAttribute('aria-label');
+        block.replaceWith(wrapper);
+        wrapper.append(download, block);
+        return;
+      }
       const copy = document.createElement('button');
       copy.type = 'button';
-      copy.textContent = english ? 'Copy code' : '复制代码';
+      copy.title = english ? 'Copy code' : '复制代码';
+      copy.setAttribute('aria-label', copy.title);
       const cleanCode = block.cloneNode(true);
       cleanCode.querySelectorAll('del').forEach(line => line.remove());
-      copy.addEventListener('click', () => copyText(cleanCode.textContent));
+      copy.addEventListener('click', () => copyText(cleanCode.textContent, copy));
       block.replaceWith(wrapper);
       wrapper.append(copy, block);
     });

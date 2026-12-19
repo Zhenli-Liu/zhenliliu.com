@@ -2,7 +2,6 @@
 @font-face{font-family:Avenir;src:local('Avenir');font-weight:400;font-display:swap}
 @font-face{font-family:Avenir;src:local('Avenir Medium');font-weight:500;font-display:swap}
 .site-page{--paper:#fff;background:#fff;font-family:Avenir,'Albert Sans',MiSans,sans-serif}
-.site-page .home-header{background:rgba(255,255,255,.83);backdrop-filter:blur(5.35px)}
 .site-page .header-inner{max-width:1440px}
 .site-page main{max-width:1440px;margin:auto}
 .site-page .identity{height:auto;min-height:0;border:0;background:#f7f7f7;padding:140px 54px;display:grid;gap:78px}
@@ -68,8 +67,8 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 .experience .role{grid-column:2;grid-row:1;padding-bottom:9px}
 .experience .role small{display:block;font-size:16px;color:#727272}
 .experience .expand-icon{grid-column:3;grid-row:1;width:13px;height:13px;margin-top:5px;transition:transform .22s ease,filter .22s ease}
-.experience{--experience-accent:#30f}
-.experience.education{--experience-accent:#fe01f1}
+.experience{--experience-accent:var(--color-experience,#2500fd)}
+.experience.education{--experience-accent:var(--color-education,#fe01f0)}
 .experience .role>span{transition:color .22s ease}
 .experience summary:after{transition:border-color .22s ease}
 .experience summary:focus-visible{outline:2px solid var(--experience-accent);outline-offset:8px;border-radius:2px}
@@ -88,21 +87,26 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 .experience .detail{margin-left:320px;padding:16px 20px 16px 0;border-bottom:1px solid #dadada;color:#727272;font-size:16px}
 .detail p{margin-bottom:14px;white-space:pre-line}.detail a{display:inline-flex;min-height:44px;align-items:center;color:#2500fd;text-decoration:underline;text-underline-offset:4px}
 .interest-hero{padding:120px 120px 64px}
-.interest-heading{font-size:48px;font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.interest-heading{font-family:"Albert Sans",MiSans,sans-serif;font-size:clamp(22px,4.1vw,42px);font-weight:400;line-height:1.18;letter-spacing:-.02em}
 .interest-heading img{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-inline:.12em}
+@keyframes interest-icon-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){
+ .interest-heading img:nth-of-type(1){animation:interest-icon-spin 7s linear infinite}
+ .interest-heading img:nth-of-type(2){animation:interest-icon-spin 11s linear infinite}
+}
 .interest-entry{margin:0;padding:0 120px 80px}
 .interest-entry>img,.ascii-media{display:block;width:100%;height:auto;aspect-ratio:1272/868;object-fit:cover}
 .interest-entry figcaption{margin-top:32px}
-.interest-entry h2{font-size:24px;font-weight:500;line-height:1.45;letter-spacing:-.02em}
-.interest-entry p{font-size:20px;line-height:1.45;color:#737373;margin-top:8px;white-space:pre-line}
-.ascii-entry{padding:47px 116px 77px}.ascii-media+.ascii-media{margin-top:32px}
+.interest-entry h2{font-family:"Albert Sans",MiSans,sans-serif;font-size:24px;font-weight:500;line-height:1.45;letter-spacing:-.02em}
+.interest-entry p{font-size:17px;line-height:1.45;color:#737373;margin-top:8px;white-space:pre-line}
+.ascii-entry{padding:47px 116px 77px}
 .media-note{font-size:14px!important}.media-note a{text-decoration:underline;text-underline-offset:3px}
 @media(min-width:541px) and (max-width:1000px){
  .site-page .hero-intro{grid-template-columns:1fr;gap:78px}.site-page .identity-diagram{width:100%}
  .work-group{padding-inline:94px}.project-grid{gap:60px 32px}
  .about-title{padding-inline:64px}.bio-wrap{padding-inline:60px}.experience{padding-inline:64px}
  .experience summary{grid-template-columns:200px minmax(0,1fr) 20px}.experience summary:after{left:200px}.experience .detail{margin-left:200px}
- .interest-hero,.interest-entry{padding-left:64px;padding-right:64px}.interest-heading{font-size:36px}
+ .interest-hero,.interest-entry{padding-left:64px;padding-right:64px}
 }
 @media(max-width:540px){
  .site-page .header-inner{padding-inline:24px}.site-page .header-divider{display:none}
@@ -125,9 +129,9 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
  .experience .role{grid-column:1;grid-row:1 / span 2;font-size:18px;padding:0 0 9px}
  .experience .role small{margin-top:8px}.experience .expand-icon{grid-column:2;grid-row:2;justify-self:end;align-self:end;margin-bottom:9px}
  .experience summary:after{left:0}.experience .detail{margin-left:0}
- .interest-hero{padding:56px 44px 23px}.interest-heading{font-size:24px;line-height:1.4}
- .interest-entry{padding:0 44px 30px}.interest-entry h2{font-size:22px}.interest-entry p{font-size:16px}
- .ascii-entry{padding-top:47px;padding-bottom:77px}.ascii-media+.ascii-media{margin-top:32px}
+ .interest-hero{padding:56px 44px 23px}
+ .interest-entry{padding:0 44px 30px}.interest-entry h2{font-size:22px}.interest-entry p{font-size:15px}
+ .ascii-entry{padding-top:47px;padding-bottom:77px}
 }
 @media(max-width:359px){
  .site-page .identity{padding-inline:32px}.site-page .name{font-size:76px}

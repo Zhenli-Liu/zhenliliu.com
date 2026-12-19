@@ -1,0 +1,12 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="543" cy="541" rx="226" ry="234" fill="#FE01EF" fill-opacity=".77" filter="url(#halo)"/>
+  <ellipse cx="535.5" cy="655" rx="166.5" ry="87" fill="#FE01EF" fill-opacity=".47" filter="url(#reflection)"/>
+  <defs>
+    <filter id="halo" x="205" y="195" width="676" height="692" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="56"/>
+    </filter>
+    <filter id="reflection" x="267" y="466" width="537" height="378" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="51"/>
+    </filter>
+  </defs>
+</svg>

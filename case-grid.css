@@ -1,0 +1,191 @@
+/* Case-study grid: a 12-column cover and two aligned 3 + 9 sections. */
+body[data-case] .case-grid-pilot {
+  --case-gutter: var(--layout-gutter);
+  --case-gap: var(--case-column-gap);
+  --case-grid: repeat(var(--case-columns), minmax(0, 1fr));
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--layout-max);
+  margin-inline: auto;
+  padding: 64px var(--case-gutter) 0;
+  background: var(--color-canvas);
+}
+.case-grid-pilot .full-bleed-art {
+  width: 100%;
+  margin: 0;
+}
+.case-grid-pilot .case-introduction {
+  display: grid;
+  grid-template-columns: var(--case-grid);
+  gap: var(--case-gap);
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 64px);
+  padding-bottom: clamp(32px, 4vw, 64px);
+  border-bottom: 1px solid var(--color-line);
+}
+.case-grid-pilot .case-introduction-art {
+  grid-column: span var(--case-sidebar-span);
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.case-grid-pilot .case-introduction-copy { grid-column: span var(--case-content-span); min-width: 0; }
+.case-grid-pilot .case-introduction h1 {
+  margin: 0 0 var(--space-4);
+  font: var(--case-type-statement);
+  letter-spacing: -.065em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.case-grid-pilot .case-introduction h1 span:first-child { color: var(--color-nav-interests); }
+.case-grid-pilot .case-summary {
+  margin: 0;
+  max-width: var(--layout-reading);
+  font: var(--case-type-summary);
+  color: var(--color-ink);
+}
+.case-grid-pilot .case-credits {
+  margin-top: var(--space-6);
+  font: var(--type-meta);
+  color: var(--color-muted);
+}
+.case-grid-pilot .case-credits p { margin: 0 0 2px; }
+.case-grid-pilot .case-credits strong { font-weight: 600; }
+html[lang] body[data-case] .case-grid-pilot > .reading-layout {
+  display: grid;
+  grid-template-columns: var(--case-grid);
+  gap: var(--case-gap);
+  margin: clamp(28px, 3vw, 48px) 0 0;
+  align-items: start;
+}
+.case-grid-pilot .reading-layout > aside { grid-column: span var(--case-sidebar-span); min-width: 0; }
+.case-grid-pilot .reading-layout > .chapters { grid-column: span var(--case-content-span); min-width: 0; }
+.case-grid-pilot .toc { width: 100%; max-width: 100%; padding-right: var(--space-3); }
+.case-grid-pilot .synced-chapter [data-name="Heading"] { padding-top: 0 !important; }
+body[data-case] .case-grid-pilot .synced-chapter [data-name="Heading"] > .design-node {
+  font: var(--case-type-chapter) !important;
+  letter-spacing: -.045em;
+}
+html[lang] .case-grid-pilot > .read-next {
+  margin-inline: calc((100% + var(--case-gap)) / 4) 0;
+}
+@media (max-width: 699px) {
+  .case-grid-pilot .case-introduction { grid-template-columns: 1fr; }
+  .case-grid-pilot .case-introduction-copy { grid-column: 1; grid-row: 1; }
+  .case-grid-pilot .case-introduction-art { grid-column: 1; max-width: 337px; }
+  html[lang] body[data-case] .case-grid-pilot > .reading-layout { grid-template-columns: 1fr; }
+  .case-grid-pilot .reading-layout > :is(aside,.chapters) { grid-column: 1; }
+  html[lang] .case-grid-pilot > .read-next { margin-inline: 0; }
+}
+
+/* Viewport-wide cover with the reading grid beginning beneath it. */
+body[data-case] main.case-page.case-grid-pilot { padding-top: 0; }
+body[data-case] .case-grid-pilot > .full-bleed-art {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-inline: calc(50% - 50vw);
+  height: var(--case-cover-height) !important;
+  overflow: hidden !important;
+}
+body[data-case] .case-grid-pilot > .full-bleed-art:not(.publication-gallery) img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
+}
+@media (max-width: 699px) {
+  body[data-case] .case-grid-pilot > .full-bleed-art {
+    /* Keep the original artwork intact on narrow screens pending a portrait crop. */
+    height: auto !important;
+    margin-top: 64px;
+  }
+  body[data-case] .case-grid-pilot > .full-bleed-art:not(.publication-gallery) img {
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
+
+.case-grid-pilot .read-next .next-case-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+.case-grid-pilot .read-next .next-case-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 6vw, 72px);
+  height: clamp(44px, 6vw, 72px);
+  margin-top: 0;
+  aspect-ratio: 1;
+  -webkit-mask: none;
+  mask: none;
+  background: #2500fd;
+  color: #fff;
+  font: 400 clamp(24px, 3vw, 40px)/1 "Albert Sans", sans-serif;
+}
+.case-grid-pilot .read-next .next-case-arrow svg { width: 56%; height: 56%; }
+.case-grid-pilot .read-next .next-case-link:is(:hover,:focus-visible) .next-case-arrow {
+  color: #fff;
+  transform: none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .case-grid-pilot .read-next .next-case-arrow {
+    opacity: 0;
+    translate: -8px 0;
+    transition: opacity var(--motion-header), translate var(--motion-header);
+  }
+  .case-grid-pilot .read-next:is(:hover,:focus-within) .next-case-arrow {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .case-grid-pilot .read-next .next-case-arrow { transition: none; translate: none; }
+}
+
+.case-grid-pilot :is(.case-introduction-copy, .read-next, .case-chapter-title) { overflow-wrap: anywhere; }
+.case-grid-pilot .case-introduction h1:lang(zh) { letter-spacing: -.025em; }
+body[data-case] .case-grid-pilot .chapter h2.case-chapter-title {
+  font: var(--case-type-chapter);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--color-ink);
+}
+.case-grid-pilot.l2 .chapter .l2-column:has(> div > .case-chapter-title) { padding-top: 0 !important; }
+.case-grid-pilot .case-credits a { display: inline-block; margin-top: var(--space-2); }
+body[data-case] .case-grid-pilot > .publication-gallery {
+  padding: 0;
+  --gallery-width: calc(var(--case-cover-height) * .744);
+  --gallery-step: calc(4 * (var(--gallery-width) + 16px));
+}
+body[data-case] .case-grid-pilot .publication-gallery .gallery-group img {
+  width: var(--gallery-width);
+  height: var(--case-cover-height);
+}
+@media (max-width: 699px) {
+  body[data-case] .case-grid-pilot > .publication-gallery { --gallery-width: 48vw; }
+  body[data-case] .case-grid-pilot .publication-gallery .gallery-group img { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-case] .case-grid-pilot > .publication-gallery { overflow-x: auto !important; }
+}
+
+/* Keep embedded lettering and diagram labels within the visible cover. */
+@media (min-width: 700px) {
+  body[data-case="tate"] .case-grid-pilot > .full-bleed-art {
+    height: clamp(min(36vw, 620px), var(--case-cover-height), 37.1vw) !important;
+  }
+  body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
+    height: clamp(min(46vw, 620px), var(--case-cover-height), 63vw) !important;
+  }
+  body[data-case="boeing"] .case-grid-pilot > .full-bleed-art {
+    max-height: 38vw;
+  }
+}
+body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-art {
+  background: #000;
+}

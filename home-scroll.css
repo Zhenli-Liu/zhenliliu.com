@@ -1,0 +1,110 @@
+/* Keep the normal layout as the fallback. The gallery itself tracks page
+   scroll so horizontal swipes do not restart the entrance. */
+@supports (animation-timeline: view()) and (animation-range: entry-crossing 0% entry-crossing 100px) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .home-page #hero { view-timeline-name: --hero-scroll; }
+    .home-page #hero .strip:not([inert]) .sign {
+      animation: symbol-drift ease-out both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit-crossing 18% exit-crossing 60%;
+    }
+    .home-page #hero .identity-copy {
+      animation: name-exit linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit-crossing 4% exit-crossing 38%;
+    }
+    .home-page .work-group { position: relative; isolation: isolate; }
+    .home-page .work-group::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0 0 auto;
+      height: clamp(140px, 24svh, 240px);
+      background:
+        radial-gradient(ellipse 26% 48% at 40% 42%, rgb(37 0 253 / 7%), transparent),
+        radial-gradient(ellipse 22% 42% at 58% 40%, var(--wash, rgb(2 254 179 / 9%)), transparent);
+      animation: color-wash linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0% exit-crossing 0%;
+    }
+    .home-page .additional-works { --wash: rgb(254 1 240 / 7%); }
+    .home-page .work-group h2 {
+      animation: works-title ease-out both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0% entry-crossing min(185px, 25svh);
+    }
+    .home-page .project-grid {
+      view-timeline-name: --gallery-scroll;
+      overflow-y: hidden;
+      --step: min(4svh, 32px);
+    }
+    .home-page .project-grid > :nth-child(2) { --lag: var(--step); }
+    .home-page .project-grid > :nth-child(3) { --lag: calc(2 * var(--step)); }
+    .home-page .project-grid > :nth-child(n+4) { --lag: calc(3 * var(--step)); }
+    .home-page .project-grid > *, .home-page .project-card > img {
+      animation: works-enter cubic-bezier(.22,.55,.34,1) both;
+      animation-timeline: --gallery-scroll;
+      animation-range: entry-crossing var(--lag, 0px) entry-crossing calc(min(320px, 42svh) + var(--lag, 0px));
+    }
+    .home-page .project-card > img {
+      animation-name: image-settle;
+      animation-timing-function: ease-out;
+      animation-range-end: entry-crossing calc(min(440px, 56svh) + var(--lag, 0px));
+    }
+    .home-page .footer-brands { view-timeline-name: --logos-scroll; }
+    .home-page .footer-logos li {
+      animation: page-rise ease-out both;
+      animation-timeline: --logos-scroll;
+      animation-range: entry-crossing 0% entry-crossing 105px;
+    }
+    .home-page .footer-logos li:nth-child(n+4) { animation-range-end: entry-crossing 130px; }
+    .home-page .footer-logos li:nth-child(n+7) { animation-range-end: entry-crossing 155px; }
+    .home-page .footer-contact-surface { view-timeline-name: --contact-scroll; }
+    .home-page .footer-intro {
+      animation: page-rise ease-out both;
+      animation-timeline: --contact-scroll;
+      animation-range: entry-crossing 5% entry-crossing 40%;
+    }
+    .home-page .footer-aura::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0;
+      background: radial-gradient(ellipse 30% 36% at 32% 30%, #02feb325, #2500fd38 44%, #fe01f018 66%, transparent);
+      animation: contact-light linear both;
+      animation-timeline: --contact-scroll;
+      animation-range: entry-crossing 0% entry-crossing 75%;
+    }
+    .home-page :is(.project-grid > *, .footer-intro, .identity-copy):focus-within { animation: none; }
+  }
+}
+@keyframes symbol-drift {
+  from { translate: 0 0; }
+  to { translate: 0 calc((var(--i) - 2) * 40px); }
+}
+@keyframes name-exit { to { opacity: .35; } }
+@keyframes page-rise {
+  from { opacity: .28; translate: 0 24px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes works-title {
+  from { opacity: .08; translate: 0 42px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes works-enter {
+  from { opacity: .08; translate: 0 min(10svh, 76px); }
+  to { opacity: 1; translate: none; }
+}
+@keyframes image-settle { from { scale: 1.14; } to { scale: 1; } }
+@keyframes color-wash {
+  from { opacity: 0; translate: -8% 0; }
+  40% { opacity: 1; }
+  to { opacity: 0; translate: 0 0; }
+}
+@keyframes contact-light {
+  from { opacity: 0; translate: 12% 8%; }
+  45% { opacity: 1; }
+  to { opacity: 0; translate: 0 0; }
+}

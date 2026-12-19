@@ -10,6 +10,13 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: MiSans;
+  src: url("assets/misans.ttf") format("truetype");
+  font-weight: 150 700;
+  font-display: swap;
+  unicode-range: U+2000-206F, U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-3134F;
+}
 :root {
   --color-canvas: #ffffff;
   --color-surface: #f7f7f7;
@@ -18,18 +25,24 @@
   --color-secondary: #424242;
   --color-muted: #737373;
   --color-line: #dadada;
-  --color-accent: #2500fd;
-  --color-nav-works: #02feb3;
-  --color-nav-interests: #fe01f0;
+  --color-brand-blue: #2500fd;
+  --color-brand-mint: #02feb3;
+  --color-brand-pink: #fe01f0;
+  --color-brand-charcoal: #161618;
+  --color-brand-mist: #eeeef0;
+  --color-accent: var(--color-brand-blue);
+  --color-nav-works: var(--color-brand-mint);
+  --color-nav-interests: var(--color-brand-pink);
   --color-nav-about: var(--color-accent);
-  --color-experience: #3300ff;
-  --color-education: #fe01f1;
+  --color-experience: var(--color-brand-blue);
+  --color-education: var(--color-brand-pink);
   --color-on-accent: var(--color-canvas);
   --color-inverse: var(--color-ink);
   --color-on-inverse: var(--color-canvas);
   --font-code: ui-monospace, monospace;
   --font-body: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-heading: var(--font-body);
+  --font-hero: "Albert Sans", MiSans, var(--font-body);
   --font-brand: "Albert Sans", var(--font-body);
   /* Linear interpolation between 390px and 1440px. */
   --type-display: 600 clamp(44px, calc(44px + (100vw - 390px) * 36 / 1050), 80px)/1.1 var(--font-heading);
@@ -52,6 +65,15 @@
   --layout-reading: 68ch;
   --layout-gutter: clamp(20px, 5vw, 64px);
   --layout-gap: clamp(16px, 3vw, 40px);
+  --case-columns: 12;
+  --case-sidebar-span: 3;
+  --case-content-span: 9;
+  --case-column-gap: clamp(16px, 2vw, 32px);
+  --case-cover-height: clamp(360px, 58svh, 620px);
+  --case-type-statement: 650 clamp(38px, 6vw, 86px)/1.02 var(--font-brand);
+  --case-type-summary: 400 clamp(16px, 1.7vw, 20px)/1.6 var(--font-body);
+  --case-type-chapter: 650 clamp(28px, 3.2vw, 46px)/1.14 var(--font-brand);
+
   --control-min: 44px;
   --radius-media: 0px;
   --radius-control: 4px;

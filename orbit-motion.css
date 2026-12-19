@@ -1,0 +1,8 @@
+.orbit-glint{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 90deg,white,transparent 10% 90%,white);
+  mask-image:radial-gradient(closest-side,transparent 72%,black 83%,transparent 94%);
+  rotate:var(--bearing,0rad);opacity:var(--power,.5);
+  transition:rotate .55s var(--ease-out),opacity .45s;
+}
+@media(prefers-reduced-motion:reduce){.orbit-glint{transition:none}}

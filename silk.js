@@ -74,7 +74,7 @@ const principles = [
     ],
     [
       "Design with intent.",
-      "让每个设计决定都有目的。"
+      "决策有目的。"
     ],
     [
       "Ask what each choice helps someone do. Use motion, for example, to show what changed after a click.",
@@ -105,15 +105,12 @@ function draw(layer){
    const dots=hub.querySelector('.satellites')
    ring.className='silk-light'
    ring.ariaHidden='true'
-   ring.innerHTML='<div class="silk-halo"></div><div class="silk-ribbon"></div><div class="silk-edge"></div><div class="silk-glint"></div>'
+   ring.innerHTML='<div class="silk-halo"></div><div class="silk-ribbon"></div><div class="silk-edge"></div><div class="orbit-glint"></div>'
    hub.querySelector('.mark').before(ring)
-   let bearing=0
+   const followLight=portfolioOrbit.followLight(ring.querySelector('.orbit-glint'))
    hub.followLight=(x,y,width)=>{
-    const delta=Math.atan2(y,x)-bearing
-    bearing+=Math.atan2(Math.sin(delta),Math.cos(delta))
+    const bearing=followLight(x,y,width)
     dots.style.rotate=(bearing*.32)+'rad'
-    ring.style.setProperty('--bearing',bearing+'rad')
-    ring.style.setProperty('--power',Math.min(.96,Math.hypot(x,y)*2/width))
    }
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     ring.animate([{opacity:0,transform:'scale(.36)'},{opacity:1,transform:'none'}],
@@ -180,7 +177,7 @@ function animateIdentity(){
   const angle=(i*72-234)*Math.PI/180
   const ghost=document.createElement('div')
   ghost.className='seed n'+i
-  ghost.style.cssText=`background:${palette[i]}`
+  ghost.style.cssText=`background:var(--principle-dark-fill,${palette[i]})`
   ghost.innerHTML=b.querySelector('svg').outerHTML.replaceAll('principle-axis','seed-axis')
   layer.append(ghost)
   const width=ghost.offsetWidth,height=ghost.offsetHeight
@@ -256,7 +253,8 @@ function mountHalo(trigger,role,listen,signal,moving){
   bloom.style.backgroundImage=gradient('glow','calc(var(--light-x) - 300px)','calc(var(--light-y) - 300px)')
   bloom.style.opacity='var(--aura-opacity)'
   halo.append(bloom)
-  document.body.append(halo)
+  hero.append(halo)
+  const header=document.querySelector(".home-header")
   for(const el of [trigger,role]){
     el.dataset.copy=el.textContent
     el.style.setProperty('--ink',gradient('ink','var(--ink-left)','var(--ink-top)'))
@@ -273,12 +271,18 @@ function mountHalo(trigger,role,listen,signal,moving){
     const { front, middle, back } = positions.current
     const { x, y } = front
     const size=400
-    const bylineBounds=trigger.closest('.byline').getBoundingClientRect()
-    const dx=x*size-bylineBounds.left-bylineBounds.width/2
-    const dy=y*size-bylineBounds.top-bylineBounds.height/2
-    const near=trigger.matches('[aria-expanded=true]')?0:Math.max(0,1-Math.hypot(dx,dy)/250)
+    const identityBounds=trigger.closest('.identity-copy').getBoundingClientRect()
+    const dx=Math.max(identityBounds.left-x*size,0,x*size-identityBounds.right)
+    const dy=Math.max(identityBounds.top-y*size,0,y*size-identityBounds.bottom)
+    const reach=Math.max(180,Math.min(300,identityBounds.width+100))
+    const near=trigger.matches('[aria-expanded=true]')?0:Math.max(0,1-Math.hypot(dx,dy)/reach)
     const amount=near*near*(3-2*near)
-    target.scale=.14+.86*amount
+    const headerBounds=header?.getBoundingClientRect()
+    const headerDistance=headerBounds ? Math.max(0,y*size-headerBounds.bottom,headerBounds.top-y*size) : Infinity
+    const headerProximity=Math.max(0,1-headerDistance/220)
+    const headerScale=.14+.55*headerProximity**2
+    const textScale=.14+.86*amount
+    target.scale=Math.max(textScale,headerScale)
     const style = halo.style
     const lagX = back.x - x
     const lagY = back.y - y
@@ -306,25 +310,16 @@ function mountHalo(trigger,role,listen,signal,moving){
       style?.setProperty(`--${layer.name}-y`, `${(center.y + layer.y) * size}px`)
       style?.setProperty(`--${layer.name}-radius`, `${(layer.radius + spread * layer.bloom)*size/100}px`)
     }
-    const row=trigger.closest('.byline')
-    const behindText=target.scale>.22 && !trigger.matches('[aria-expanded=true]')
-    const parent=behindText?row:document.body
-    if(halo.parentNode!==parent){
-      parent.append(halo)
-      halo.style.position=behindText?'absolute':'fixed'
-      halo.style.zIndex=behindText?'-1':'2147483647'
-    }
-    const bounds=behindText?row.getBoundingClientRect():null
-    const left=x*size-size/2-(bounds?.left||0)
-    const top=y*size-size/2-(bounds?.top||0)
+    const left=x*size-size/2
+    const top=y*size-size/2
     halo.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+target.scale+')'
     for(const el of [trigger,role]){
       const rect=el.getBoundingClientRect()
       el.style.setProperty('--spot-x',x*size-rect.left+'px')
       el.style.setProperty('--spot-y',y*size-rect.top+'px')
       el.style.setProperty('--spot-size',size*target.scale+'px')
-      el.style.setProperty('--light-strength',strength.current*(target.scale-.14)/.86)
-      el.style.setProperty('--aura-ink',spread*.42*(target.scale-.14)/.86)
+      el.style.setProperty('--light-strength',strength.current*amount)
+      el.style.setProperty('--aura-ink',spread*.42*amount)
       el.style.setProperty('--ink-left',rect.left+'px')
       el.style.setProperty('--ink-top',rect.top+'px')
       for(const {name} of auraLayers){
@@ -478,6 +473,8 @@ function wireIdentity(reset){
   clearTimeout(leaveTimer);leaveTimer=null
   if(!opening)return
   opening=false
+  layer.style.setProperty('--identity-turn','0deg')
+  layer.resetSelection()
   trigger.setAttribute('aria-expanded','false')
   if(reduced.matches){clean();return}
   animations.forEach(a=>{
@@ -524,6 +521,20 @@ function wireIdentity(reset){
   const cx=r.left+r.width/2,cy=r.top+r.height/2
   const layerBox=layer.getBoundingClientRect()
   const radius=r.width*(hub.orbitRadius ?? .48)
+  const orbitButtons=[]
+  let selected=-1
+  let rotation=0
+  layer.style.setProperty('--seed-radius',radius+'px')
+  function showPrinciple(index){
+   label.textContent=index<0?'':t(...principles[index][2]).replace(/。$/,'')
+  }
+  function resetSelection(){
+   selected=-1
+   rotation=0
+   orbitButtons.forEach(node=>node.setAttribute('aria-pressed','false'))
+   showPrinciple(-1)
+  }
+  layer.resetSelection=resetSelection
   const duration=reduced.matches?1:(lab?.duration ?? 960)
   function tween(el,keys){
    animations.push(el.animate(keys,{duration,fill:'both',easing:'cubic-bezier(.45,0,.18,1)'}))
@@ -542,17 +553,26 @@ function wireIdentity(reset){
   strip.querySelectorAll('.sign').forEach((button,i)=>{
    const box=button.getBoundingClientRect(),a=(i*72-234)*Math.PI/180
    const node=document.createElement('button')
+   node.type='button'
    node.className='seed n'+i
-   node.style.cssText=`background:${palette[i]}`
+   node.style.cssText=`background:var(--principle-dark-fill,${palette[i]})`
    node.innerHTML=principles[i][0].replaceAll('principle-axis','orbit-axis')
    node.ariaLabel=t(...principles[i][1])
    layer.append(node)
-   const select=()=>{
-    label.textContent=t(...principles[i][2]).replace(/。$/,'')
-
+   orbitButtons.push(node)
+   const degrees=i*72-234
+   node.style.setProperty('--seed-angle',degrees+'deg')
+   node.setAttribute('aria-pressed','false')
+   node.onpointerenter=e=>{if(selected<0&&e.pointerType==='mouse')showPrinciple(i)}
+   node.onfocus=()=>{if(selected<0)showPrinciple(i)}
+   node.onpointerleave=node.onblur=()=>showPrinciple(selected)
+   node.onclick=()=>{
+    selected=i
+    rotation=portfolioOrbit.turnToRight(degrees,rotation)
+    layer.style.setProperty('--identity-turn',rotation+'deg')
+    orbitButtons.forEach((item,index)=>item.setAttribute('aria-pressed',String(index===i)))
+    showPrinciple(i)
    }
-   node.onpointerenter=node.onfocus=node.onclick=select
-   node.onpointerleave=node.onblur=()=>{label.textContent=''}
    const start=seedFrame(layerBox,box.left+box.width/2,box.top+box.height/2,box.width,box.height,'0px')
    const final={...seedFrame(layerBox,cx+radius*Math.cos(a),cy+radius*Math.sin(a),node.offsetWidth,node.offsetHeight,'50%'),opacity:1}
    alignSilkSymbol(node,button,tween,false)
@@ -571,7 +591,7 @@ function wireIdentity(reset){
   measureCopy()
   ctl.signal.addEventListener('abort',()=>copyObserver.disconnect())
   let dwell
-  refreshHalo=mountHalo(trigger,role,listen,ctl.signal,()=>animations[0]?.playState==='running')
+  if(!lab) refreshHalo=mountHalo(trigger,role,listen,ctl.signal,()=>animations[0]?.playState==='running')
   ctl.signal.addEventListener('abort',()=>clearTimeout(dwell))
   for(const el of [trigger,role]){
    listen(el,'pointerenter',e=>{
@@ -633,7 +653,7 @@ function render(first=false){
  zh=document.documentElement.lang.startsWith('zh')
  hero.ariaLabel=t('Introduction','个人介绍')
  const intro=`<h1>Zhenli.</h1><p class="role">${t('Designerly Researcher','设计研究者')}</p>`
- const statement=`<div class="statement"><span>${t('Thinking in systems.','以系统思考')}</span><span>${t('Speaking through design.','以设计表达')}</span></div>`
+ const statement=`<div class="statement"><span>${t('Thinking in systems,','以系统思考')}</span><span>${t('Speaking through Design.','以设计表达')}</span></div>`
  const detail='<div class="detail" aria-live="polite"></div>'
  hero.innerHTML=`<div class="editor"><div class="byline"><div class="identity-copy">${intro}</div></div>${statement}<div class="strip">${row()}</div>${detail}</div><div class="foot"><a href="#works">${t('Selected Works','精选作品')} ↓</a><a href="design-system.html?lang=${zh?'zh':'en'}#principles">${t('Design Principles','设计原则')} ↗</a></div>`
 

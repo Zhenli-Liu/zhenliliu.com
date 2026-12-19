@@ -55,7 +55,7 @@
   .glass-header { background: var(--paper, white); }
 }
 
-.home-header .design-system-link {
+:is(.home-header .design-system-link, .case-reference) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -66,7 +66,7 @@
   white-space: nowrap;
   font: 300 15px/22px var(--font-body);
 }
-.home-header .design-system-link::before {
+:is(.home-header .design-system-link, .case-reference)::before {
   content: "";
   position: absolute;
   inset: 3px 0;
@@ -75,7 +75,7 @@
   border: 1px solid rgb(0 0 0 / 13%);
   border-radius: 11px;
 }
-.home-header .design-system-link::after {
+:is(.home-header .design-system-link, .case-reference)::after {
   content: "→";
   display: grid;
   place-items: center;
