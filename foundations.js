@@ -1,32 +1,6 @@
 // Each row pairs a real token with bilingual usage notes and a compact sample.
 function buildFoundations(english, renderToken) {
   const pages = {
-    spacing: {
-      anatomy: [
-        ['space-1','细节间距','Fine spacing','用于紧密相关的标记与文字。','Keep small markers close to their labels.'],
-        ['space-4','组内间距','Within a group','分开同一模块中的相邻控件。','Separate neighboring controls in a group.'],
-        ['space-8','组间间距','Between groups','用更大的留白标记内容分组。','Use a larger gap to distinguish groups.']
-      ],
-      variants: [
-        ['space-2','紧凑排列','Compact','适合连续的参数行。','Keep consecutive parameter rows close together.'],
-        ['space-12','宽松排列','Spacious','分隔两个独立的内容区块。','Separate independent sections of content.']
-      ],
-      do: ['让组内间距小于组间间距，帮助读者识别层级。','Keep items closer to their own group than to the next group.'],
-      avoid: ['用空行或重复的换行标签控制段落距离。','Avoid empty lines or repeated line breaks for paragraph spacing.']
-    },
-    layout: {
-      anatomy: [
-        ['layout-max','内容容器','Container','限制宽屏下内容向两侧延伸的范围。','Limit how far content extends on wide screens.'],
-        ['layout-gutter','页面边距','Page gutter','在内容与视口边缘之间留白。','Leave room between content and the viewport edge.'],
-        ['layout-gap','栏距','Column gap','分开同一行中的图像与文字。','Separate images and text in a shared row.']
-      ],
-      variants: [
-        ['layout-reading','阅读栏','Reading column','长段文字按字符宽度限制行长。','Limit the line length of prose in character units.'],
-        ['docs-preview','文档预览栏','Documentation preview','宽屏将示例放在正文旁，窄屏将预览移至下方。','Show examples alongside the text on wide screens and below it on narrow screens.']
-      ],
-      do: ['让介绍、正文和下一个案例入口共用对齐线。','Align the introduction, reading column and next-case link.'],
-      avoid: ['在窄屏上强行保留桌面端的多栏宽度。','Avoid fixed desktop column widths on small screens.']
-    },
     effects: {
       anatomy: [
         ['radius-media','媒体边界','Media edges','直角保留原图的完整边缘。','Square corners preserve the complete image.'],
@@ -56,14 +30,9 @@ function buildFoundations(english, renderToken) {
   }
 
   const t = (zh,en) => english ? en : zh
-  const reference = document.getElementById('case-page-layout')
   const examples = {
-    spacing: ['.card', ['padding: 18px;', 'gap: 15px;'], ['padding: var(--space-4);', 'gap: var(--space-2);']],
-    layout: ['.reading-column', ['width: 720px;'], ['width: 100%;', 'max-width: var(--layout-reading);']],
     effects: ['.glass-header', ['background: transparent;'], ['background: var(--color-canvas);']],
     motion: ['.nav-link', ['transition: all 400ms ease;'], ['transition: color var(--motion-header);']],
-    'case-page-layout': ['.case-grid', ['grid-template-columns: 300px 900px;'],
-      ['display: grid;', 'grid-template-columns: minmax(0, 1fr);', 'gap: var(--case-column-gap);']]
   }
   function addDiff(section, before) {
     const groups = [examples[section.id]]
@@ -71,21 +40,20 @@ function buildFoundations(english, renderToken) {
       groups.push(['@supports (backdrop-filter: blur(1px))', [], [
         '.glass-header {','  background: rgb(255 255 255 / 72%);','  backdrop-filter: blur(var(--blur-layer-4));','}']])
     }
-    if (section === reference) {
-      groups.push(['@media (min-width: 700px)', [], [
-        '.case-grid {','  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);','}']])
-    }
     const block = document.createElement('pre')
     block.tabIndex = 0
     block.setAttribute('aria-label', t('CSS 修改示例','CSS change example'))
     renderCodeDiff(block,groups)
     before.before(block)
   }
-  addDiff(reference,reference.querySelector('.case-source'))
+  const labels = {
+    usage: t('用于','Usage'), anatomy: t('结构','Anatomy'), variants: t('变体与状态','Variants & states'),
+    tokens: t('关联变量','Tokens used'), guidance: t('使用建议','Do & don’t')
+  }
   const heading = (name,id) => {
     const node = document.createElement('h2')
     node.id = id
-    node.textContent = reference.querySelector('#case-'+name).textContent
+    node.textContent = labels[name]
     return node
   }
   document.querySelector('.token-preview').id = 'foundation-live'
@@ -118,8 +86,7 @@ function buildFoundations(english, renderToken) {
         button.lastElementChild.append(t(detail,description))
         const mini = button.firstElementChild
         mini.style.setProperty('--example','var(--'+key+')')
-        if (id === 'spacing') mini.style.gap = 'min(55%,var(--example))'
-        else if (id === 'motion') mini.textContent = '→'
+        if (id === 'motion') mini.textContent = '→'
         const select = () => renderToken(token)
         button.onclick = button.onfocus = select
         button.onpointerenter = event => { if(event.pointerType === 'mouse') select() }
@@ -146,13 +113,16 @@ function buildFoundations(english, renderToken) {
       } else section.append(node)
     }
     section.append(heading('guidance',id+'-guidance'))
-    reference.querySelectorAll('.case-rule-title').forEach((rule,index) => {
+    for (const [icon,label,copy] of [['✅',t('建议','Do'),page.do],['⚠️',t('避免','Avoid'),page.avoid]]) {
+      const rule = document.createElement('h3')
+      rule.className = 'case-rule-title'
+      rule.innerHTML = '<span aria-hidden="true">'+icon+'</span> '+label
       const list = document.createElement('ul')
       list.className = 'case-spec-list'
       list.innerHTML = '<li><span aria-hidden="true">↳</span><span></span></li>'
-      list.querySelector('span:last-child').textContent = t(...(index ? page.avoid : page.do))
-      section.append(rule.cloneNode(true),list)
-    })
+      list.querySelector('span:last-child').textContent = t(...copy)
+      section.append(rule,list)
+    }
 
     const prompt = [
       t('请为我的作品集实现以下'+title.textContent+'规范。','Apply these '+title.textContent.toLowerCase()+' rules to my portfolio.'),
@@ -173,6 +143,21 @@ function buildFoundations(english, renderToken) {
   const typeValues = Object.fromEntries(keys.map(key => [key, styles.getPropertyValue(key).trim()]))
   addSource(type,typeTokens,typeValues)
 
+  const spacing = document.getElementById('spacing')
+  const gaps = [...spacing.querySelectorAll('[data-copy]')]
+  const spacingValues = Object.fromEntries(gaps.map(({dataset:{copy}}) =>
+    [copy, styles.getPropertyValue(copy).trim()]))
+  // Include both article insets, even when the download starts on a phone.
+  spacingValues['--docs-top'] = spacingValues['--space-12']
+  addSource(spacing,gaps,spacingValues,null,{media:{'(max-width: 680px)':{'--docs-top':'28px'}}})
+
+  const layout = document.getElementById('layout')
+  const layoutTokens = [...layout.querySelectorAll('[data-copy]')]
+  const layoutValues = Object.fromEntries(layoutTokens.map(({dataset:{copy}}) =>
+    [copy, styles.getPropertyValue(copy).trim()]))
+  const {base,media} = JSON.parse(document.getElementById('layout-breakpoints').textContent)
+  addSource(layout,layoutTokens,{...layoutValues,...base},null,{media})
+
   const colors = document.getElementById('colors')
   const swatches = [...colors.querySelectorAll('[data-copy]')]
   const palette = node => {
@@ -182,23 +167,28 @@ function buildFoundations(english, renderToken) {
   const light = palette(colors)
   const dark = palette(colors.querySelector('.palette-dark'))
   const overrides = Object.fromEntries(Object.entries(dark).filter(([key,value]) => light[key] !== value))
-  addSource(colors,swatches,light,null,overrides)
+  addSource(colors,swatches,light,null,{dark:overrides})
 
-  function addSource(section,tokens,values,prompt,overrides) {
+  function addSource(section,tokens,values,prompt,variants = {}) {
     const id = section.id
     const source = document.createElement('div')
     source.className = 'case-source'
-    const controls = reference.querySelector('.case-source-controls').cloneNode(true)
-    if (id === 'type' || id === 'colors') {
-      controls.querySelectorAll('[aria-controls="source-preview"], [aria-controls="source-prompt"]').forEach(tab => tab.remove())
-    }
+    const controls = document.createElement('div')
+    controls.className = 'case-source-controls'
     source.append(controls)
     const rules = (selector,map) => selector+' {\n'+Object.entries(map).map(([key,value])=>'  '+key+': '+value+';').join('\n')+'\n}'
     let css = rules(':root',values)
-    if (overrides) css += '\n'+rules('html[data-home-theme="dark"]',overrides)
-    const formats = {prompt,css,json:JSON.stringify(overrides ? {...values,dark:overrides} : values,null,2)}
-    for (const button of controls.children) {
-      const format = button.getAttribute('aria-controls').slice(7)
+    if (variants.dark) css += '\n'+rules('html[data-home-theme="dark"]',variants.dark)
+    for (const [query, changes] of Object.entries(variants.media || {})) {
+      css += '\n@media '+query+' {\n  '+rules(':root',changes).replaceAll('\n','\n  ')+'\n}'
+    }
+    const formats = {prompt,css,json:JSON.stringify({...values,...variants},null,2)}
+    for (const format of prompt ? ['preview','prompt','css','json'] : ['css','json']) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = format === 'preview' ? t('预览','Preview') : format === 'prompt' ? 'Prompt' : format.toUpperCase()
+      button.setAttribute('aria-pressed',format === 'css')
+      controls.append(button)
       const pane = document.createElement('div')
       pane.id = id+'-source-'+format
       pane.hidden = button.getAttribute('aria-pressed') !== 'true'
@@ -211,7 +201,9 @@ function buildFoundations(english, renderToken) {
         block.setAttribute('aria-label',format.toUpperCase())
         block.textContent = formats[format]
         if (format !== 'prompt') {
-          const link = reference.querySelector('#source-'+format+' [download]').cloneNode(true)
+          const link = document.createElement('a')
+          link.setAttribute('aria-label',t('下载 ','Download ')+format.toUpperCase())
+          link.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>'
           link.download = id+'.'+format
           link.href = 'data:'+(format==='css'?'text/css':'application/json')+';charset=utf-8,'+encodeURIComponent(block.textContent)
           pane.append(link)

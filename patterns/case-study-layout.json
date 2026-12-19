@@ -10,16 +10,16 @@
     "zh": "用于作品集的案例详情页，以 Tate Date 为参考实现。"
   },
   "anatomy": [
-    {"id":"cover","columns":"full-viewport","en":"Cover","zh":"封面","description":{"en":"Project artwork extends behind the shared header.","zh":"项目封面横跨视口，并延伸至公共页眉后方。"}},
-    {"id":"introduction","columns":"3+9","en":"Introduction","zh":"项目介绍","description":{"en":"Supporting image, primary message, summary, then role, team and credits.","zh":"左侧配图，右侧依次放主标题、摘要、角色、团队与署名。"}},
-    {"id":"reading","columns":"3+9","en":"Reading layout","zh":"阅读区","description":{"en":"Chapter navigation and reading content share the introduction grid.","zh":"章节目录与正文沿用介绍区的栅格。"}},
-    {"id":"next-case","columns":"9","en":"Next Case","zh":"下一个案例","description":{"en":"One linked title and short description, aligned to the reading column.","zh":"与正文栏左对齐的单向案例入口，含标题和简短说明。"}},
-    {"id":"contact","columns":"full-viewport","en":"Contact","zh":"联系区","description":{"en":"Shared contact footer without the homepage logo strip.","zh":"使用共用的联系页脚，案例页不含首页 Logo 条。"}}
+    {"id":"cover","columns":"full-viewport","en":"Cover","zh":"封面","description":{"en":"The artwork spans the viewport and extends behind the shared header.","zh":"项目封面横跨视口，并延伸至公共页眉后方。"}},
+    {"id":"introduction","columns":"3+9","en":"Introduction","zh":"项目介绍","description":{"en":"Place the image on the left. On the right, show the title, summary, role, team and credits in that order.","zh":"左侧放配图，右侧依次放主标题、摘要、角色、团队与署名。"}},
+    {"id":"reading","columns":"3+9","en":"Reading layout","zh":"阅读区","description":{"en":"The chapter menu lines up with the image above. The article starts at the same left edge as the introduction.","zh":"章节目录与配图左对齐，正文沿用介绍文字的起点。"}},
+    {"id":"next-case","columns":"9","en":"Next Case","zh":"下一个案例","description":{"en":"The title and short description form one link aligned with the reading column.","zh":"标题和简短说明组成一个入口，与正文栏左对齐。"}},
+    {"id":"contact","columns":"full-viewport","en":"Contact","zh":"联系区","description":{"en":"The black footer spans the viewport. Contact details start at the container edge. Case studies omit the homepage logo strip.","zh":"黑色页脚横跨视口，联系方式回到容器左侧。案例页省略首页的品牌标志栏。"}}
   ],
   "variants": [
-    {"id":"desktop","minWidthPx":700,"en":"Desktop","zh":"桌面","description":{"en":"12-column reading container, split 3 + 9. Full-bleed cover uses the cover-height token and center crop.","zh":"阅读容器为 12 栏，按 3 + 9 分配。头图使用封面高度变量，居中裁切。"}},
-    {"id":"narrow","maxWidthPx":699,"en":"Narrow screen","zh":"窄屏","description":{"en":"One column. Original-ratio cover below the header; introduction copy, image, manual chapter disclosure, then content.","zh":"单栏。头图按原比例放在页眉下方，随后是介绍文字、配图、可手动折叠的目录与正文。"}},
-    {"id":"next-case-interaction","en":"Next Case interaction","zh":"下一案例交互","description":{"en":"The entire entry is a link. Reveal the brand-blue square and white arrow on hover or keyboard focus; show it continuously on touch.","zh":"整个入口可点击，悬停或键盘聚焦时显示品牌蓝方块和白箭头，触屏端持续显示。"}}
+    {"id":"desktop","minWidthPx":700,"en":"Desktop","zh":"桌面","description":{"en":"The reading grid splits into 3 and 9 columns. The cover uses a centered crop with a base height of 58svh. Tate Date also limits the crop by viewport width to keep the lettering visible.","zh":"阅读区按 3＋9 栏划分。封面以 58svh 为基准高度，居中裁切。Tate Date 还按视口宽度限制裁切范围，保留画面中的文字。"}},
+    {"id":"narrow","maxWidthPx":699,"en":"Narrow screen","zh":"窄屏","description":{"en":"Keep the original cover ratio below the header. Stack the introduction, image, collapsible chapter menu and article in that order.","zh":"封面按原比例放在页眉下方。内容排成单栏，依次是介绍文字、配图、可折叠的章节目录和正文。"}},
+    {"id":"next-case-interaction","en":"Next Case interaction","zh":"下一案例交互","description":{"en":"The entire row is a link. Hover or focus to reveal a white arrow on a blue square. Touch screens always show the arrow.","zh":"整行均可点击。悬停或键盘聚焦时，右侧出现蓝色方块和白色箭头。触屏设备始终显示箭头。"}}
   ],
   "typography": [
     {"en":"Primary message","zh":"主标题","token":"--case-type-statement"},
@@ -37,7 +37,7 @@
   ],
   "guidance": [
     {"kind":"do","en":"Align the introduction, chapter text and next-case link to the same left edge.","zh":"介绍文字、章节正文和下一案例入口左对齐。"},
-    {"kind":"do","en":"Start short topics with a bold label and a colon. Give major sections their own headings.","zh":"短话题用加粗标签加冒号起头，主要章节单独设标题。"},
+    {"kind":"do","en":"Use a bold label for short topics and a heading for each major section.","zh":"短话题用加粗标签起头，主要章节单独设标题。"},
     {"kind":"do","en":"Keep the project summary brief.","zh":"用简短的摘要介绍项目。"},
     {"kind":"do","en":"Keep research diagrams at their original proportions with all labels visible.","zh":"研究图表保留原始比例和完整标注。"},
     {"kind":"dont","en":"Cropping key details out of the artwork.","zh":"裁掉画面中的关键信息。"},

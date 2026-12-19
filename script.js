@@ -70,7 +70,7 @@ function setLanguage(language,persist=true){
  languageSwitch.lang = lang === 'zh' ? 'en' : 'zh';
  languageSwitch.setAttribute('aria-label', switchLabel);
  languageSwitch.title = switchLabel;
- header.querySelector('#open-search').setAttribute('aria-label', lang === 'zh' ? '搜索设计系统' : 'Search Design System');
+ header.querySelector('#open-search').setAttribute('aria-label', lang === 'zh' ? '搜索全站' : 'Search portfolio');
  syncPortfolioLinks(lang);
  closeMenu();
  if(persist){try{localStorage.setItem('segway-language',lang)}catch{}}

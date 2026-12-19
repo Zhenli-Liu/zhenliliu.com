@@ -291,7 +291,8 @@ ${colors}
  let previousWidth=innerWidth
  function reportHeight(){
    const height=Math.ceil(form.getBoundingClientRect().bottom+window.scrollY+16)
-   parent.postMessage({type:'portfolio-motion-height',height},'*')
+   const haloTop=$('#halo-lab').getBoundingClientRect().top+scrollY
+   parent.postMessage({type:'portfolio-motion-height',height,haloTop},'*')
  }
  window.addEventListener('resize',()=>{
    if(previousWidth!==innerWidth){

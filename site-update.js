@@ -16,7 +16,7 @@
     const lang = value === 'zh' ? 'zh' : 'en';
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('[data-en][data-zh]').forEach(node => { node.textContent = node.dataset[lang]; });
-    $('#open-search')?.setAttribute('aria-label', lang === 'zh' ? '搜索设计系统' : 'Search Design System');
+    $('#open-search')?.setAttribute('aria-label', lang === 'zh' ? '搜索全站' : 'Search portfolio');
     if (options) {
       $('#current-language').textContent = lang === 'zh' ? '中' : 'EN';
     } else {

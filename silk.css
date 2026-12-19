@@ -126,7 +126,7 @@ body:not([data-variant="original"]) .interactive .signature{top:calc(43% + min(2
 [data-variant="silk"] .editor{display:flex;flex-direction:column}
 [data-variant="silk"] .statement span+span{color:var(--color-ink)}
 [data-variant="silk"] .byline{
-  order:-1;flex-direction:column;align-items:flex-start;gap:4px;
+  order:-1;flex-direction:column;align-items:flex-start;gap:var(--space-1);
   margin:0;
 }
 [data-variant="silk"] .byline h1{position:relative;z-index:2}
@@ -186,7 +186,7 @@ body[data-variant="silk"] .interactive .signature{
  position:relative;
  display:grid;
  justify-items:start;
- gap:4px;
+ gap:var(--space-1);
  max-width:100%;
  width:max-content;
 }

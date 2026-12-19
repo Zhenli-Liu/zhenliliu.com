@@ -7,7 +7,7 @@ body[data-case] .case-grid-pilot {
   width: 100%;
   max-width: var(--layout-max);
   margin-inline: auto;
-  padding: 64px var(--case-gutter) 0;
+  padding: var(--space-16) var(--case-gutter) 0;
   background: var(--color-canvas);
 }
 .case-grid-pilot .full-bleed-art {
@@ -19,8 +19,8 @@ body[data-case] .case-grid-pilot {
   grid-template-columns: var(--case-grid);
   gap: var(--case-gap);
   align-items: start;
-  margin-top: clamp(32px, 4vw, 64px);
-  padding-bottom: clamp(32px, 4vw, 64px);
+  margin-top: var(--space-case-intro);
+  padding-bottom: var(--space-case-intro);
   border-bottom: 1px solid var(--color-line);
 }
 .case-grid-pilot .case-introduction-art {

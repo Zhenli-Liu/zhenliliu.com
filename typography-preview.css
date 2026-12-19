@@ -13,12 +13,12 @@
 #type .copy:hover { background: var(--color-surface); }
 
 /* Keep the full-size specimens in Live preview. */
-#type .row:has(> .sample), #spacing .row:has(> .measure) {
+#type .row:has(> .sample) {
   padding-block: 3px;
   gap: 12px;
 }
 #type .row:has(> .sample) { grid-template-columns: minmax(0,1fr) minmax(190px,56%); }
-#type .sample + .copy, #spacing .measure + .copy {
+#type .sample + .copy {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,8 +26,8 @@
   padding: 4px 6px;
   border-radius: 6px;
 }
-#type .sample + .copy .value, #spacing .measure + .copy .value { margin: 0; text-align: right; }
-#type .sample + .copy code, #spacing .measure + .copy code { font-size: 12px; white-space: nowrap; }
+#type .sample + .copy .value { margin: 0; text-align: right; }
+#type .sample + .copy code { font-size: 12px; white-space: nowrap; }
 #type .sample { line-height: 1.2; }
 #type .sample:has(+ [data-copy="--type-display-xl"]) { font-size: 38px; }
 #type .sample:has(+ [data-copy="--type-display"]) { font-size: 32px; }
@@ -35,8 +35,6 @@
 #type .sample:has(+ [data-copy="--type-heading-l"]) { font-size: 24px; }
 #type .sample:has(+ [data-copy="--type-heading"]) { font-size: 21px; }
 #type .sample:has(+ [data-copy="--type-heading-s"]) { font-size: 19px; }
-#spacing .row:has(> .measure) { grid-template-columns: minmax(96px,1fr) minmax(150px,56%); }
-#spacing .measure { height: 8px; }
 #type, #spacing { container-type: inline-size; }
 @container (max-width: 600px) {
   #type .sample + .copy { flex-direction: column; align-items: start; gap: 2px; }
@@ -104,7 +102,7 @@
   .preview-stage:has(.role-specimen) { height: auto; }
 }
 .type-roles { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.type-roles :is(th,td) { padding: 12px 0; border-bottom: 1px solid var(--color-line); text-align: left; }
+.type-roles :is(th,td) { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-line); text-align: left; }
 .type-roles :is(td,th:last-child) { text-align: right; }
 .type-roles tbody th { font-weight: 400; }
 .type-case { margin-top: 24px; border-block: 1px solid var(--color-line); padding: 20px 0; }

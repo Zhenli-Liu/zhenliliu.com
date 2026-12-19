@@ -50,10 +50,9 @@ body header nav a:nth-child(3):hover { color: var(--color-nav-about); }
 .home-page .about-link { font: var(--type-body); min-height: var(--control-min); }
 .home-page .hero-note { font: var(--type-meta); color: var(--muted); }
 .home-page .work-group {
-  --project-gap: clamp(12px, 2vw, 24px);
-  max-width: 1440px;
+  max-width: var(--project-max, 1440px);
   margin-inline: auto;
-  padding: clamp(40px, 5vw, 72px) var(--layout-gutter);
+  padding: var(--space-works-inset) var(--layout-gutter);
 }
 .home-page .work-group + .work-group {
   padding-top: clamp(36px, 4vw, 64px);
@@ -320,13 +319,6 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 @media (max-width: 799px) {
   .home-page .additional-works .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-@media (max-width: 480px) {
-  .home-page .additional-works .project-caption {
-    display: grid;
-    gap: 4px;
-    padding: 10px;
-  }
-}
 
 .home-page .featured-heading {
   display: grid;
@@ -392,8 +384,8 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
   inset: 0 0 auto;
   z-index: 1;
   display: grid;
-  gap: 8px;
-  padding: clamp(14px, 1.6vw, 26px);
+  gap: var(--space-2);
+  padding: var(--space-card-inset);
   background: transparent;
   color: white;
 }

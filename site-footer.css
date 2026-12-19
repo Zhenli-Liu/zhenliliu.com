@@ -18,7 +18,7 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(9,minmax(0,1fr));
-  gap: 20px clamp(10px,2vw,30px);
+  gap: var(--space-5) clamp(10px,2vw,30px);
 }
 .portfolio-footer .footer-logos li { display: grid; place-items: center; height: 54px; }
 .portfolio-footer .footer-logos img {

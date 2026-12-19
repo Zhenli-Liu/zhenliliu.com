@@ -15,16 +15,16 @@ SEARCH_ICON = '<img src="assets/search.svg" width="22" height="22" alt="">'
 def make_header(page):
     template = (ROOT / "templates/site-header.html").read_text().strip()
     theme = (ROOT / "templates/site-header-theme.html").read_text().strip() if page in ("index", "palette-header") else ""
-    if page == "design-system":
+    if page == "palette-header":  # Small embedded palette sample opens in the top frame.
         search = (
-            '<button id="open-search" type="button" hidden aria-label="搜索" '
-            'data-en-label="Search" aria-keyshortcuts="Meta+k Control+k">'
-            f'{SEARCH_ICON}</button>'
+            '<a id="open-search" href="design-system.html#search" aria-label="Search portfolio">'
+            f'{SEARCH_ICON}</a>'
         )
     else:
         search = (
-            '<a id="open-search" href="design-system.html#search" aria-label="Search Design System">'
-            f'{SEARCH_ICON}</a>'
+            '<button id="open-search" type="button" aria-label="Search portfolio" '
+            'aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">'
+            f'{SEARCH_ICON}</button>'
         )
     return (template.replace("{{theme}}", theme).replace("{{search}}", search)
             .replace("{{design_target}}", "#overview" if page == "design-system" else "design-system.html")
@@ -40,6 +40,10 @@ def main():
         revised, count = HEADER.subn(lambda _: make_header(name), source)
         if count != 1:
             raise SystemExit(f"Expected one site header in {path.name}, found {count}.")
+        if name != "palette-header" and 'src="site-search.js"' not in revised:
+            revised = revised.replace("</head>", '<link rel="stylesheet" href="site-search.css">'
+                                      '<script defer src="search-index.js"></script>'
+                                      '<script defer src="site-search.js"></script></head>', 1)
         if source != revised:
             if check:
                 mismatches.append(path.name)

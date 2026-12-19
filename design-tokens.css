@@ -56,12 +56,20 @@
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-18: 72px;
   --space-24: 96px;
+  --space-card-inset: clamp(14px, 1.6vw, 26px);
+  --space-works-inset: clamp(var(--space-10), 5vw, var(--space-18));
+  --space-case-intro: clamp(var(--space-8), 4vw, var(--space-16));
   --layout-max: 1280px;
+  --project-max: 1440px;
+  --project-gap: clamp(12px, 2vw, 24px);
   --layout-reading: 68ch;
   --layout-gutter: clamp(20px, 5vw, 64px);
   --layout-gap: clamp(16px, 3vw, 40px);
@@ -89,6 +97,12 @@
   --duration-fast: 180ms;
   --duration-normal: 300ms;
   --motion-header: 400ms ease;
+  --accordion-open: 480ms;
+  --accordion-close: 340ms;
+  --accordion-title: 220ms;
+  --accordion-icon: 320ms;
+  --accordion-stagger: 40ms;
+  --accordion-lift: 6px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -122,12 +136,12 @@
   --docs-nav: 172px;
   --docs-preview: clamp(224px, 22vw, 320px);
   --docs-top: var(--space-12);
-  --docs-bottom: 72px;
-  --docs-section-gap: 40px;
+  --docs-bottom: var(--space-18);
+  --docs-section-gap: var(--space-10);
   --docs-title-gap: var(--space-4);
   --docs-reading-en: 60ch;
   --docs-reading-zh: 32em;
-  --docs-paragraph-gap: 20px;
+  --docs-paragraph-gap: var(--space-5);
   --docs-tracking-title: -.035em;
   --docs-tracking-heading: -.025em;
   --docs-code: 14px/1.6 var(--font-code);

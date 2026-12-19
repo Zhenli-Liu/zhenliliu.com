@@ -5,7 +5,7 @@
   font-family: 'Albert Sans', MiSans, sans-serif;
 }
 .about-page .about-title {
-  padding: 70px var(--about-inset) 32px;
+  padding: 70px var(--about-inset) var(--space-8);
 }
 .about-page .bio-author p:first-child {
   font-family: var(--font-brand);
@@ -16,15 +16,15 @@
   line-height: 1.55;
 }
 .about-page .bio-wrap,
-.about-page .experience {padding: 0 var(--about-inset) 64px;}
-.about-page .experience h2 {margin-bottom: 32px;}
-.about-page .experience-list {gap: 32px;}
+.about-page .experience {padding: 0 var(--about-inset) var(--space-16);}
+.about-page .experience h2 {margin-bottom: var(--space-8);}
+.about-page .experience-list {gap: var(--space-8);}
 .about-page .experience summary {
   grid-template-columns: var(--about-date) minmax(0, 1fr) 13px;
-  gap: 0 32px;
+  gap: 0 var(--space-8);
 }
-.about-page .experience summary::after {left: calc(var(--about-date) + 32px);}
-.about-page .experience .detail {margin-left: calc(var(--about-date) + 32px);}
+.about-page .experience summary::after {left: calc(var(--about-date) + var(--space-8));}
+.about-page .experience .detail {margin-left: calc(var(--about-date) + var(--space-8));}
 .about-page .experience {
   font-family: var(--font-body);
 }
@@ -38,13 +38,13 @@
   color: var(--color-muted);
 }
 .about-page .experience .role small {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: clamp(13px, 1.3vw, 16px);
 }
 .about-page .experience .date { font-variant-numeric: tabular-nums; }
 .about-page .experience details[open] summary .role > span { color: var(--experience-accent); }
 .about-page .experience .detail {
-  padding: 8px 0 clamp(18px,3vw,32px);
+  padding: var(--space-2) 0 clamp(18px,3vw,32px);
   color: var(--color-muted);
   font: 350 clamp(13px, 1.3vw, 15px)/1.55 var(--font-body);
 }
@@ -62,13 +62,20 @@
   margin-top: .6em;
   text-decoration: none;
 }
+.about-page .experience:not(.education) .detail > a {
+  color: var(--color-muted);
+  transition: color var(--duration-fast) ease;
+}
+.about-page .experience:not(.education) .detail > a:is(:hover, :focus-visible) {
+  color: var(--experience-accent);
+}
 .about-page .case-colophon h2,
 .about-page .case-colophon .contact-copy {white-space: pre-line;}
 .about-page .case-colophon {padding-top: 104px;}
 @media (max-width: 699px) {
   .about-page {--about-inset: clamp(24px, 5.625vw, 72px);}
   .about-page .about-title {padding-top: 36px;}
-  .about-page .experience summary {grid-template-columns: minmax(0, 1fr) auto; gap: 8px;}
+  .about-page .experience summary {grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2);}
   .about-page .experience summary::after {left: 0;}
   .about-page .experience .detail {margin-left: 0;}
   .about-page .experience .date {grid-column: 2; grid-row: 1; white-space: nowrap;}

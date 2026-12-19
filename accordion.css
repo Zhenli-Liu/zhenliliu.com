@@ -1,0 +1,65 @@
+/* One motion model for About and the live component example. */
+[data-accordion] {
+  --pace: 1;
+  --experience-accent: var(--color-experience);
+}
+[data-accordion] > details {
+  position: relative;
+  overflow-anchor: none;
+}
+[data-accordion] .accordion-track {
+  display: grid;
+  grid-template-rows: 1fr;
+  --stagger: var(--accordion-stagger);
+  --reveal: calc(var(--duration-normal) * var(--pace));
+  transition: grid-template-rows calc(var(--accordion-open) * var(--pace)) var(--ease-out);
+}
+[data-accordion] .accordion-clip { overflow: clip; min-height: 0; }
+[data-accordion] .accordion-track[inert] {
+  grid-template-rows: 0fr;
+  --stagger: 0ms;
+  --reveal: calc(var(--accordion-close) * .4 * var(--pace));
+  transition-duration: calc(var(--accordion-close) * var(--pace));
+  transition-timing-function: cubic-bezier(.42, 0, .25, 1);
+}
+[data-accordion] .accordion-track .accordion-clip .detail :is(p, li, a) {
+  --delay: calc(var(--line-order, 0) * var(--stagger) * var(--pace));
+  transition: opacity var(--reveal) ease var(--delay),
+              translate var(--reveal) var(--ease-out) var(--delay),
+              color var(--duration-fast) ease;
+}
+[data-accordion] .accordion-track[inert] .detail :is(p, li, a) {
+  opacity: 0;
+  translate: 0 var(--accordion-lift);
+}
+[data-accordion] summary .role > span {
+  transition: color calc(var(--accordion-title) * var(--pace)) ease;
+}
+[data-accordion] summary .expand-icon {
+  transition: transform calc(var(--accordion-icon) * var(--pace)) var(--ease-out),
+              filter calc(var(--accordion-title) * var(--pace)) ease;
+}
+[data-accordion] details[open] summary .role > span { color: var(--experience-accent); }
+[data-accordion] details[open] summary .expand-icon { transform: rotate(45deg); }
+[data-accordion] details[open]:has(> .accordion-track[inert]) summary .expand-icon { transform: rotate(0); }
+[data-accordion] details[open]:has(> .accordion-track[inert]) summary:not(:hover,:focus-visible) .role > span {
+  color: inherit;
+}
+
+/* Anchor the rule to the moving edge instead of clipping it with the text. */
+.about-page [data-accordion] details:has(.accordion-track) .detail { border: 0; }
+.about-page [data-accordion] details[open]:has(.accordion-track)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 calc(var(--about-date) + 32px);
+  border-bottom: 1px solid var(--color-line);
+}
+.about-page [data-accordion] .detail > a:focus-visible { outline-offset: -2px; }
+@media (max-width: 699px) {
+  [data-accordion] { --pace: .75; }
+  .about-page [data-accordion] details[open]:has(.accordion-track)::after { left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-accordion] { --pace: 0; }
+  [data-accordion] summary::after { transition: none; }
+}

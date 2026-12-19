@@ -1,0 +1,195 @@
+html:has(#site-search[open]) { overflow: hidden; }
+#site-search {
+  --tint: color-mix(in srgb, var(--color-accent) 7%, var(--color-canvas));
+  --rule: color-mix(in srgb, var(--color-line) 65%, transparent);
+  --edge: clamp(8px, 11dvh, 112px);
+  --pad: 24px;
+  position: fixed;
+  inset: calc(var(--offset) + var(--edge)) 0 auto;
+  width: min(608px, calc(100% - 40px));
+  max-width: none;
+  max-height: min(656px, calc(var(--available) - var(--edge) - 20px));
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 24px 96px #0b0a211f, 0 4px 16px #0b0a210a;
+  font: 400 15px/1.4 var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  text-align: left;
+}
+#site-search[open] { display: flex; flex-direction: column; }
+#site-search::backdrop {
+  background: rgb(20 18 34 / 24%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #site-search[open] { animation: finder-in 250ms var(--ease-out); }
+  @keyframes finder-in { from { opacity: 0; transform: translateY(9px); } }
+}
+#site-search :is(a,button,input) {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+  border-radius: 0;
+  box-shadow: none;
+}
+#site-search :is(button,a) { cursor: pointer; }
+#site-search [hidden] { display: none; }
+#site-search svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#site-search .finder-bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 0 calc(var(--pad) - 8px) 0 var(--pad);
+  height: 72px;
+  border-bottom: 1px solid var(--rule);
+}
+#site-search .finder-bar svg { width: 23px; height: 23px; margin-right: 14px; }
+#site-search input {
+  flex: 1;
+  height: 100%;
+  font-size: 18px;
+  outline: none;
+  caret-color: var(--color-accent);
+  appearance: none;
+}
+#site-search input::placeholder { color: var(--color-muted); opacity: 1; }
+#site-search input::-webkit-search-cancel-button { display: none; }
+#site-search .finder-bar button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 44px;
+  color: var(--color-muted);
+  font-size: 21px;
+  border-radius: 10px;
+}
+#site-search .finder-bar button[hidden] { display: none; }
+#site-search .finder-close b { display: none; }
+#site-search .finder-close span {
+  border: 1px solid var(--rule);
+  padding: 3px 7px;
+  font: 500 13px/1.2 var(--font-brand);
+  border-radius: 7px;
+}
+#site-search .finder-bar button:is(:hover,:focus-visible) { color: var(--color-accent); }
+#site-search .finder-status { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }
+#finder-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 0 calc(var(--pad) - 12px) 16px;
+  scroll-padding-block: 12px;
+}
+#site-search .finder-heading {
+  padding: 20px 12px 6px;
+  color: var(--color-muted);
+  font: 500 13px/1.4 var(--font-body);
+}
+#site-search .finder-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 9px 12px;
+  min-height: 45px;
+  color: var(--color-ink);
+  border-radius: 11px;
+  transition: color .13s ease, background-color .13s ease;
+  overflow-wrap: anywhere;
+}
+#site-search .finder-option > :is(svg,i,img) { flex: none; color: var(--color-secondary); }
+/* Each plate shows two frames. Crop the thumbnail to the first one. */
+#site-search .finder-cover { display: flex; justify-content: center; flex: none; width: 36px; height: 32px; overflow: hidden; border-radius: 7px; }
+#site-search .finder-cover img { flex: none; width: 44px; max-width: none; height: auto; align-self: start; }
+#site-search .finder-option i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px #8883; }
+#site-search .finder-option small {
+  margin-left: auto;
+  max-width: 41%;
+  font-size: 13px;
+  color: var(--color-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#site-search .finder-option::after {
+  content: '→';
+  font: 400 18px/1 var(--font-body);
+  color: var(--color-muted);
+  margin-left: auto;
+}
+#site-search .finder-option:has(small)::after { margin-left: 0; }
+#site-search .finder-chips, #site-search .finder-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#site-search .finder-chips { padding-inline: 12px; gap: 8px 6px; }
+#site-search .finder-chips .finder-heading { padding-inline: 0; padding-bottom: 2px; }
+#site-search .finder-heading { width: 100%; }
+#site-search .finder-chips button {
+  width: auto;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  font: 450 14px/1.4 var(--font-body);
+  background: var(--color-surface);
+}
+#site-search .finder-actions { gap: 0; }
+#site-search .finder-actions button { width: auto; font-size: 14px; gap: 9px; }
+#site-search button.finder-option::after { display: none; }
+#site-search .finder-option:is([aria-selected=true],:focus-visible,:active) {
+  background: var(--tint);
+  color: var(--color-accent);
+}
+#site-search .finder-option[aria-selected=true] > svg,
+#site-search .finder-option[aria-selected=true]::after { color: inherit; }
+#site-search .finder-empty { text-align: center; color: var(--color-secondary); padding: 28px 12px 12px; }
+#site-search .finder-help {
+  display: flex;
+  gap: 22px;
+  padding: 13px var(--pad);
+  border-top: 1px solid var(--rule);
+  font: 450 12px/1.4 var(--font-body);
+  color: var(--color-muted);
+}
+#site-search .finder-help span:last-child { margin-left: auto; }
+@media (max-width: 640px), (max-height: 520px) {
+  #site-search {
+    --pad: 18px;
+    --edge: max(10px, env(safe-area-inset-top));
+    width: calc(100% - 20px);
+    border-radius: 20px;
+    max-height: calc(var(--available) - var(--edge) - 10px);
+  }
+  #site-search .finder-bar { height: 60px; }
+  #site-search .finder-bar svg { width: 20px; height: 20px; margin-right: 10px; }
+  #site-search input { font-size: 16px; }
+  #site-search .finder-bar button { min-width: 36px; }
+  #site-search .finder-close span, #site-search .finder-help { display: none; }
+  #site-search .finder-close b { display: block; font-size: 14px; font-weight: 450; padding-inline: 5px; }
+  #site-search .finder-clear span {
+    border-radius: 50%; background: var(--color-surface);
+    width: 22px; height: 22px; font-size: 17px; line-height: 21px; text-align: center;
+  }
+  #site-search .finder-option { gap: 9px; min-height: 46px; }
+  #site-search .finder-option small { max-width: 40%; font-size: 12px; }
+  #site-search .finder-option:has(small)::after { display: none; }
+  #site-search .finder-chips button { min-height: 40px; padding-inline: 10px; }
+  #site-search .finder-actions button { padding-right: 8px; }
+}

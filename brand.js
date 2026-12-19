@@ -81,10 +81,21 @@
    if(surface.dataset.mode!=='1'&&['ArrowLeft','ArrowRight'].includes(e.key))rotate(e.key==='ArrowLeft'?-15:15)
  }
  const home=$('[data-home]'),lab=$('[data-lab]')
+ let haloTop
+ function jumpToHalo(){
+   if(location.hash!=='#halo-playground'||!lab.hasAttribute('data-jump-to-halo')||!Number.isFinite(haloTop))return
+   delete lab.dataset.jumpToHalo
+   window.scrollBy({top:lab.getBoundingClientRect().top+haloTop-80,behavior:'instant'})
+ }
+ lab.addEventListener('showhalo',jumpToHalo)
  window.addEventListener('message',event=>{
    if(event.source!==lab.contentWindow||event.data?.type!=='portfolio-motion-height')return
    const height=event.data.height
-   if(Number.isFinite(height)&&height>=300&&height<=3000)lab.style.height=Math.ceil(height)+'px'
+   if(Number.isFinite(height)&&height>=300&&height<=3000){
+     lab.style.height=Math.ceil(height)+'px'
+     haloTop=event.data.haloTop
+     jumpToHalo()
+   }
  })
  function size(){
    const w=Number($('#brand-applications [aria-pressed=true]').dataset.width)
@@ -109,6 +120,7 @@
    }
  }
  function load(){
+   if(lab.closest('section').hidden)haloTop=undefined
    for(const frame of [home,lab]){
      if(frame.closest('section').hidden)frame.removeAttribute('src')
      else if(!frame.hasAttribute('src'))frame.src=(frame===home?'index.html':'brand-motion.html')+'?lang='+lang+(frame===lab?'&v=halo-lab':'')

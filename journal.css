@@ -49,7 +49,7 @@
 .j-cover-base a { display:flex; gap:var(--space-2); align-items:center; min-height:var(--control-min); color:white; text-decoration:none; white-space:nowrap }
 body[data-case="segway"].over-index .menu-button img { filter:invert(1) }
 body[data-case="segway"].over-index .doc-tools > :not(:hover,:focus-visible) { background:rgb(235 235 240 / 87%) }
-body[data-case="segway"].over-index .design-system-link { background:#f1f1f2; border-radius:12px }
+body[data-case="segway"].over-index .design-system-link::before { background-color:#f1f1f2 }
 @media (prefers-reduced-motion:no-preference) {
   .j-plate img { animation:journal-entry .55s ease-out }
   @keyframes journal-entry { from {opacity:0; translate:0 10px} }
