@@ -1,5 +1,7 @@
 (()=>{
 const hero=document.querySelector('#hero')
+const lab=window.silkPreview
+const works=document.querySelector('#works')
 const $=selector=>hero.querySelector(selector)
 let zh, stopIntro=()=>{}, disposeIdentity=()=>{}
 const t=(en,cn)=>zh?cn:en
@@ -118,13 +120,22 @@ function draw(layer){
      {duration:820,delay:130,easing:'cubic-bezier(.22,.74,.19,1)',fill:'backwards'})
    }
   }
+function seedFrame(layerBox, x, y, width, height, borderRadius){
+ return {
+  left:x-layerBox.left-width/2+'px',
+  top:y-layerBox.top-height/2+'px',
+  width:width+'px',
+  height:height+'px',
+  borderRadius
+ }
+}
 function alignSilkSymbol(seed, card, animate, fromOrbit){
  if(document.body.dataset.variant!=='silk')return
  const target=card.querySelector('svg').getBoundingClientRect()
  const box=card.getBoundingClientRect()
  const size=seed.offsetWidth*.55
- const orbit={width:size+'px',translate:'0px'}
- const landed={width:target.width+'px',translate:(target.left+target.width/2-box.left-box.width/2)+'px'}
+ const orbit={width:size+'px',transform:'translateX(0px)'}
+ const landed={width:target.width+'px',transform:`translateX(${target.left+target.width/2-box.left-box.width/2}px)`}
  const frames=fromOrbit?[orbit,{...orbit,offset:.52},{...landed,offset:.94},landed]:[landed,{...landed,offset:.11},orbit]
  animate(seed.querySelector('svg'),frames)
 }
@@ -138,7 +149,6 @@ function createOrbit(){
 }
 function animateIdentity(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const dark=false
  const layer=createOrbit()
  const actors=[]
  const ease='cubic-bezier(.22,.74,.19,1)'
@@ -151,61 +161,253 @@ function animateIdentity(){
  const silkIntro=document.body.dataset.variant==='silk'
  const shift=silkIntro?1100:0
  if(silkIntro){
-  for(const part of hub.children){
-   if(!part.matches('.mark'))run(part,[{opacity:0},{opacity:1}],480,1260)
+  for(const part of hub.querySelectorAll(':scope > .drawing, :scope > .silk-light')){
+   run(part,[{opacity:0},{opacity:1}],480,800)
   }
  }
  const dest=hub.getBoundingClientRect()
  const cx=dest.x+dest.width/2,cy=dest.y+dest.height/2
  const radius=dest.width*(hub.orbitRadius ?? .48)
- const from=dark?'#101014':'#fff'
- run(hero,[{background:from},{background:from,offset:.49},{background:'#fff',offset:.86},{background:'#fff'}],2200,0,'linear')
- layer.style.color=dark?'white':'black'
- run(layer.querySelector('.signature'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,offset:.24},{opacity:1,offset:.65},{opacity:0}],850,40,'linear')
- run(hub.querySelector('.mark'),[{opacity:0,transform:'scale(.15) rotate(-90deg)'},{opacity:1,transform:'scale(1.15) rotate(0deg)'}],560,silkIntro?940:0)
- for(const [j,r] of hub.querySelectorAll(':scope > i').entries()){
-  run(r,[{opacity:0,transform:'rotate(-30deg) scale(.18)'},{opacity:1,transform:`rotate(${j*22.5}deg) scaleX(.56)`}],780,230+j*38)
- }
+ const signature=layer.querySelector('.signature')
+ const layerBox=layer.getBoundingClientRect()
+ signature.style.top=cy-layerBox.top+'px'
+ run(signature,[{opacity:1,transform:'translateY(8px)'},{opacity:1,offset:.6},{opacity:0}],1000,0,'linear')
+ run(hub.querySelector('.mark'),[{opacity:0,transform:'scale(.15) rotate(-90deg)'},{opacity:1,transform:'scale(1.15) rotate(0deg)'}],560,silkIntro?650:0)
  actors.push(hub.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.2) rotate(80deg)'}],{duration:540,delay:1190+shift,fill:'forwards'}))
  const buttons=[...hero.querySelectorAll('.sign')]
  buttons.forEach((b,i)=>{
   const rect=b.getBoundingClientRect()
   const angle=(i*72-234)*Math.PI/180
-  const x=cx-rect.x-rect.width/2,y=cy-rect.y-rect.height/2
-  const shape={width:rect.width+'px',height:rect.height+'px'}
   const ghost=document.createElement('div')
   ghost.className='seed n'+i
-  ghost.style.cssText=`left:50%;top:43%;background:${palette[i]}`
+  ghost.style.cssText=`background:${palette[i]}`
   ghost.innerHTML=b.querySelector('svg').outerHTML.replaceAll('principle-axis','seed-axis')
   layer.append(ghost)
-  const start={width:ghost.offsetWidth+'px',height:ghost.offsetHeight+'px',borderRadius:'50%'}
-  const pos=`translate(${radius*Math.cos(angle)}px,${radius*Math.sin(angle)}px)`
-  const end=`translate(${-x}px,${-y}px)`
+  const width=ghost.offsetWidth,height=ghost.offsetHeight
+  const start=seedFrame(layerBox,cx,cy,width,height,'50%')
+  const orbit=seedFrame(layerBox,cx+radius*Math.cos(angle),cy+radius*Math.sin(angle),width,height,'50%')
+  const end=seedFrame(layerBox,rect.left+rect.width/2,rect.top+rect.height/2,rect.width,rect.height,'0px')
   alignSilkSymbol(ghost,b,(el,frames)=>run(el,frames,1450,shift+440+48*i,'linear'),true)
   run(ghost,[
-   {opacity:0,transform:'scale(.1)',easing:ease},
-   {opacity:1,transform:pos,offset:.35},
-   {...start,opacity:1,transform:pos,offset:.52,easing:'cubic-bezier(.64,0,.24,1)'},
-   {opacity:1,transform:end,...shape,borderRadius:'0px',offset:.94},
-   {opacity:0,transform:end,...shape,borderRadius:'0px'}
+   {...start,opacity:0,transform:'scale(.1)',easing:ease},
+   {...orbit,opacity:1,transform:'scale(1)',offset:.35},
+   {...orbit,opacity:1,transform:'scale(1)',offset:.52,easing:'cubic-bezier(.64,0,.24,1)'},
+   {...end,opacity:1,transform:'scale(1)',offset:.94},
+   {...end,opacity:0,transform:'scale(1)'}
   ],1450,shift+440+48*i,'linear')
-  run(b,[{opacity:0},{opacity:1}],160,shift+1770+48*i)
+  run(b,[{opacity:0},{opacity:1}],87,shift+1803+48*i)
  })
- const reveal=[$('.byline'),...hero.querySelectorAll('.statement span'),$('.foot')]
- reveal.forEach((el,i)=>run(el,[{opacity:0,transform:el.matches('.foot')?'none':'translateY(22px)'},{opacity:1,transform:'none'}],460,shift+1330+i*125))
+ const reveal=[$('.byline'),...hero.querySelectorAll('.statement span')]
+ reveal.forEach((el,i)=>run(el,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],460,shift+1330+i*125))
  const events=['pointerdown','wheel','keydown','resize','touchstart']
+ const deadline=Math.max(...actors.map(actor=>actor.effect.getComputedTiming().endTime))
+ const fallback=lab ? null : setTimeout(finish,deadline+250)
  function finish(){
+  clearTimeout(fallback)
   events.forEach(e=>window.removeEventListener(e,finish,true))
   actors.forEach(a=>a.cancel())
   layer.remove()
   stopIntro=()=>{}
  }
  stopIntro=finish
+ if(lab){lab.capture(actors,layer);return}
  events.forEach(e=>window.addEventListener(e,finish,{capture:true,passive:true}))
- actors.at(-1).onfinish=finish
+ Promise.all(actors.map(actor=>actor.finished)).then(finish,()=>{})
 }
 
 // The wordmark and the orbit share a pointer corridor so the journey is reversible.
+const depth = {
+  front: { response: 65, maxLag: 0 },
+  middle: { response: 112, maxLag: 0.048 },
+  back: { response: 240, maxLag: 0.085 },
+}
+
+const depthOrder = ['front', 'middle', 'back']
+
+const auraLayers = [
+  { name: 'core', depth: 'front', x: 0, y: 0.045, radius: 16, bloom: 2, glow: '#0afeb25e 0%, #0afeb23d 56%, #0afeb200 100%', ink: '#00805fad 0%, #00805f00 100%' },
+  { name: 'blue', depth: 'front', x: 0, y: 0, radius: 14, bloom: 4, glow: '#2500fd95 0%, #2500fd4d 51%, #2500fd00 100%', ink: '#285b986b 0%, #285b9800 100%' },
+  { name: 'magenta', depth: 'middle', x: 0.035, y: -0.13, radius: 10, bloom: 5, glow: '#fe01ef6b 0%, #fe01ef38 51%, #fe01ef00 100%', ink: '#59458e45 0%, #59458e00 100%' },
+  { name: 'rim', depth: 'back', x: 0, y: 0, radius: 36, bloom: 7, glow: '#fe01ef69 0%, #fe01ef54 40%, #fe01ef18 74%, #fe01ef00 100%', ink: '#59458e00 28%, #59458e30 64%, #59458e00 100%' },
+]
+
+function mountHalo(trigger,role,listen,signal,moving){
+  const halo=document.createElement('div')
+  halo.className='pointer-halo'
+  halo.setAttribute('aria-hidden','true')
+  const image='assets/halo.svg'
+  // Keep the artwork continuous. Only the diffuse trail lags behind the core.
+  const art=document.createElement('img')
+  art.src=image
+  art.alt=''
+  art.style.filter='blur(10px)'
+  art.style.maskImage='radial-gradient(circle closest-side,black 45%,transparent 94%)'
+  art.style.transform='var(--aura-shape)'
+  halo.append(art)
+  function gradient(palette,left,top){
+    return auraLayers.map(layer=>{
+      const prefix='var(--'+layer.name+'-'
+      return 'radial-gradient(circle '+prefix+'radius) at calc('+prefix+'x) - '+left+') calc('+prefix+'y) - '+top+'), '+layer[palette]+')'
+    }).join(',')
+  }
+  const bloom=document.createElement('div')
+  // Overscan the gradient canvas so even the longest trail fades inside its bounds.
+  bloom.style.cssText='inset:-25%;width:150%;height:150%'
+  bloom.style.backgroundImage=gradient('glow','calc(var(--light-x) - 300px)','calc(var(--light-y) - 300px)')
+  bloom.style.opacity='var(--aura-opacity)'
+  halo.append(bloom)
+  document.body.append(halo)
+  for(const el of [trigger,role]){
+    el.dataset.copy=el.textContent
+    el.style.setProperty('--ink',gradient('ink','var(--ink-left)','var(--ink-top)'))
+  }
+  const target={current:null,scale:.14}
+  const positions={current:{}}
+  const frame={current:null},previousTime={current:0},strength={current:0}
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let pointer=null
+  function measure(){
+    target.current={x:pointer.x/400,y:pointer.y/400,strength:1}
+  }
+  function paint() {
+    const { front, middle, back } = positions.current
+    const { x, y } = front
+    const size=400
+    const bylineBounds=trigger.closest('.byline').getBoundingClientRect()
+    const dx=x*size-bylineBounds.left-bylineBounds.width/2
+    const dy=y*size-bylineBounds.top-bylineBounds.height/2
+    const near=trigger.matches('[aria-expanded=true]')?0:Math.max(0,1-Math.hypot(dx,dy)/250)
+    const amount=near*near*(3-2*near)
+    target.scale=.14+.86*amount
+    const style = halo.style
+    const lagX = back.x - x
+    const lagY = back.y - y
+    const lag = Math.hypot(lagX, lagY)
+    const spread = Math.min(1, lag / 0.105) * strength.current
+    const unitX = lag ? lagX / lag : 0
+    const unitY = lag ? lagY / lag : 0
+    const elongation = spread * 0.13
+    const cross = elongation * unitX * unitY
+
+    style?.setProperty('--light-x', `${x * size}px`)
+    style?.setProperty('--light-y', `${y * size}px`)
+    style?.setProperty('--light-strength', `${strength.current}`)
+    style?.setProperty('--aura-shape', `matrix(${1 + elongation * unitX ** 2}, ${cross}, ${cross}, ${1 + elongation * unitY ** 2}, 0, 0)`)
+    style?.setProperty('--aura-opacity', `${spread * 0.46}`)
+    style?.setProperty('--aura-ink', `${spread * 0.42}`)
+    const centers = { front, middle, back }
+    for (const key of depthOrder) {
+      style?.setProperty(`--${key}-x`, `${centers[key].x * size}px`)
+      style?.setProperty(`--${key}-y`, `${centers[key].y * size}px`)
+    }
+    for (const layer of auraLayers) {
+      const center = centers[layer.depth]
+      style?.setProperty(`--${layer.name}-x`, `${(center.x + layer.x) * size}px`)
+      style?.setProperty(`--${layer.name}-y`, `${(center.y + layer.y) * size}px`)
+      style?.setProperty(`--${layer.name}-radius`, `${(layer.radius + spread * layer.bloom)*size/100}px`)
+    }
+    const row=trigger.closest('.byline')
+    const behindText=target.scale>.22 && !trigger.matches('[aria-expanded=true]')
+    const parent=behindText?row:document.body
+    if(halo.parentNode!==parent){
+      parent.append(halo)
+      halo.style.position=behindText?'absolute':'fixed'
+      halo.style.zIndex=behindText?'-1':'2147483647'
+    }
+    const bounds=behindText?row.getBoundingClientRect():null
+    const left=x*size-size/2-(bounds?.left||0)
+    const top=y*size-size/2-(bounds?.top||0)
+    halo.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+target.scale+')'
+    for(const el of [trigger,role]){
+      const rect=el.getBoundingClientRect()
+      el.style.setProperty('--spot-x',x*size-rect.left+'px')
+      el.style.setProperty('--spot-y',y*size-rect.top+'px')
+      el.style.setProperty('--spot-size',size*target.scale+'px')
+      el.style.setProperty('--light-strength',strength.current*(target.scale-.14)/.86)
+      el.style.setProperty('--aura-ink',spread*.42*(target.scale-.14)/.86)
+      el.style.setProperty('--ink-left',rect.left+'px')
+      el.style.setProperty('--ink-top',rect.top+'px')
+      for(const {name} of auraLayers){
+        for(const prop of ['x','y','radius']){
+          const key='--'+name+'-'+prop
+          el.style.setProperty(key,style.getPropertyValue(key))
+        }
+      }
+    }
+  }
+
+  function animate(time) {
+    measure()
+    const destination = target.current
+    const elapsed = previousTime.current ? Math.min(time - previousTime.current, 50) : 16
+    previousTime.current = time
+    const { front } = positions.current
+    let remaining = 0
+    for (const key of depthOrder) {
+      const point = positions.current[key]
+      const { response, maxLag } = depth[key]
+      const ease = 1 - Math.exp(-elapsed / (response * (lab?.lag ?? 1)))
+      point.x += (destination.x - point.x) * ease
+      point.y += (destination.y - point.y) * ease
+      const dx = point.x - front.x
+      const dy = point.y - front.y
+      const distance = Math.hypot(dx, dy)
+      if (key !== 'front' && distance > maxLag) {
+        point.x = front.x + dx * (maxLag / distance)
+        point.y = front.y + dy * (maxLag / distance)
+      }
+      remaining = Math.max(remaining, Math.hypot(destination.x - point.x, destination.y - point.y))
+    }
+    strength.current += (destination.strength - strength.current) * (1 - Math.exp(-elapsed / 90))
+
+    if (!moving() && Math.max(remaining, Math.abs(destination.strength - strength.current)) < 0.001) {
+      for (const key of depthOrder) positions.current[key] = { ...destination }
+      strength.current = destination.strength
+      frame.current = null
+      previousTime.current = 0
+    } else {
+      frame.current = requestAnimationFrame(animate)
+    }
+    paint()
+  }
+
+
+  function refresh(){
+    if(pointer && frame.current===null)frame.current=requestAnimationFrame(animate)
+  }
+  function follow(e){
+    if(!e.isPrimary||reduced.matches||e.pointerType==='touch')return
+    pointer={x:e.clientX,y:e.clientY}
+    if(!halo.classList.contains('tracking')){
+      measure()
+      for(const key of depthOrder)positions.current[key]={...target.current}
+      halo.classList.add('tracking')
+    }
+    refresh()
+  }
+  function reset(){
+    pointer=null
+    cancelAnimationFrame(frame.current)
+    frame.current=null
+    previousTime.current=0
+    strength.current=0
+    halo.classList.remove('tracking')
+    for(const el of [trigger,role]){
+      el.style.setProperty('--light-strength',0)
+      el.style.setProperty('--aura-ink',0)
+    }
+  }
+  listen(window,'pointermove',follow)
+  listen(window,'resize',refresh)
+  listen(window,'scroll',refresh)
+  listen(window,'blur',reset)
+  listen(document.documentElement,'pointerleave',reset)
+  listen(window,'pointercancel',reset)
+  listen(reduced,'change',reset)
+  signal.addEventListener('abort',()=>{reset();halo.remove()})
+  return refresh
+}
+
 function wireIdentity(reset){
  const ctl=new AbortController()
  const listen=(target,event,fn)=>target.addEventListener(event,fn,{signal:ctl.signal})
@@ -245,14 +447,21 @@ function wireIdentity(reset){
     glyph.classList.toggle('typed',index<count)
     glyph.classList.toggle('cursor',index===count)
    })
-   let pause=deleting?65:1660/letters.length
+   let pause=deleting?65:(lab?.typing ?? 1660)/letters.length
    if(count===letters.length){deleting=true;pause=1400}
    else if(!count){deleting=false;pause=950}
    else if(letters[count-1].parentNode!==letters[count].parentNode)pause=deleting?240:170
    timer=setTimeout(tick,pause)
   }
   letters[0].classList.add('cursor')
-  timer=setTimeout(tick,hero.querySelector(".origin")?3400:450)
+  if(lab?.scrubbing)lab.letters=letters
+  else if(lab){
+   count=letters.length
+   deleting=true
+   letters[0].classList.remove('cursor')
+   letters.forEach(el=>el.classList.add('typed'))
+   timer=setTimeout(tick,1400)
+  }else timer=setTimeout(tick,hero.querySelector(".origin")?3400:450)
   ctl.signal.addEventListener('abort',()=>clearTimeout(timer))
  }
  function clean(){
@@ -313,7 +522,9 @@ function wireIdentity(reset){
   label.setAttribute('aria-live','polite')
   const r=hub.getBoundingClientRect()
   const cx=r.left+r.width/2,cy=r.top+r.height/2
-  const duration=reduced.matches?1:960
+  const layerBox=layer.getBoundingClientRect()
+  const radius=r.width*(hub.orbitRadius ?? .48)
+  const duration=reduced.matches?1:(lab?.duration ?? 960)
   function tween(el,keys){
    animations.push(el.animate(keys,{duration,fill:'both',easing:'cubic-bezier(.45,0,.18,1)'}))
   }
@@ -332,7 +543,7 @@ function wireIdentity(reset){
    const box=button.getBoundingClientRect(),a=(i*72-234)*Math.PI/180
    const node=document.createElement('button')
    node.className='seed n'+i
-   node.style.cssText=`left:50%;top:43%;background:${palette[i]}`
+   node.style.cssText=`background:${palette[i]}`
    node.innerHTML=principles[i][0].replaceAll('principle-axis','orbit-axis')
    node.ariaLabel=t(...principles[i][1])
    layer.append(node)
@@ -342,10 +553,8 @@ function wireIdentity(reset){
    }
    node.onpointerenter=node.onfocus=node.onclick=select
    node.onpointerleave=node.onblur=()=>{label.textContent=''}
-   const dx=box.left+box.width/2-cx,dy=box.top+box.height/2-cy
-   const end=`translate(${r.width*(hub.orbitRadius ?? .48)*Math.cos(a)}px,${r.width*(hub.orbitRadius ?? .48)*Math.sin(a)}px)`
-   const start={transform:`translate(${dx}px,${dy}px)`,width:box.width+'px',height:box.height+'px',borderRadius:'0px'}
-   const final={transform:end,opacity:1,width:node.offsetWidth+'px',height:node.offsetHeight+'px',borderRadius:'50%'}
+   const start=seedFrame(layerBox,box.left+box.width/2,box.top+box.height/2,box.width,box.height,'0px')
+   const final={...seedFrame(layerBox,cx+radius*Math.cos(a),cy+radius*Math.sin(a),node.offsetWidth,node.offsetHeight,'50%'),opacity:1}
    alignSilkSymbol(node,button,tween,false)
    tween(node,[{...start,opacity:0},{...start,offset:.11,opacity:1},{...final,offset:.86+i*.035},final])
    tween(button,[{opacity:1},{opacity:0,offset:.11},{opacity:0}])
@@ -354,81 +563,16 @@ function wireIdentity(reset){
  }
  if(silk){
   const row=trigger.closest('.byline')
-  const role=row.querySelector('.role')
-  const halo=document.createElement('div')
-  halo.className='silk-light pointer-halo'
-  halo.setAttribute('aria-hidden','true')
-  halo.innerHTML='<div class="silk-halo"></div><div class="silk-ribbon"></div><div class="silk-edge"></div><div class="silk-glint"></div>'
-  refreshHalo=scheduleAim
-  document.body.append(halo)
-  let frame=0, x=0, y=0, pull=0, dwell
-  let pointerX=0, pointerY=0, lastFrame=0
-  function aim(now){
-   frame=0
-   const elapsed=Math.max(0,now-lastFrame)
-   lastFrame=now
-   const follow=reduced.matches?1:1-Math.exp(-elapsed/65)
-   x+=(pointerX-x)*follow
-   y+=(pointerY-y)*follow
-   const moving=Math.hypot(pointerX-x,pointerY-y)>.1
-   if(!moving){
-    x=pointerX
-    y=pointerY
-   }
-   const word=trigger.getBoundingClientRect()
-   const dx=word.left+word.width/2-x
-   const dy=word.top+word.height/2-y
-   const distance=Math.hypot(dx,dy)
-   const proximity=layer?0:Math.max(0,1-distance/245)
-   const target=proximity*proximity*(3-2*proximity)
-   pull+=(target-pull)*(reduced.matches?1:.16)
-   const lightX=x+dx*pull*.46
-   const lightY=y+dy*pull*.46
-   const bounds=row.getBoundingClientRect()
-   row.style.setProperty('--glow-x',lightX-bounds.left+'px')
-   row.style.setProperty('--glow-y',lightY-bounds.top+'px')
-   row.style.setProperty('--pull',pull)
-   for(const el of [trigger,role]){
-    const rect=el.getBoundingClientRect()
-    el.style.setProperty('--light-x',lightX-rect.left+'px')
-    el.style.setProperty('--light-y',lightY-rect.top+'px')
-   }
-   halo.style.left=lightX+'px'
-   halo.style.top=lightY+'px'
-   halo.style.setProperty('--pull',pull)
-   halo.style.setProperty('--bearing',Math.atan2(dy,dx)+'rad')
-   halo.style.transform='scale('+(1+pull*2.6)+')'
-   if(moving||Math.abs(target-pull)>.001)scheduleAim()
-   if(animations[0]?.playState==='running'||row.getAnimations().some(a=>a.playState==='running'))scheduleAim()
-  }
-  function scheduleAim(){
-   if(!frame && halo.classList.contains('tracking'))frame=requestAnimationFrame(aim)
-  }
-  function hideHalo(){
-   clearTimeout(dwell)
-   pull=0
-   row.style.setProperty('--pull',0)
-   halo.classList.remove('tracking')
-   cancelAnimationFrame(frame)
-   frame=0
-  }
-  listen(window,'pointermove',e=>{
-   if(e.pointerType!=='mouse')return hideHalo()
-   pointerX=e.clientX
-   pointerY=e.clientY
-   if(!halo.classList.contains('tracking')){
-    x=pointerX
-    y=pointerY
-    halo.classList.add('tracking')
-   }
-   if(!frame)lastFrame=performance.now()
-   scheduleAim()
-  })
-  listen(window,'scroll',scheduleAim)
-  listen(window,'resize',scheduleAim)
-  listen(window,'blur',hideHalo)
-  listen(document.documentElement,'pointerleave',hideHalo)
-  ctl.signal.addEventListener('abort',()=>{hideHalo();halo.remove()})
+  const copy=row.querySelector('.identity-copy')
+  const role=copy.querySelector('.role')
+  const measureCopy=()=>copy.style.setProperty('--identity-width',copy.offsetWidth+'px')
+  const copyObserver=new ResizeObserver(measureCopy)
+  copyObserver.observe(copy)
+  measureCopy()
+  ctl.signal.addEventListener('abort',()=>copyObserver.disconnect())
+  let dwell
+  refreshHalo=mountHalo(trigger,role,listen,ctl.signal,()=>animations[0]?.playState==='running')
+  ctl.signal.addEventListener('abort',()=>clearTimeout(dwell))
   for(const el of [trigger,role]){
    listen(el,'pointerenter',e=>{
     if(e.pointerType!=='mouse'||layer)return
@@ -462,6 +606,27 @@ function wireIdentity(reset){
  listen(window,'scroll',close)
  return ()=>{ctl.abort();clean()}
 }
+function updateHeroLinks(){
+ const links=$('.foot')
+ const viewport=window.visualViewport
+ const bottom=viewport ? viewport.offsetTop+viewport.height : window.innerHeight
+ const contentVisible=Math.max(0,bottom-works.getBoundingClientRect().top)
+ const progress=Math.min(1,contentVisible/96)
+ const hidden=progress===1 || (reduceMotion.matches && progress>0)
+ links.style.opacity=hidden ? 0 : 1-progress
+ links.inert=hidden
+}
+
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let heroLinksFrame=0
+function scheduleHeroLinks(){
+ if(heroLinksFrame)return
+ heroLinksFrame=requestAnimationFrame(()=>{
+  heroLinksFrame=0
+  updateHeroLinks()
+ })
+}
+
 function render(first=false){
  disposeIdentity()
  stopIntro()
@@ -470,12 +635,17 @@ function render(first=false){
  const intro=`<h1>Zhenli.</h1><p class="role">${t('Designerly Researcher','设计研究者')}</p>`
  const statement=`<div class="statement"><span>${t('Thinking in systems.','以系统思考')}</span><span>${t('Speaking through design.','以设计表达')}</span></div>`
  const detail='<div class="detail" aria-live="polite"></div>'
- hero.innerHTML=`<div class="editor"><div class="byline">${intro}</div>${statement}<div class="strip">${row()}</div>${detail}</div><div class="foot"><a href="#works">${t('Selected Works','精选作品')} ↓</a><a href="design-system.html?lang=${zh?'zh':'en'}#principles">${t('Design Principles','设计原则')} ↗</a></div>`
+ hero.innerHTML=`<div class="editor"><div class="byline"><div class="identity-copy">${intro}</div></div>${statement}<div class="strip">${row()}</div>${detail}</div><div class="foot"><a href="#works">${t('Selected Works','精选作品')} ↓</a><a href="design-system.html?lang=${zh?'zh':'en'}#principles">${t('Design Principles','设计原则')} ↗</a></div>`
 
+ updateHeroLinks()
  if(first && !location.hash && scrollY<5)animateIdentity()
  const buttons=[...hero.querySelectorAll('.sign')]
  let pinned=-1
  function show(i){
+  buttons.forEach((button,index)=>{
+   button.classList.toggle('lit',index===i)
+   button.setAttribute('aria-pressed',String(index===pinned))
+  })
   if(document.body.dataset.variant==='silk'){
    const heading=hero.querySelector('.statement')
    const next=i>=0?t(...principles[i][2]).replace(/。$/,''):''
@@ -490,7 +660,7 @@ function render(first=false){
   }
  }
  buttons.forEach((b,i)=>{
-  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&pinned<0)show(i)}
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&(pinned<0||document.body.dataset.variant==='silk'))show(i)}
   b.onpointerleave=()=>show(pinned)
   b.onfocus=()=>{if(b.matches(':focus-visible'))show(i)}
   b.onblur=()=>show(pinned)
@@ -502,6 +672,13 @@ function render(first=false){
 
  disposeIdentity=wireIdentity(()=>{pinned=-1;show(-1)})
 }
-render(true)
+if(lab)lab.start(render)
+else render(true)
+window.addEventListener('scroll',scheduleHeroLinks,{passive:true})
+window.addEventListener('resize',scheduleHeroLinks)
+window.visualViewport?.addEventListener('resize',scheduleHeroLinks)
+window.visualViewport?.addEventListener('scroll',scheduleHeroLinks,{passive:true})
+reduceMotion.addEventListener('change',scheduleHeroLinks)
+new ResizeObserver(scheduleHeroLinks).observe(hero)
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 })()
