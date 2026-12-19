@@ -1,0 +1,7 @@
+本网站首页中文标题等文字使用小米 MiSans 字体。
+This portfolio uses Xiaomi MiSans for Chinese typography.
+
+MiSans VF 4.009
+Copyright © 2020-2025 Beijing Xiaomi Mobile Software Co.,Ltd. All Rights Reserved.
+License agreement: MiSans-license.pdf
+Source: https://hyperos.mi.com/font/download

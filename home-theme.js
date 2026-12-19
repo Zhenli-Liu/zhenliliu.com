@@ -1,4 +1,19 @@
 (() => {
+  // Match site-update.js before the deferred scripts render the Chinese hero.
+  let language = new URLSearchParams(location.search).get('lang')
+  if (!language) {
+    try { language = localStorage.getItem('segway-language') } catch {}
+  }
+  if (language === 'zh') {
+    const preload = document.createElement('link')
+    preload.rel = 'preload'
+    preload.as = 'font'
+    preload.type = 'font/ttf'
+    preload.crossOrigin = 'anonymous'
+    preload.href = 'assets/misans.ttf'
+    document.head.append(preload)
+  }
+
   const root = document.documentElement
   const systemTheme = matchMedia('(prefers-color-scheme: dark)')
   const storageKey = 'portfolio-home-theme'
