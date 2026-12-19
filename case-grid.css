@@ -38,9 +38,12 @@ body[data-case] .case-grid-pilot {
   text-wrap: balance;
 }
 .case-grid-pilot .case-introduction h1 span:first-child { color: var(--color-nav-interests); }
+@media screen {
+  .case-grid-pilot { --case-prose-width: 100%; }
+}
 .case-grid-pilot .case-summary {
   margin: 0;
-  max-width: var(--layout-reading);
+  max-width: var(--case-prose-width, var(--layout-reading));
   font: var(--case-type-summary);
   color: var(--color-ink);
 }

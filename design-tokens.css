@@ -105,6 +105,18 @@
   --accordion-lift: 6px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
+@media screen and (min-width: 1600px) {
+  :root {
+    --project-max: min(90vw, 2240px);
+    --layout-max: var(--project-max);
+  }
+}
+@media screen {
+  /* Size viewport-wide case covers against the space beside the scrollbar. */
+  :root:has(> body[data-case]) {
+    scrollbar-gutter: stable;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
@@ -129,7 +141,7 @@
   --type-button: 400 14px/1.5 var(--font-body);
 }
 
-/* Documentation layout. The page and its gutters share the 1280px limit. */
+/* Documentation columns sit inside the shared page width. */
 :root {
   --docs-gutter: clamp(20px, 4vw, 64px);
   --docs-gap: 3vw;

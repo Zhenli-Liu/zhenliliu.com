@@ -1,0 +1,168 @@
+// Keep native controls until the custom controls are ready.
+(() => {
+  const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
+  const text = (en, zh) => document.documentElement.lang.startsWith('zh') ? zh : en
+  const icons = {
+    play: '<path fill="currentColor" stroke="none" d="M7 4.5v15l12-7.5z"/>',
+    pause: '<path stroke-width="3" d="M8 5v14M16 5v14"/>',
+    replay: '<path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/>',
+    audio: '<path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q5 6 0 12"/>',
+    muted: '<path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/>',
+    expand: '<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
+    contract: '<path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/>'
+  }
+  function label(button, icon, title) {
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[icon] + '</svg>'
+    button.title = title
+    button.setAttribute('aria-label', title)
+  }
+  function enhance(player) {
+    const video = player.querySelector('video')
+    const bar = document.createElement('div')
+    bar.className = 'film-bar'
+    bar.innerHTML = `
+      <button type="button" class="film-toggle"></button>
+      <div class="film-ruler">
+        <div class="film-track" aria-hidden="true"></div>
+        <input type="range" min="0" max="1" step="0.01" value="0">
+      </div>
+      <span class="film-time" aria-hidden="true"><span></span><span></span></span>
+      <button type="button" class="film-sound"></button>
+      <button type="button" class="film-full"></button>`
+    const [play, sound, full] = bar.querySelectorAll('button')
+    const seek = bar.querySelector('input')
+    const [elapsed, total] = bar.querySelectorAll('.film-time span')
+    const duration = () => Number.isFinite(video.duration) ? video.duration : Number(video.dataset.duration)
+    let frame, idle, pendingSeek, localFile
+    // The local static server ignores Range. Buffer only short, same-origin
+    // preview clips after an explicit gesture. Deployed URLs stream natively.
+    const useLocalFile = ['127.0.0.1','localhost','[::1]'].includes(location.hostname)
+      && new URL(video.src).origin === location.origin && duration() <= 15
+    function prepare() {
+      if (!useLocalFile) return
+      localFile ??= fetch(video.src).then(async response => {
+        if (!response.ok) return
+        video.src = URL.createObjectURL(await response.blob())
+      }).catch(() => { /* Keep the original source available. */ })
+      return localFile
+    }
+    function progress() {
+      const time = pendingSeek ?? video.currentTime
+      const length = duration()
+      seek.max = length
+      seek.value = time
+      bar.style.setProperty('--played', 100 * time / length + '%')
+      const stamp = clock(time) + ' / ' + clock(length)
+      if (seek.getAttribute('aria-valuetext') !== stamp) {
+        seek.setAttribute('aria-valuetext', stamp)
+        elapsed.textContent = clock(time)
+        total.textContent = ' / ' + clock(length)
+      }
+    }
+    function animate() {
+      progress()
+      if (!video.paused) frame = requestAnimationFrame(animate)
+    }
+    function labels() {
+      const silent = video.muted || video.volume === 0
+      const expanded = document.fullscreenElement === player
+      label(play, video.ended ? 'replay' : video.paused ? 'play' : 'pause',
+        video.ended ? text('Replay','重播') : video.paused ? text('Play','播放') : text('Pause','暂停'))
+      label(sound, silent ? 'muted' : 'audio', silent ? text('Unmute','取消静音') : text('Mute','静音'))
+      label(full, expanded ? 'contract' : 'expand', expanded ? text('Exit full screen','退出全屏') : text('Full screen','全屏'))
+      seek.setAttribute('aria-label', text('Video position','播放进度'))
+      player.classList.toggle('film-ended',video.ended)
+    }
+    function reveal() {
+      player.classList.remove('film-idle')
+      clearTimeout(idle)
+      if (!video.paused) idle = setTimeout(() => {
+        if (!bar.matches(':hover') && !seek.matches(':active')) player.classList.add('film-idle')
+      }, 1800)
+    }
+    async function toggle() {
+      if (!video.paused) return video.pause()
+      if (useLocalFile) await prepare()
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') nativeFallback()
+      })
+    }
+    function nativeFallback() {
+      cancelAnimationFrame(frame)
+      video.controls = true
+      video.onclick = null
+      player.classList.remove('film-idle','film-ended')
+      bar.remove()
+    }
+    play.onclick = toggle
+    video.onclick = () => {
+      if (player.classList.contains('film-idle') && matchMedia('(hover:none)').matches) reveal()
+      else toggle()
+    }
+    sound.onclick = () => {
+      if (video.volume === 0) { video.volume = 1; video.muted = false }
+      else video.muted = !video.muted
+    }
+    full.hidden = !(document.fullscreenEnabled || video.webkitEnterFullscreen)
+    full.onclick = async () => {
+      if (document.fullscreenElement === player) return document.exitFullscreen()
+      if (document.fullscreenEnabled) {
+        try { await player.requestFullscreen(); return } catch {}
+      }
+      if (video.webkitEnterFullscreen) {
+        if (!video.readyState) await video.play()
+        video.webkitEnterFullscreen()
+      }
+    }
+    seek.oninput = async () => {
+      const value = seek.valueAsNumber
+      if (video.readyState) video.currentTime = value
+      else {
+        pendingSeek = value
+        if (useLocalFile) await prepare()
+        if (!video.readyState && video.networkState !== video.NETWORK_LOADING) video.load()
+      }
+      progress()
+      reveal()
+    }
+    video.addEventListener('loadedmetadata', () => {
+      if (pendingSeek != null) video.currentTime = pendingSeek
+      pendingSeek = undefined
+      progress()
+    })
+    video.addEventListener('play', () => {
+      cancelAnimationFrame(frame)
+      animate()
+      labels()
+      reveal()
+    })
+    video.addEventListener('pause', () => {
+      cancelAnimationFrame(frame)
+      progress()
+      labels()
+      reveal()
+    })
+    video.addEventListener('seeked', () => { progress(); labels() })
+    video.addEventListener('ended', labels)
+    video.addEventListener('volumechange', labels)
+    video.addEventListener('error', nativeFallback)
+    player.addEventListener('fullscreenchange', () => { labels(); reveal() })
+    player.addEventListener('pointermove', reveal)
+    player.addEventListener('pointerleave', () => {
+      if (!video.paused && !seek.matches(':active')) player.classList.add('film-idle')
+    })
+    player.addEventListener('focusin', reveal)
+    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause() })
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && video.dataset.poster && !video.poster) video.poster = video.dataset.poster
+      if (!entry.isIntersecting && !player.matches(':fullscreen') && !video.webkitDisplayingFullscreen) video.pause()
+    }).observe(player)
+    new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+    video.addEventListener('ended', () => { player.style.backgroundImage = 'url("' + video.poster + '")' })
+    labels()
+    progress()
+    player.append(bar)
+    video.controls = false
+  }
+  document.querySelectorAll('.film-player').forEach(enhance)
+})()

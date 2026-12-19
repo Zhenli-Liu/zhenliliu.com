@@ -12,14 +12,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zhenli Liu 个人网站的设计规范与 Design Token Library">
   <title>Design System | Zhenli Liu</title>
-  <link rel="stylesheet" href="design-tokens.css?v=spacing">
+  <link rel="stylesheet" href="design-tokens.css?v=wide-layout">
   <link rel="stylesheet" href="shared-header.css">
   <link rel="stylesheet" href="header-glass.css?v=tate">
-  <link rel="stylesheet" href="design-system.css?v=spacing">
+  <link rel="stylesheet" href="design-system.css?v=slider">
+  <link rel="stylesheet" href="slider.css">
+  <script defer src="slider.js"></script>
   <link rel="stylesheet" href="layout-preview.css?v=scroll-preview">
   <link rel="stylesheet" href="typography-preview.css?v=spacing">
   <link rel="stylesheet" href="spacing.css">
-<link rel="stylesheet" href="main-header.css?v=spacing">
+<link rel="stylesheet" href="main-header.css?v=wide-layout">
   <link rel="stylesheet" href="principles.css">
   <script defer src="principles.js"></script>
   <link rel="stylesheet" href="brand.css?v=footer-links">
@@ -28,7 +30,7 @@
 <script defer src="accordion.js"></script>
   <script defer src="brand.js?v=preview-fit"></script>
 <script src="site-navigation.js?v=scroll-top-2"></script><link rel="stylesheet" href="section-navigation.css"><link rel="stylesheet" href="site-footer.css?v=spacing">
-<link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js"></script><script defer src="site-search.js"></script></head>
+<link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="video-player.css"><script defer src="video-player.js"></script></head>
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
   <header class="home-header glass-header"><script defer src="nav-contrast.js?v=shared-header"></script><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button><button id="open-search" type="button" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k"><img src="assets/search.svg" width="22" height="22" alt=""></button></div><a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a></div></div></header>
@@ -63,8 +65,10 @@
           <a href="#site-header"><span data-en="Header">页头</span></a>
           <a href="#site-navigation"><span data-en="Navigation">主导航</span></a>
           <a href="#buttons"><span data-en="Buttons">按钮</span></a>
+          <a href="#slider"><span data-en="Slider">滑杆</span></a>
           <a href="#components"><span data-en="Project Card">项目卡片</span></a>
           <a href="#accordion"><span data-en="Accordion">折叠面板</span></a>
+          <a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
           <a href="#footer"><span data-en="Footer">页脚</span></a>
         </details>
         <details class="nav-group">
@@ -96,8 +100,10 @@
 <div><h3><span data-en="Components">组件</span></h3><div><a href="#site-header"><span data-en="Header">页头</span></a>
 <a href="#site-navigation"><span data-en="Navigation">主导航</span></a>
 <a href="#buttons"><span data-en="Buttons">按钮</span></a>
+<a href="#slider"><span data-en="Slider">滑杆</span></a>
 <a href="#components"><span data-en="Project Card">项目卡片</span></a>
 <a href="#accordion"><span data-en="Accordion">折叠面板</span></a>
+<a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
 <a href="#footer"><span data-en="Footer">页脚</span></a></div></div>
 <div><h3><span data-en="Resources">资源</span></h3><div><a href="#changelog"><span data-en="Changelog">更新记录</span></a></div></div>
 </div>
@@ -259,6 +265,7 @@
 
 <h2 id="color-roles" data-en="Color Roles">色彩角色</h2>
 <p data-en="Blue marks the current section and keyboard focus. The three navigation items each have a distinct hover color. Mint and pink are hard to read on white, so keep labels visible and use a second cue for selection.">蓝色标记当前章节和键盘焦点。三个导航项各有悬停色。薄荷绿和品红在白底上对比较低，选中状态应同时保留文字和边线等提示。</p>
+<p data-en="Keep portfolio links free of underlines in every state. Use a distinct color or an arrow to identify a link and retain a visible focus outline for keyboard navigation.">作品集中的链接在常态、悬停、聚焦和访问后都不加下划线。用颜色或箭头标明跳转入口，键盘操作时保留清晰的焦点框。</p>
 <div class="palette-header"><iframe title="首页导航，点击月亮或太阳切换模式" data-en-label="Homepage navigation, toggle the moon or sun to change theme" loading="lazy"></iframe></div>
 <h3 id="navigation"><span data-en="Interaction &amp; navigation">交互与导航</span></h3><div class="color-list">
   <div class="color-row">
@@ -641,11 +648,13 @@
 <ul class="case-spec-list">
 <li><span aria-hidden="true">↳</span><span data-en="Align the introduction, chapter text and next-case link to the same left edge.">介绍文字、章节正文和下一案例入口左对齐。</span></li>
 <li><span aria-hidden="true">↳</span><span data-en="Use a bold label for short topics and a heading for each major section.">短话题用加粗标签起头，主要章节单独设标题。</span></li>
+<li><span aria-hidden="true">↳</span><span data-en="Begin each chapter with its title. Keep grouping and numbering in the menu and dates in the story or credits.">章节直接从标题开始。分组与编号放在目录里，日期写入正文或署名区。</span></li>
 <li><span aria-hidden="true">↳</span><span data-en="Keep the project summary brief.">用简短的摘要介绍项目。</span></li>
 <li><span aria-hidden="true">↳</span><span data-en="Keep research diagrams at their original proportions with all labels visible.">研究图表保留原始比例和完整标注。</span></li>
 </ul>
 <h3 class="case-rule-title"><span aria-hidden="true">⚠️</span> <span data-en="Avoid">避免</span></h3>
 <ul class="case-spec-list">
+<li><span aria-hidden="true">↳</span><span data-en="Adding a separate number, category or date above a chapter title.">在章节标题上方另起一行显示编号、分类或日期。</span></li>
 <li><span aria-hidden="true">↳</span><span data-en="Cropping key details out of the artwork.">裁掉画面中的关键信息。</span></li>
 <li><span aria-hidden="true">↳</span><span data-en="Using equally prominent headings for different levels.">让不同层级的标题同样醒目。</span></li>
 <li><span aria-hidden="true">↳</span><span data-en="Repeating project details in multiple blocks.">在多个区域重复列出项目信息。</span></li>
@@ -767,6 +776,26 @@
 <h2 id="buttons-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
 <p><span data-en="Give one action priority. Avoid two competing primary buttons.">突出一个主要操作，避免并排放置两个强调按钮。</span></p>
 </section>
+<section class="pattern" id="slider" data-keywords="Slider range input parameter continuous discrete step 滑杆 滑块 滑动条 拖动条 参数 连续值 离散值 步长 天数">
+  <h1><span data-en="Slider">滑杆</span></h1>
+  <p><span data-en="Drag anywhere on the control to adjust a value. The label stays on the left and the current value on the right.">在滑杆任意位置按下或拖动即可调节数值。左侧保留参数名，右侧显示当前值和单位。</span></p>
+  <h2 id="slider-modes"><span data-en="Two modes">两种模式</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Continuous">连续值</dt><dd><span data-en="Use the full range for fine adjustments. Try changing the glow from 0% to 100% in the preview.">适合微调强度。试着在预览里把柔光从 0% 调到 100%，中间任意位置都可停留。</span> <code>step="any"</code></dd></div>
+    <div><dt data-en="Discrete">离散值</dt><dd><span data-en="Snap to fixed increments. The research schedule offers five start dates, from 0 to 4 days earlier.">按固定步长吸附。研究排期只能提前整天，从 0 到 4 天共五档。</span> <code>step="1"</code></dd></div>
+  </dl>
+  <h2 id="slider-behaviour"><span data-en="Interaction">交互反馈</span></h2>
+  <p><span data-en="The fill follows the value. The marker shortens as it crosses text so both labels stay readable. Use Tab to focus, the arrow keys to adjust, and Home or End to reach either limit.">填充区域随数值变化。竖线经过文字时自动缩短，避免遮住标签和读数。用 Tab 聚焦，方向键微调，Home 和 End 分别跳到最小值和最大值。</span></p>
+  <h2 id="slider-examples"><span data-en="In use">应用实例</span></h2>
+  <p><a class="experience-reference" href="#halo-playground"><span data-en="Adjust the brand halo →">调节品牌光环 →</span></a>　<a class="experience-reference" href="segway.html#research-schedule"><span data-en="Try the Segway research schedule →">试排九号研究计划 →</span></a></p>
+  <h2 id="slider-tokens"><span data-en="Tokens used">关联变量</span></h2>
+  <div class="token-links"><a href="#color-accent"><code>--color-accent</code></a><a href="#control-min"><code>--control-min</code></a><a href="#duration-fast"><code>--duration-fast</code></a></div>
+  <h2 id="slider-usage"><span data-en="Use the slider">复用滑杆</span></h2>
+  <p><span data-en="Load the styles and script once per page. Each slider needs a unique input ID. Use data-unit for localized units or data-suffix for a fixed symbol. Listen for the input event to update a chart or preview.">每页只需引入一次样式和脚本。为每个输入框指定唯一的 ID。用 data-unit 显示对应语言的单位，用 data-suffix 追加固定符号。监听 input 事件即可同步更新图表或预览。</span></p>
+  <pre id="slider-example">&lt;link rel="stylesheet" href="design-tokens.css?v=wide-layout"&gt;
+&lt;link rel="stylesheet" href="slider.css"&gt;
+&lt;script defer src="slider.js"&gt;&lt;/script&gt;</pre>
+</section>
 <section class="pattern" id="components">
 <h1><span data-en="Project Card">项目卡片</span></h1>
 <h2 id="project"><span data-en="Usage">用于</span></h2>
@@ -796,6 +825,19 @@
   <p><span data-en="Use Tab to focus a heading and Enter or Space to toggle it. Collapsed links leave the tab order. With reduced motion enabled, the panel changes state immediately.">用 Tab 聚焦标题，按回车或空格切换状态。收起后，键盘焦点会跳过隐藏的链接。开启减少动态效果时，面板直接切换状态。</span></p>
   <h2 id="accordion-tokens"><span data-en="Tokens used">关联变量</span></h2>
   <div class="token-links"><a href="#accordion-open"><code>--accordion-open</code></a><a href="#accordion-close"><code>--accordion-close</code></a><a href="#accordion-title"><code>--accordion-title</code></a><a href="#accordion-icon"><code>--accordion-icon</code></a><a href="#accordion-stagger"><code>--accordion-stagger</code></a><a href="#accordion-lift"><code>--accordion-lift</code></a><a href="#duration-normal"><code>--duration-normal</code></a><a href="#ease-out"><code>--ease-out</code></a></div>
+</section>
+<section class="pattern" id="video-player" data-keywords="播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 mp4 video player timeline seek playback controls media">
+  <h1><span data-en="Video Player">视频播放器</span></h1>
+  <p><span data-en="Play a short film in place. The preview uses the same player as the ASCII animation in Interests.">点击封面即可在原处播放短片。实时预览与兴趣页的 ASCII 动画共用同一个播放器。</span> <a class="experience-reference" href="interest.html#ascii-art"><span data-en="(View ASCII Art Exploration →)">（查看 ASCII 艺术探索 →）</span></a></p>
+  <h2 id="video-playback"><span data-en="Playback">播放与控制</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Cover">封面</dt><dd data-en="Choose a clear frame and preserve the original aspect ratio. Let the viewer start playback.">选取能看清主体的画面，保留原始比例。由访客主动开始播放。</dd></div>
+    <div><dt data-en="Timeline">时间轴</dt><dd data-en="Drag the playhead or focus the timeline and use the arrow keys. Blue ticks mark elapsed time.">拖动刻度条，或聚焦后用方向键调整进度。蓝色刻度表示已播放的部分。</dd></div>
+    <div><dt data-en="Controls">控制栏</dt><dd data-en="Use the round button to play, pause or replay. During playback the controls fade after 1.8 seconds of inactivity. Move the pointer or tap to reveal them.">圆形按钮切换播放、暂停与重播。播放时，控制栏在闲置 1.8 秒后淡出，移动指针或轻触画面即可唤回。</dd></div>
+    <div><dt data-en="Off screen">离开画面</dt><dd data-en="Playback pauses when the film leaves the viewport or the browser tab becomes hidden. Resume from the same frame.">视频完全滑出视口或切换浏览器标签页时自动暂停，返回后可从原处继续。</dd></div>
+  </dl>
+  <h2 id="video-tokens"><span data-en="Tokens used">关联变量</span></h2>
+  <div class="token-links"><a href="#color-accent"><code>--color-accent</code></a><a href="#font-body"><code>--font-body</code></a><a href="#ease-out"><code>--ease-out</code></a></div>
 </section>
 <section class="pattern" id="footer">
 <h1><span data-en="Footer">页脚</span></h1>
@@ -873,8 +915,8 @@
       </section>
 <section id="adoption" data-keywords="installation 安装 CSS using tokens"><h1><span data-en="Using Tokens">使用变量</span></h1>        <h2 id="install"><span data-en="Load the stylesheet">引入样式</span></h2>
 <p><span data-en="Save the CSS file alongside the page and load it before your page styles. The font files come from the portfolio’s assets directory.">下载 CSS，放到页面同级目录。在页面样式前加载它。字体文件从作品集的 assets 目录读取。</span></p>
-<a class="action" href="design-tokens.css" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
-<pre>&lt;link rel="stylesheet" href="design-tokens.css"&gt;</pre>
+<a class="action" href="design-tokens.css?v=wide-layout" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
+<pre>&lt;link rel="stylesheet" href="design-tokens.css?v=wide-layout"&gt;</pre>
 <h2 id="explore"><span data-en="Find a token">查找变量</span></h2>
 <p><span data-en="Search for a name or value such as #2500FD. Use the copy button beside a token to copy its CSS reference.">按名称或色值搜索，例如 #2500FD。点击变量旁的复制按钮，获取 CSS 引用。</span></p>
 <h2 id="usage"><span data-en="Use a CSS variable">引用 CSS 变量</span></h2>
@@ -917,6 +959,18 @@
   </div>
 
 </div>
+<div class="pattern-demo" data-demo="slider" hidden>
+  <ds-slider data-suffix="%">
+    <label for="slider-glow" data-en="Glow">柔光强度</label>
+    <input type="range" id="slider-glow" min="0" max="100" step="any" value="35">
+    <output for="slider-glow">35%</output>
+  </ds-slider>
+  <ds-slider data-unit="day">
+    <label for="slider-days" data-en="Start earlier">提前启动</label>
+    <input type="range" id="slider-days" min="0" max="4" step="1" value="2">
+    <output for="slider-days">2天</output>
+  </ds-slider>
+</div>
 <div class="pattern-demo" data-demo="components" hidden>
 <article class="example"><img src="assets/figma/e3462.webp" alt="Tate Date 项目展示" data-en-label="Tate Date project cover" loading="lazy" width="552" height="350"><h2>Tate Date</h2><time datetime="2024">2024</time><a class="action primary" href="tate.html"><span data-en="View case study →">查看案例 →</span></a></article>
 </div>
@@ -949,6 +1003,9 @@
       </div>
     </details>
   </div>
+<div class="pattern-demo" data-demo="video-player" hidden>
+  <div class="film-player"><video controls playsinline preload="none" width="1998" height="1364" data-duration="9.027" data-poster="assets/video/asciiart2026.png" src="assets/video/asciiart2026.mp4" aria-label="ASCII 艺术探索" data-en-label="ASCII Art Exploration"></video></div>
+</div>
 <div class="pattern-demo" data-demo="footer" hidden>
 <article class="example inverse"><h2><span data-en="Navigation &amp; footer">站点导航与页脚</span></h2><a class="action" href="index.html#works">Works →</a><a class="action" href="interest.html">Interests →</a><a class="action" href="about.html">About →</a></article>
 </div>
@@ -1405,6 +1462,14 @@
       control.title = english ? 'Copy token' : '复制变量';
       control.addEventListener('click', () => copyText('var(' + button.dataset.copy + ')'));
     });
+    // Copy the two translated examples before the deferred slider script upgrades them.
+    const sliderExample = document.getElementById('slider-example');
+    for (const control of document.querySelectorAll('[data-demo="slider"] ds-slider')) {
+      const example = control.cloneNode(true);
+      example.querySelector('label').removeAttribute('data-en');
+      example.querySelector('output').textContent = '';
+      sliderExample.textContent += '\n\n' + example.outerHTML.replace(/\n  /g, '\n');
+    }
     document.querySelectorAll('main pre').forEach(block => {
       const wrapper = document.createElement('div');
       wrapper.className = 'code-box';

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 152" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="silver" x2=".12" y2="1"><stop stop-color="#8b919c"/><stop offset=".16" stop-color="#f5f6fb"/><stop offset=".58" stop-color="#c5c9ce"/><stop offset="1" stop-color="#78828b"/></linearGradient>
+ <linearGradient id="ink" x2=".24" y2="1"><stop stop-color="#484e57"/><stop offset=".3" stop-color="#222633"/><stop offset=".87" stop-color="#101217"/><stop offset="1" stop-color="#30313a"/></linearGradient>
+ <linearGradient id="face" x1="0" x2="1" y2=".24"><stop stop-color="#a5afc0"/><stop offset=".36" stop-color="#f2f5fb"/><stop offset=".85" stop-color="#bbc0cc"/><stop offset="1" stop-color="#e3e6ec"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#5267ff"/><stop offset=".5" stop-color="#2c32ef"/><stop offset="1" stop-color="#0c0998"/></linearGradient>
+ <radialGradient id="shade"><stop stop-opacity=".18"/><stop offset="1" stop-opacity="0"/></radialGradient>
+ <pattern id="grill" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".64" fill="#141528"/></pattern>
+</defs>
+<ellipse cx="120" cy="140" rx="75" ry="6" fill="url(#shade)"/><path d="M64 97C47 -12 193 -12 176 97" stroke="url(#ink)" stroke-width="4"/><path d="M64 97C47 -12 193 -12 176 97" stroke="url(#silver)" stroke-width="3"/><g transform=""><g transform="rotate(-20 75 99)"><rect x="65" y="79" width="19" height="55" rx="9.5" fill="url(#ink)"/><ellipse cx="65" cy="106" rx="11" ry="27" fill="url(#silver)"/><ellipse cx="62" cy="106" rx="6" ry="21" fill="url(#grill)"/><path d="M72 65L60 94V106" stroke="#222" stroke-width="3"/><circle cx="60" cy="106" r="3" fill="#2723dd"/></g></g><g transform="translate(240) scale(-1 1)"><g transform="rotate(-20 75 99)"><rect x="65" y="79" width="19" height="55" rx="9.5" fill="url(#ink)"/><ellipse cx="65" cy="106" rx="11" ry="27" fill="url(#silver)"/><ellipse cx="62" cy="106" rx="6" ry="21" fill="url(#grill)"/><path d="M72 65L60 94V106" stroke="#222" stroke-width="3"/><circle cx="60" cy="106" r="3" fill="#2723dd"/></g></g></svg>

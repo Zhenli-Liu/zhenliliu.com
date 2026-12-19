@@ -6,7 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     "index", "palette-header", "about", "interest", "design-system", "segway", "volvo",
-    "iasdr", "aeffect", "tate", "boeing", "bosch", "isdin",
+    "iasdr", "portfolio-journal", "aeffect", "tate", "boeing", "bosch", "isdin",
 )
 HEADER = re.compile(r'<header class="home-header\b.*?</header>', re.S)
 SEARCH_ICON = '<img src="assets/search.svg" width="22" height="22" alt="">'

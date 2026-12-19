@@ -9,7 +9,7 @@
 }
 .home-header a { text-decoration: none; }
 .home-header .header-right { display: flex; align-items: center; }
-.home-header .header-inner { max-width: 1440px; }
+.home-header .header-inner { max-width: var(--project-max, 1440px); }
 .home-header .header-right { flex: 1; margin-left: var(--space-8); gap: var(--space-6); }
 
 .home-header button { cursor: pointer; }

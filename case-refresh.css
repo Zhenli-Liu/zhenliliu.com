@@ -27,7 +27,7 @@ html[lang=zh-CN] .hero-heading-group>div:not(.case-title){gap:12px!important}
 .refreshed-hero .hero-overview{margin-top:48px;padding-top:47px!important;padding-bottom:94px;border-block:1px solid var(--line);align-items:flex-start!important;gap:29px!important}
 html[lang=zh-CN] .refreshed-hero .hero-overview{padding-bottom:120px}
 .refreshed-hero [data-name='Contribution rows'],.refreshed-hero [data-name='Contribution columns']{gap:24px!important}
-.resource-link{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.resource-link{color:var(--blue);text-decoration:none}
 .resource-link:hover{color:#735aff}
 .research-meetings ul{list-style:disc;margin:0;padding-left:24px;line-height:29.6px}
 .research-meetings li{margin:0;padding:0;overflow-wrap:break-word}

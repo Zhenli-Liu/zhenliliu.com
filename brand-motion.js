@@ -18,72 +18,22 @@
  ['typing','输入时长（不含换行）','Typing budget',500,3500,10,1660,'ms']
  ]
  const sync=options.map(([key,zh,name,min,max,step,value,unit])=>{
-   const label=document.createElement('label')
-   label.innerHTML='<span>'+(en?name:zh)+'</span><output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">'
+   const slider=document.createElement('ds-slider')
+   const id='motion-'+key
+   slider.dataset.suffix=unit
+   slider.innerHTML='<label for="'+id+'">'+(en?name:zh)+'</label><output for="'+id+'"></output>'+
+     '<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">'
    const halo=['expansion','period','soft','intensity','spin'].includes(key)
    const group=halo?$('#halo-controls'):$('fieldset')
-   group.append(label)
-   const input=label.querySelector('input')
-   input.setAttribute('aria-label',en?name:zh)
-   const title=label.querySelector('span')
-   const output=label.querySelector('output')
-   let width=0, titleEnd=0, valueStart=0, drag=null, frame=0
-   function paint(){
-     const fraction=drag ? drag.fraction : (input.valueAsNumber-min)/(max-min)
-     const travel=width*fraction
-     label.style.setProperty('--travel',travel+'px')
-     const x=14+travel
-     label.classList.toggle('near-text', (x>=17 && x<=titleEnd) || (x>=valueStart && x<=width+11))
-   }
-   const observer=new ResizeObserver(()=>{
-     width=Math.max(0,label.clientWidth-28)
-     titleEnd=title.offsetLeft+title.offsetWidth+4
-     valueStart=output.offsetLeft-4
-     paint()
-   })
-   for(const part of [label,title,output]) observer.observe(part)
-
-   input.oninput=()=>{
+   group.append(slider)
+   const input=slider.querySelector('input')
+   function update(){
      lab[key]=input.valueAsNumber
-     output.textContent=input.value+unit
-     input.setAttribute('aria-valuetext',output.textContent)
-     document.body.style.setProperty('--'+key,output.textContent)
-     paint()
+     document.body.style.setProperty('--'+key,input.value+unit)
      if(halo)updateHalo()
    }
-   // Follow the pointer continuously, but keep the original parameter increments.
-   function commit(){
-     frame=0
-     const previous=input.value
-     input.valueAsNumber=min+drag.fraction*(max-min)
-     if(input.value!==previous) input.oninput()
-     else paint()
-   }
-   function move(event){
-     if(drag?.id!==event.pointerId)return
-     drag.fraction=Math.max(0,Math.min(1,(event.clientX-drag.start)/width))
-     if(!frame)frame=requestAnimationFrame(commit)
-   }
-   input.onpointerdown=event=>{
-     if(event.button!==0 || !event.isPrimary || !width)return
-     event.preventDefault()
-     drag={id:event.pointerId,start:input.getBoundingClientRect().left+14}
-     input.setPointerCapture(event.pointerId)
-     input.focus({preventScroll:true})
-     label.classList.add('dragging')
-     move(event)
-   }
-   input.onpointermove=move
-   input.onpointerup=move
-   input.onlostpointercapture=event=>{
-     if(drag?.id!==event.pointerId)return
-     cancelAnimationFrame(frame)
-     commit()
-     drag=null
-     label.classList.remove('dragging')
-     paint()
-   }
-   return input.oninput
+   input.addEventListener('input',update)
+   return update
  })
  const preview=$('#halo-lab article'), code=$('#halo-lab pre')
  const feedback=$('#halo-feedback')

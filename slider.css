@@ -1,0 +1,81 @@
+/* The visible marker and the invisible native thumb share a centre. */
+ds-slider {
+  --slider-thumb: 28px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: max(50px, var(--control-min));
+  padding: 8px 21px;
+  gap: 8px;
+  box-sizing: border-box;
+  border-radius: 13px;
+  background: #f3f4f6;
+  color: var(--color-secondary);
+  font: 400 15px/1.4 var(--font-body);
+}
+ds-slider label { min-width: 0; overflow-wrap: anywhere; }
+ds-slider output {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-brand-charcoal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+ds-slider[ready]::before, ds-slider[ready]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+ds-slider[ready]::before {
+  inset: 0;
+  transform: translateX(calc(var(--slider-thumb) + var(--slider-travel) - 100%));
+  border-radius: inherit;
+  background: rgb(46 51 76 / 10%);
+}
+ds-slider[ready]::after {
+  left: calc(var(--slider-thumb) / 2 - 1px);
+  transform: translateX(var(--slider-travel));
+  width: 2px;
+  height: 21px;
+  border-radius: 2px;
+  background: #858793;
+}
+ds-slider[near-text]::after { height: 6px; bottom: 5px; }
+ds-slider:is(:hover,:focus-within)::before { background: rgb(37 0 253 / 10%); }
+ds-slider:is(:hover,:focus-within)::after { background: var(--color-accent); }
+ds-slider:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: 2px;
+}
+ds-slider input { min-width: 0; }
+ds-slider[ready] input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+ds-slider input::-webkit-slider-thumb { appearance: none; width: var(--slider-thumb); height: 50px; }
+ds-slider input::-moz-range-thumb { width: var(--slider-thumb); height: 50px; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  ds-slider:not(:active)::before, ds-slider:not(:active)::after {
+    transition: transform 100ms ease-out, background-color var(--duration-fast);
+  }
+}
+@media (max-width: 470px) {
+  ds-slider { font-size: 14px; }
+}
+@media (forced-colors: active) {
+  ds-slider[ready]::before { background: Highlight; forced-color-adjust: none; opacity: .25; }
+  ds-slider[ready]::after { background: CanvasText; }
+}

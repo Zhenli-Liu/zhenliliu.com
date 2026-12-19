@@ -2,8 +2,8 @@
 @font-face{font-family:Avenir;src:local('Avenir');font-weight:400;font-display:swap}
 @font-face{font-family:Avenir;src:local('Avenir Medium');font-weight:500;font-display:swap}
 .site-page{--paper:#fff;background:#fff;font-family:Avenir,'Albert Sans',MiSans,sans-serif}
-.site-page .header-inner{max-width:1440px}
-.site-page main{max-width:1440px;margin:auto}
+.site-page .header-inner{max-width:var(--project-max,1440px)}
+.site-page main{max-width:var(--project-max,1440px);margin:auto}
 .site-page .identity{height:auto;min-height:0;border:0;background:#f7f7f7;padding:140px 54px;display:grid;gap:78px}
 .site-page .name{font-family:'Albert Sans',MiSans,sans-serif;margin:0;font-size:172px;line-height:1.25;letter-spacing:-.05em}
 .site-page .hero-intro{display:grid;grid-template-columns:minmax(0,1fr) 383px;gap:40px;margin:0;align-items:end}
@@ -85,7 +85,7 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 .experience details[open] .expand-icon{transform:rotate(45deg)}
 .experience details[open] summary:after{border:0}
 .experience .detail{margin-left:320px;padding:16px 20px 16px 0;border-bottom:1px solid #dadada;color:#727272;font-size:16px}
-.detail p{margin-bottom:14px;white-space:pre-line}.detail a{display:inline-flex;min-height:44px;align-items:center;color:#2500fd;text-decoration:underline;text-underline-offset:4px}
+.detail p{margin-bottom:14px;white-space:pre-line}.detail a{display:inline-flex;min-height:44px;align-items:center;color:#2500fd;text-decoration:none}
 .interest-hero{padding:120px 120px 64px}
 .interest-heading{font-family:"Albert Sans",MiSans,sans-serif;font-size:clamp(22px,4.1vw,42px);font-weight:400;line-height:1.18;letter-spacing:-.02em}
 .interest-heading img{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-inline:.12em}
@@ -100,7 +100,7 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 .interest-entry h2{font-family:"Albert Sans",MiSans,sans-serif;font-size:24px;font-weight:500;line-height:1.45;letter-spacing:-.02em}
 .interest-entry p{font-size:17px;line-height:1.45;color:#737373;margin-top:8px;white-space:pre-line}
 .ascii-entry{padding:47px 116px 77px}
-.media-note{font-size:14px!important}.media-note a{text-decoration:underline;text-underline-offset:3px}
+.media-note{font-size:14px!important}.media-note a{color:var(--blue);text-decoration:none}
 @media(min-width:541px) and (max-width:1000px){
  .site-page .hero-intro{grid-template-columns:1fr;gap:78px}.site-page .identity-diagram{width:100%}
  .work-group{padding-inline:94px}.project-grid{gap:60px 32px}

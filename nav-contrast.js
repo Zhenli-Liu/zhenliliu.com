@@ -130,5 +130,7 @@ const coverLuminance = {
   document.addEventListener('load', schedule, true)
   new MutationObserver(schedule).observe(document.documentElement, { attributeFilter: ['data-home-theme', 'lang'] })
   new MutationObserver(schedule).observe(navigation, { attributeFilter: ['class'] })
+  const poster = document.querySelector('.entry-cover.b-poster')
+  if (poster) new MutationObserver(schedule).observe(poster, { attributeFilter: ['class'] })
   schedule()
 })()

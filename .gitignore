@@ -12,3 +12,33 @@ preview-*.jpeg
 figma-capture.html
 figma-handoff.json
 assets/figma-capture.js
+
+# Browser profiles, screenshots and local tooling
+.taste-skill/
+.playwright/
+playwright-report/
+test-results/
+.cache/
+.wrangler/
+dist/
+*.log
+*.command
+.env
+.env.*
+*.pem
+*.key
+*.mov
+*.zip
+
+# Only reviewed Ninebot files belong in the public repository.
+/assets/ninebot/*
+!/assets/ninebot/dclogo.svg
+!/assets/ninebot/practices.html
+!/assets/ninebot/reader.css
+!/assets/ninebot/ninebot-theme.css
+!/assets/ninebot/fonts/
+!/assets/ninebot/studies/
+!/assets/ninebot/images/
+/assets/ninebot/images/*
+!/assets/ninebot/images/design-lab-highlights.jpg
+!/assets/ninebot/images/covers/

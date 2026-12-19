@@ -1,3 +1,6 @@
+/* Portfolio links use colour or arrows, with the keyboard focus outline preserved. */
+a:any-link { text-decoration: none; }
+
 /* Bridge the original portfolio templates to design-tokens.css. */
 html body.site-page:is(.home-page,.about-page,.interest-page), html body[data-case] {
   --ink: var(--color-ink);
@@ -107,7 +110,7 @@ body[data-case] .case-page :is(.read-next p,.role-evolution,.role-note) { font: 
 body[data-case] .case-page :is(.toc p,.small-label,.l2-field p:first-child) { font: var(--type-meta); }
 body[data-case] .case-page figcaption { font: var(--type-caption); color: var(--muted); margin-top: var(--space-2); }
 body[data-case] .case-page .toc a { min-height: var(--control-min); }
-body[data-case] .case-page .read-next p { max-width: var(--layout-reading); }
+body[data-case] .case-page .read-next p { max-width: var(--case-prose-width, var(--layout-reading)); }
 body[data-case] .case-page .resource-link { color: var(--color-accent); }
 body[data-case] .case-page .role-note { color: var(--color-nav-interests); }
 
@@ -176,7 +179,14 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 .l2-hero .title-phrase { display: inline-block; max-width: 100%; }
 
 /* Lead with two research tracks and keep the rest of the directory compact. */
-.site-page.home-page main { max-width: 1440px; }
+.site-page.home-page main { max-width: var(--project-max); }
+@media screen and (min-width: 1600px) {
+  .about-page .bio-text,
+  .about-page .experience .detail > :is(p, ul),
+  .interest-page .interest-entry figcaption p {
+    max-inline-size: var(--layout-reading);
+  }
+}
 .home-page .featured-arrows {
   display: flex;
   gap: 4px;
@@ -421,7 +431,7 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 }
 .home-page .footer-inner p { color: #c6c7cd; }
 .home-page .footer-email { border-top: 0; padding: 0; }
-.home-page .footer-email a { display: inline-flex; gap: 16px; padding-block: 10px; border-bottom: 1px solid #777; }
+.home-page .footer-email a { display: inline-flex; gap: 16px; padding-block: 10px; }
 @media (max-width: 800px) {
   .home-page .additional-works .project-card { flex-basis: calc((100% - var(--project-gap)) / 2); }
 }
@@ -440,6 +450,21 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 .about-page :is(.about-title,.experience > h2) { text-align: start; }
 .home-page .additional-navigation { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
 .home-page .additional-navigation .featured-arrows { justify-self: end; }
+/* Leave space for both arrows when all six project stops are visible. */
+@media (max-width: 499px) {
+  .home-page .additional-works .additional-navigation {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+  .home-page .additional-works .featured-controls {
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .home-page .additional-works .featured-controls button { min-width: 24px; }
+  .home-page .additional-works .featured-controls button[aria-current]::before { width: 24px; }
+  .home-page .additional-works .featured-arrows { grid-column: 2; }
+}
 .home-page .featured-arrows button:first-child svg { transform: rotate(180deg); }
 .project-open svg { display: block; }
 .home-page .home-footer .brand-list {

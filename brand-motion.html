@@ -2,9 +2,10 @@
 <html lang="zh-CN"><head><script src="orbit-motion.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silk · Motion</title>
 <link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="design-tokens.css?v=spacing">
-<link rel="stylesheet" href="portfolio-tokens.css?v=spacing">
+<link rel="stylesheet" href="design-tokens.css?v=wide-layout">
+<link rel="stylesheet" href="portfolio-tokens.css?v=wide-layout">
 <link rel="stylesheet" href="silk.css?v=spacing">
+<link rel="stylesheet" href="slider.css">
 <style>
 body.home-page{margin:0;padding:0;display:block;background:white;color:black}
 body.motion-preview.home-page[data-variant="silk"] #hero.c{
@@ -33,13 +34,11 @@ body.motion-preview #hero .identity-copy{overflow:visible}
 body[data-variant=silk] #hero .byline :is(.identity-trigger,.role){animation-duration:var(--flow,10s)}
 #hero .interactive .mark{transition-duration:var(--turn,340ms)}
 form{font:14px/1.45 var(--font-body);padding:15px 2px;accent-color:var(--blue)}
-form div,label{display:flex;gap:10px;align-items:center}
+form div{display:flex;gap:10px;align-items:center}
 form input{width:100%;min-width:0}
 button{cursor:pointer;border:0;background:#eeeef0;border-radius:24px;padding:9px 14px;font:inherit;white-space:nowrap}
 button:first-child{background:black;color:white}
 fieldset{display:grid;grid-template-columns:1fr 1fr;border:none;margin:16px 0;padding:0;gap:12px 22px}
-label{display:grid;grid-template-columns:1fr auto;gap:3px}
-label input{grid-column:1/-1;margin:0}
 output{font-variant-numeric:tabular-nums}
 @media(max-width:470px){fieldset{grid-template-columns:1fr}#hero .origin .orbit{width:min(74vw,260px)}}
 #hero .interactive .signature{top:50%;width:calc(45% - 178px)}
@@ -64,64 +63,6 @@ fieldset.motion-controls {
   grid-template-columns: minmax(0,1fr);
   gap: 8px;
   min-width: 0;
-}
-fieldset.motion-controls label {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 50px;
-  padding-inline: 21px;
-  border-radius: 13px;
-  color: #464750;
-  background: #f3f4f6;
-  font-size: 15px;
-}
-fieldset.motion-controls label::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(calc(28px + var(--travel,0px) - 100%));
-  border-radius: inherit;
-  background: rgb(46 51 76 / 10%);
-  z-index: -1;
-  transition: background-color .15s;
-}
-fieldset.motion-controls label::after {
-  content: "";
-  position: absolute;
-  left: 13px;
-  transform: translateX(var(--travel,0px));
-  width: 2px;
-  height: 21px;
-  border-radius: 2px;
-  background: #858793;
-  z-index: -1;
-}
-@media (prefers-reduced-motion:no-preference) {
-  fieldset.motion-controls label:not(.dragging)::before { transition: transform .1s ease-out, background-color .15s; }
-  fieldset.motion-controls label:not(.dragging)::after { transition: transform .1s ease-out; }
-}
-fieldset.motion-controls label.near-text::after { height: 6px; bottom: 5px; }
-fieldset.motion-controls output { color: #17181c; font-size: 13px; font-weight: 500; }
-fieldset.motion-controls input {
-  appearance: none;
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-fieldset.motion-controls input::-webkit-slider-thumb { appearance: none; width: 28px; height: 50px; }
-fieldset.motion-controls input::-moz-range-thumb { width: 28px; height: 50px; border: 0; }
-fieldset.motion-controls label:is(:hover,:focus-within)::before { background: rgb(37 0 253 / 10%); }
-fieldset.motion-controls label:is(:hover,:focus-within)::after { background: var(--blue); }
-@media(max-width:470px){
-  fieldset.motion-controls label { font-size: 14px; }
 }
 #play {
   display:grid;place-items:center;flex:0 0 36px;height:36px;
@@ -189,4 +130,4 @@ fieldset.motion-controls label:is(:hover,:focus-within)::after { background: var
 <fieldset class="motion-controls" id="halo-controls"></fieldset>
 <output id="halo-feedback" aria-live="polite"></output>
 </section></form>
-<script src="code-diff.js"></script><script src="brand-motion.js?v=changes"></script><script src="silk.js?v=glint"></script></body></html>
+<script src="code-diff.js"></script><script src="slider.js"></script><script src="brand-motion.js?v=slider"></script><script src="silk.js?v=glint"></script></body></html>
