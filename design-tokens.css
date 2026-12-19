@@ -66,12 +66,14 @@
   --blur-layer-8: 0.5px;
   --duration-fast: 180ms;
   --duration-normal: 300ms;
+  --motion-header: 400ms ease;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
     --duration-normal: 0ms;
+    --motion-header: 0ms ease;
   }
 }
 

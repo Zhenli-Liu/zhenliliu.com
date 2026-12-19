@@ -1,0 +1,64 @@
+#principles {
+  container-type: inline-size;
+  --principle-dark: #161618;
+  --settle: 780ms cubic-bezier(.24,.68,.16,1);
+}
+.principle-strip { display: flex; gap: 8px; margin: 34px 0 18px; }
+.principle-strip article {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  height: clamp(380px, 39cqw, 500px);
+  color: black;
+  transition: flex-grow var(--settle);
+  animation: principle-enter .9s cubic-bezier(.22,.7,.22,1) var(--delay) backwards;
+}
+@keyframes principle-enter {
+  from { clip-path: inset(100% 0 0); transform: translateY(12px); }
+  to { clip-path: inset(0); }
+}
+.principle-strip article:nth-child(1) { background: var(--color-accent); color: white; }
+.principle-strip article:nth-child(2) { background: var(--color-nav-works); }
+.principle-strip article:nth-child(2) svg { color: var(--principle-dark); }
+.principle-strip article:nth-child(3) { background: var(--principle-dark); color: white; }
+.principle-strip article:nth-child(3) svg { color: var(--color-nav-works); }
+.principle-strip article:nth-child(4) { background: var(--color-nav-interests); }
+.principle-strip article:nth-child(5) { background: #eeeef0; }
+.principle-strip article:nth-child(5) svg { color: var(--color-accent); }
+.principle-strip button { position: absolute; inset: 0; width: 100%; background: transparent; border: none; z-index: 1; }
+.principle-strip button:focus-visible { outline: 3px dashed currentColor; outline-offset: -6px; }
+.principle-strip :where(b,strong,svg,article > div) { position: absolute; left: 1.8cqw; }
+.principle-strip b { top: 22px; font-size: 14px; font-weight: 450; font-variant-numeric: tabular-nums; }
+.principle-strip strong { bottom: 24px; font-size: clamp(16px,2.2cqw,32px); font-weight: 500; transition: opacity .18s; }
+.principle-strip strong:lang(en) { letter-spacing: -.025em; }
+.principle-strip svg {
+  width: 65%; left: 17.5%; top: 47%; transform: translateY(-50%);
+  fill: none; stroke: currentColor; stroke-width: 6;
+  transition: width var(--settle), left var(--settle), top var(--settle);
+}
+.principle-strip svg text { stroke: none; fill: currentColor; text-anchor: middle; font-weight: 300; }
+.principle-strip article > div { bottom: 26px; width: 45cqw; opacity: 0; transition: opacity .12s; }
+.principle-strip h2 { margin: 0; font-size: min(3.7cqw,56px); font-weight: 520; line-height: 1.18; }
+.principle-strip h2:lang(en) { letter-spacing: -.035em; }
+.principle-strip p { margin: 16px 0 0; line-height: 1.55; max-width: 46ch; }
+.principle-strip article.expanded { flex-grow: 4.33; }
+.principle-strip:has(.expanded) strong { opacity: 0; }
+.principle-strip .expanded > div { opacity: 1; transition: opacity .38s .28s; }
+.principle-strip .expanded svg { width: 19%; left: 76%; top: 19%; }
+@container (max-width: 680px) {
+  .principle-strip { flex-direction: column; margin-top: 24px; }
+  .principle-strip article { flex: none; height: 82px; transition: height var(--settle); }
+  .principle-strip article.expanded { height: 292px; flex: none; }
+  .principle-strip article svg { width: 58px; left: auto; right: 16px; top: 41px; }
+  .principle-strip article b { left: 16px; top: 31px; }
+  .principle-strip article strong { left: 56px; bottom: auto; top: 26px; font-size: 20px; }
+  .principle-strip:has(.expanded) article:not(.expanded) strong { opacity: 1; }
+  .principle-strip article > div { left: 16px; width: calc(100% - 32px); bottom: 18px; }
+  .principle-strip h2 { font-size: 26px; }
+  .principle-strip p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .principle-strip * { animation: none !important; transition: none !important; }
+}

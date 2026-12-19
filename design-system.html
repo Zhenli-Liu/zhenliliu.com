@@ -17,7 +17,10 @@
   <link rel="stylesheet" href="header-glass.css">
   <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="typography-preview.css">
-<link rel="stylesheet" href="main-header.css"></head>
+<link rel="stylesheet" href="main-header.css">
+  <link rel="stylesheet" href="principles.css">
+  <script defer src="principles.js"></script>
+</head>
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
   <header class="home-header glass-header"><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html#works">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button>
@@ -35,6 +38,7 @@
           <details class="nav-group">
             <summary><span data-en="Getting Started">入门</span></summary>
             <a href="#overview"><span data-en="Overview">概览</span></a>
+            <a href="#principles"><span data-en="Design Principles">设计原则</span></a>
             <a href="#adoption"><span data-en="Installation">安装</span></a>
           </details>
           <details class="nav-group">
@@ -61,6 +65,7 @@
         <h1><span data-en="Overview">概览</span></h1>
         <h2 id="contents"><span data-en="Table of contents">目录</span></h2>
         <ul class="overview-links">
+          <li><a href="#principles"><span data-en="Design Principles">设计原则</span></a></li>
           <li><a href="#explore"><span aria-hidden="true">🎨</span><span data-en="Find a token">查找设计变量</span></a></li>
           <li><a href="#usage"><span aria-hidden="true">🛠️</span><span data-en="Use a CSS variable">引用 CSS 变量</span></a></li>
           <li><a href="#examples"><span aria-hidden="true">🧩</span><span data-en="Explore components">浏览组件</span></a></li>
@@ -289,15 +294,18 @@
   <p><span data-en="Use the page background when backdrop filters are unavailable. Check text contrast over both light and dark images.">浏览器缺少背景滤镜支持时，使用页面底色。用深浅不同的图片检查前景文字的对比度。</span></p>
 </section>
 <section id="motion"><h1><span data-en="Motion">动效</span></h1>
-<p class="section-note"><span data-en="For background blur while scrolling, see">滚动时的背景虚化见</span> <a href="#effects"><span data-en="Effects · Progressive blur">视觉效果 · 渐进模糊</span></a><span data-en=".">。</span></p><p class="section-note"><span data-en="Hovering over a link reveals an underline or moves it slightly. Keyboard focus adds an outline. Reduced motion sets transition durations to zero.">链接悬停提供下划线或轻微位移，键盘焦点显示轮廓。开启减少动态效果时，过渡时长归零。</span></p>
+<p class="section-note"><span data-en="For background blur while scrolling, see">滚动时的背景虚化见</span> <a href="#effects"><span data-en="Effects · Progressive blur">视觉效果 · 渐进模糊</span></a><span data-en=".">。</span></p><p class="section-note"><span data-en="Keyboard focus adds an outline. Reduced motion sets transition durations to zero.">键盘焦点显示轮廓。开启减少动态效果时，过渡时长归零。</span></p>
 
 <h2 id="group-control-min"><span data-en="Controls &amp; focus">控件与焦点</span></h2>
 <div class="row"><span><span data-en="Minimum target height">最小操作高度</span></span><button type="button" class="copy" data-copy="--control-min" aria-label="复制 --control-min" style="--sample:var(--control-min)"><code>--control-min</code><span class="value">44px</span></button></div>
 <div class="row"><span><span data-en="Media radius">媒体圆角</span></span><button type="button" class="copy" data-copy="--radius-media" aria-label="复制 --radius-media" style="--sample:var(--radius-media)"><code>--radius-media</code><span class="value">0px</span></button></div>
 <div class="row"><span><span data-en="Control radius">控件圆角</span></span><button type="button" class="copy" data-copy="--radius-control" aria-label="复制 --radius-control" style="--sample:var(--radius-control)"><code>--radius-control</code><span class="value">4px</span></button></div>
 <div class="row"><span><span data-en="Focus outline">焦点轮廓</span></span><button type="button" class="copy" data-copy="--focus-width" aria-label="复制 --focus-width" style="--sample:var(--focus-width)"><code>--focus-width</code><span class="value">2px</span></button></div>
+<h2 id="header-motion"><span data-en="Header transitions">导航栏过渡</span></h2>
+<p class="section-note"><span data-en="Navigation text changes color while the language, search and arrow buttons change background. Both directions use 400ms ease, with no delay or movement.">左侧导航切换文字颜色，右侧语言、搜索和箭头切换底色。移入和移出均使用 400ms ease，无延迟，图标保持原位。</span></p>
+<div class="row"><span data-en="Header hover and focus">导航悬停与聚焦</span><button type="button" class="copy" data-copy="--motion-header" aria-label="复制 --motion-header"><code>--motion-header</code><span class="value">400ms ease</span></button></div>
 <h2 id="group-duration-fast"><span data-en="Timing &amp; easing">时长与曲线</span></h2>
-<div class="row"><span><span data-en="Hover feedback">悬停反馈</span></span><button type="button" class="copy" data-copy="--duration-fast" aria-label="复制 --duration-fast" style="--sample:var(--duration-fast)"><code>--duration-fast</code><span class="value">180ms</span></button></div>
+<div class="row"><span><span data-en="Quick feedback">快速反馈</span></span><button type="button" class="copy" data-copy="--duration-fast" aria-label="复制 --duration-fast" style="--sample:var(--duration-fast)"><code>--duration-fast</code><span class="value">180ms</span></button></div>
 <div class="row"><span><span data-en="Content entrance">内容入场</span></span><button type="button" class="copy" data-copy="--duration-normal" aria-label="复制 --duration-normal" style="--sample:var(--duration-normal)"><code>--duration-normal</code><span class="value">300ms</span></button></div>
 <div class="row"><span><span data-en="Ease-out curve">减速曲线</span></span><button type="button" class="copy" data-copy="--ease-out" aria-label="复制 --ease-out" style="--sample:var(--ease-out)"><code>--ease-out</code><span class="value">cubic-bezier(.22, 1, .36, 1)</span></button></div>
 </section>
@@ -329,6 +337,61 @@
 <section id="footer"><h1><span data-en="Footer">页脚</span></h1>
 <div class="examples"><article class="example inverse"><h2 id="footer-links"><span data-en="Navigation &amp; footer">站点导航与页脚</span></h2><a class="action" href="index.html#works">Works →</a><a class="action" href="interest.html">Interests →</a><a class="action" href="about.html">About →</a></article></div>
 </section>
+      <section id="principles" data-keywords="design principles 设计原则 Restraint 克制 Systems 系统 Thinking 思考 Empathy 共情 Intent 意图">
+        <h1><span data-en="Design Principles">设计原则</span></h1>
+        <div class="principle-strip">
+          <article style="--delay:0ms">
+            <b>01</b>
+            <svg aria-hidden="true" viewBox="0 0 100 100"><path d="M16 50H84"/></svg>
+            <strong data-en="Restraint">克制</strong>
+            <button type="button" aria-label="克制" data-en-label="Restraint" aria-expanded="false" aria-controls="principle-0"></button>
+            <div id="principle-0" aria-hidden="true">
+              <h2 data-en="Clarity through restraint.">克制建立清晰度。</h2>
+              <p data-en="Keep the page quiet so the work draws attention. Reserve color for decisions the reader can act on.">让作品成为视觉中心。把强调色留给读者可以操作的地方。</p>
+            </div>
+          </article>
+          <article style="--delay:85ms">
+            <b>02</b>
+            <svg aria-hidden="true" viewBox="0 0 100 100"><g><path id="principle-axis" d="M50 10V90"/><use href="#principle-axis" transform="rotate(60 50 50)"/><use href="#principle-axis" transform="rotate(120 50 50)"/></g></svg>
+            <strong data-en="Systems">系统</strong>
+            <button type="button" aria-label="系统" data-en-label="Systems" aria-expanded="false" aria-controls="principle-1"></button>
+            <div id="principle-1" aria-hidden="true">
+              <h2 data-en="Think in systems.">系统优先。</h2>
+              <p data-en="Define a rule once. Let the same spacing, type and motion guide every project page.">定义一次规则，让间距、字体和动效贯穿每个项目页面。</p>
+            </div>
+          </article>
+          <article style="--delay:170ms">
+            <b>03</b>
+            <svg aria-hidden="true" viewBox="0 0 100 100"><text x="50" y="90" font-size="110">?</text></svg>
+            <strong data-en="Thinking">思考</strong>
+            <button type="button" aria-label="思考" data-en-label="Thinking" aria-expanded="false" aria-controls="principle-2"></button>
+            <div id="principle-2" aria-hidden="true">
+              <h2 data-en="Make thinking visible.">让思考过程可见。</h2>
+              <p data-en="Show how a research finding changed a design decision. Include the alternatives and explain the trade-offs.">展示一条研究发现如何改变设计决策，说明考虑过哪些方案，又为什么做出取舍。</p>
+            </div>
+          </article>
+          <article style="--delay:255ms">
+            <b>04</b>
+            <svg aria-hidden="true" viewBox="0 0 100 100"><text x="50" y="87" font-size="100">&amp;</text></svg>
+            <strong data-en="Empathy">共情</strong>
+            <button type="button" aria-label="共情" data-en-label="Empathy" aria-expanded="false" aria-controls="principle-3"></button>
+            <div id="principle-3" aria-hidden="true">
+              <h2 data-en="Start with people.">从人出发。</h2>
+              <p data-en="Respect people's needs, time, and attention. Understand their context before shaping the experience.">尊重人的需求、时间与注意力。在塑造体验之前，先理解人所处的情境。</p>
+            </div>
+          </article>
+          <article style="--delay:340ms">
+            <b>05</b>
+            <svg aria-hidden="true" viewBox="0 0 100 100"><path d="M7 50H91M59 17L92 50 59 83"/></svg>
+            <strong data-en="Intent">意图</strong>
+            <button type="button" aria-label="意图" data-en-label="Intent" aria-expanded="false" aria-controls="principle-4"></button>
+            <div id="principle-4" aria-hidden="true">
+              <h2 data-en="Design with intent.">让每个设计决定都有目的。</h2>
+              <p data-en="Ask what each choice helps someone do. Use motion, for example, to show what changed after a click.">先想清楚这个设计能帮人做什么。比如，用动效让人看清点击后发生了什么变化。</p>
+            </div>
+          </article>
+        </div>
+      </section>
 <section id="adoption"><h1><span data-en="Installation">安装</span></h1>        <h2 id="install"><span data-en="Load the stylesheet">引入样式</span></h2>
 <p><span data-en="Save the CSS file alongside the page and load it before your page styles. The font files come from the portfolio’s assets directory.">下载 CSS，放到页面同级目录。在页面样式前加载它。字体文件从作品集的 assets 目录读取。</span></p>
 <a class="action" href="design-tokens.css" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
@@ -501,7 +564,25 @@
       sample.className = 'preview-sample';
       sample.textContent = english ? 'View project →' : '查看项目 →';
       stage.replaceChildren(sample);
-      if (key.startsWith('--docs-')) {
+      if (key === '--motion-header') {
+        const demo = document.createElement('button');
+        demo.type = 'button';
+        demo.className = 'motion-demo';
+        demo.textContent = english ? 'Replay' : '重播';
+        const dot = document.createElement('span');
+        dot.textContent = '→';
+        dot.setAttribute('aria-hidden', 'true');
+        demo.append(dot);
+        stage.replaceChildren(demo);
+        let timer;
+        function replay() {
+          clearTimeout(timer);
+          demo.classList.add('playing');
+          timer = setTimeout(() => demo.classList.remove('playing'), parseFloat(resolved) + 180);
+        }
+        demo.addEventListener('click', replay);
+        requestAnimationFrame(() => requestAnimationFrame(replay));
+      } else if (key.startsWith('--docs-')) {
         if (key.startsWith('--docs-tracking-') || key === '--docs-code') {
           sample.classList.add('preview-text');
           sample.textContent = key === '--docs-code' ? '16px / 1.6' : english ? 'Design' : '设计';

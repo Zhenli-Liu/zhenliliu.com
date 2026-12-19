@@ -84,14 +84,7 @@
   border-radius: 50%;
   background: #d6d7da;
   font-size: 17px;
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease);
-}
-.home-header .design-system-link:is(:hover, :focus-visible)::after {
-  background: var(--blue);
-  color: white;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .home-header .design-system-link:is(:hover, :focus-visible)::after { transform: translateX(3px); }
+  transition: background-color var(--motion-header);
 }
 @media (max-width: 700px) {
   .home-page .header-right, .home-page .site-nav { gap: 14px; }
