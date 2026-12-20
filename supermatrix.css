@@ -1,0 +1,210 @@
+/* Read a series across, or compare one design choice down a column.
+   The three series become columns when the article gets narrow. */
+:is(.scooter-map,.snapshot-study) {
+  --map-ink:#161619;
+  --map-gap:clamp(3px,.72cqw,8px);
+  color:var(--map-ink);
+  background:var(--color-surface);
+  padding:clamp(10px,2.8cqw,28px);
+  font:500 clamp(13px,1.95cqw,16px)/1.35 var(--font-body);
+}
+:is(.scooter-map,.snapshot-study) .map-heading {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:.8em; margin-bottom:1em;
+}
+:is(.scooter-map,.snapshot-study) .map-heading strong { font-size:1.45em; letter-spacing:-.025em }
+:is(.scooter-map,.snapshot-study) .map-heading span { color:var(--color-secondary); text-align:end }
+.scooter-map table {
+  display:grid; gap:var(--map-gap); width:100%; margin:0; border:0;
+  grid-template-columns:1fr 1.25fr 1fr 1fr 1fr;
+}
+.scooter-map :is(thead,tbody,tr) { display:contents }
+.scooter-map :is(th,td) {
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  border:0; text-align:center; margin:0; padding:.85em .25em; gap:.48em;
+  font:inherit; color:inherit; background:white; min-width:0;
+}
+.scooter-map thead th { background:none; padding:0 0 .45em; gap:0; font-weight:600 }
+:is(.scooter-map,.snapshot-series,#supermatrix-demo) .metro { --swatch:#bcbaff; --wash:#eeedff }
+:is(.scooter-map,.snapshot-series,#supermatrix-demo) .court { --swatch:#65edc2; --wash:#dbfaf1 }
+:is(.scooter-map,.snapshot-series,#supermatrix-demo) .trail { --swatch:#ffb678; --wash:#fff0e1 }
+.scooter-map tbody th { background:var(--wash) }
+.scooter-map tr .range { background:var(--swatch); font-weight:650 }
+.scooter-map svg { display:block; height:clamp(44px,8.5cqw,88px); width:100%; overflow:visible }
+.scooter-map .scene,.scooter-map .part {
+  fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.4;
+}
+.scooter-map .finish { width:70%; height:clamp(44px,8.5cqw,88px); display:flex; align-items:center }
+.scooter-map .finish::before,.scooter-map .finish::after {content:""; height:70%}
+.scooter-map .finish::before { width:35%; background:var(--swatch) }
+.scooter-map .finish::after { width:65%; background:var(--sample) }
+.scooter-map .metro { --sample:linear-gradient(115deg,#92969d,#e9ecf1 42%,#a8aeb5 83%,#c4c6cc) }
+.scooter-map .court { --sample:radial-gradient(#646567 .7px,transparent 1px) 0 0/4px 4px,#27272a }
+.scooter-map .trail { --sample:repeating-linear-gradient(125deg,#222225 0 3px,#57575d 3px 5px) }
+@container (max-width:565px) {
+  :is(.scooter-map,.snapshot-study) { font-size:clamp(12px,3.5cqw,14px) }
+  .scooter-map table { grid-template-columns: minmax(5.15em,.92fr) repeat(3,minmax(0,1fr)); grid-template-rows:repeat(5,auto); grid-auto-flow:column }
+  .scooter-map thead th { padding:0; text-align:left; align-items:flex-start }
+  .scooter-map tbody :is(th,td) { padding:.72em .16em; text-wrap:balance; overflow-wrap:anywhere }
+  .scooter-map svg,.scooter-map .finish { height:clamp(30px,11cqw,50px) }
+  :is(.scooter-map,.snapshot-study) .map-heading strong { font-size:1.25em }
+}
+
+/* SuperMatrix shares tabs, model controls and table rules with Layout previews. */
+#supermatrix-demo {
+  --map-gap:var(--space-1);
+  --sm-gap:clamp(12px,3cqw,24px);
+  scroll-margin-top:var(--space-4);
+  color:var(--color-ink);
+  font:var(--type-body);
+}
+#supermatrix-demo > .map-heading {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+  gap:var(--space-1) var(--space-3); margin-bottom:var(--space-2);
+}
+#supermatrix-demo .map-heading strong { font:var(--type-heading-s); letter-spacing:var(--docs-tracking-heading) }
+#supermatrix-demo .map-heading span {
+  display:flex; align-items:center; gap:var(--space-2);
+  font:var(--type-caption); color:var(--color-secondary);
+}
+#supermatrix-demo .map-heading span::after {
+  content:""; width:16px; height:16px; background:var(--color-accent);
+  mask:url("assets/ninebot/studies/interactive-mark.svg?v=mono") center/contain no-repeat;
+  transition:transform var(--duration-normal) var(--ease-out);
+}
+#supermatrix-demo:is(:hover,:focus-within) .map-heading span::after { transform:rotate(45deg) }
+#supermatrix-demo :focus-visible { outline:var(--focus-width) solid var(--color-accent); outline-offset:2px }
+#supermatrix-demo .sm-tabs { border-bottom:1px solid var(--color-line); margin-bottom:var(--space-4) }
+#supermatrix-demo .sm-tabs button:focus-visible { outline-offset:-2px }
+#supermatrix-demo .sm-grid { table-layout:fixed; margin:0; border:0 }
+#supermatrix-demo .sm-grid :is(th,td) {
+  padding-inline:clamp(2px,1cqw,8px); text-align:center; overflow-wrap:anywhere;
+}
+#supermatrix-demo .sm-grid thead th { padding-block:0 var(--space-4) }
+#supermatrix-demo .sm-grid tr > th:first-child {
+  width:17%; padding-left:0; text-align:left; vertical-align:middle; font:var(--type-button);
+}
+#supermatrix-demo .sm-grid tr > :nth-child(2) { padding-left:0 }
+#supermatrix-demo .sm-grid tr > :last-child { padding-right:0 }
+#supermatrix-demo .sm-grid button:not([aria-pressed]) {
+  width:100%; min-height:var(--control-min); font:var(--type-button); text-wrap:balance;
+}
+.sm-grid .sm-range {
+  display:flex; align-items:center; justify-content:center; gap:var(--space-2);
+  margin-bottom:var(--space-2); font-weight:600;
+}
+.sm-range svg { width:34%; max-width:68px; fill:var(--color-ink); display:block }
+.sm-range span { font-weight:600 }
+#supermatrix-demo .sm-models { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.sm-grid .sm-models button { min-width:0; padding-inline:0 }
+.sm-grid [data-compare] { display:flex; align-items:center; gap:var(--space-2); text-align:start }
+.sm-grid [data-compare]::before {
+  content:""; flex:none; width:13px; height:13px; background:currentColor;
+  mask:url("assets/figma/f7c7c.svg") center/contain no-repeat;
+}
+.sm-grid [aria-expanded=true]::before { transform:rotate(45deg) }
+.sm-grid button:is([aria-expanded=true],:hover,:focus-visible) { color:var(--color-accent) }
+.sm-grid td button span:not(.sm-colors) { display:block; padding-block:var(--space-1) }
+.sm-grid td img { display:block; width:100%; aspect-ratio:1.85; object-fit:cover; margin-bottom:var(--space-1) }
+.sm-grid td:last-child img { object-position:25% center }
+.sm-colors { display:flex; height:24px; margin:var(--space-1) auto; width:68% }
+.sm-colors i { flex:1 }
+.sm-reveal { display:grid; grid-template-rows:1fr }
+.sm-reveal[inert] { grid-template-rows:0fr }
+.sm-reveal > div { min-height:0; overflow:hidden }
+.sm-help, .sm-note { color:var(--color-secondary); font:var(--type-meta); text-align:start }
+.sm-note { padding-block:var(--space-2) }
+.sm-help { margin-top:var(--space-3) }
+@media (prefers-reduced-motion:no-preference) {
+  .sm-grid [data-compare]::before { transition:transform var(--accordion-icon) var(--ease-out) }
+  .sm-reveal { transition:grid-template-rows var(--accordion-open) var(--ease-out) }
+  .sm-reveal[inert] { transition-duration:var(--accordion-close) }
+}
+
+/* Model and contribution views */
+.sm-tools, .sm-upload { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-3) }
+.sm-tools { justify-content:space-between }
+#supermatrix-demo button:disabled { opacity:.4; cursor:default }
+#supermatrix-demo :is(.sm-tools button,.sm-edit,.sm-sample) {
+  color:var(--color-accent); font:var(--type-button); min-height:var(--control-min);
+  transition:transform var(--duration-fast) var(--ease-out);
+}
+#supermatrix-demo .sm-edit { display:block; margin:var(--space-3) 0 0 auto }
+#supermatrix-demo :is(select,textarea,input:not([type=file])) {
+  display:block; background:var(--color-canvas); color:var(--color-ink); font:var(--type-body);
+  border:1px solid var(--color-line); border-radius:var(--radius-control);
+  padding:var(--space-2) var(--space-3); min-height:var(--control-min); width:100%; min-width:0;
+}
+#supermatrix-demo select { cursor:pointer; font:var(--type-button) }
+#supermatrix-demo .sm-tools .sm-picker { width:calc(45% - .45 * var(--sm-gap)); min-width:min(180px,100%) }
+.sm-split { display:grid; grid-template-columns:minmax(0,45fr) minmax(0,55fr); gap:var(--sm-gap) }
+.sm-tools + .sm-split { margin-top:var(--space-4) }
+.sm-collage, .sm-art { display:grid; gap:var(--map-gap); min-width:0 }
+.sm-collage { grid-template-rows:auto auto minmax(0,1fr) }
+.sm-art { grid-template-columns:1fr 1fr }
+.sm-art > div { display:flex; flex-direction:column }
+.sm-scooter { background:var(--swatch); display:grid; place-items:center; flex:1 }
+.sm-scooter svg { width:78% }
+.sm-art .sm-colors { margin:0; width:100%; height:22% }
+.sm-collage img { display:block; width:100%; min-height:0; object-fit:cover }
+.sm-collage > img.sm-diary { height:100%; max-height:42cqw; object-position:center }
+.sm-collage > img.sm-attachment { height:auto; max-height:32cqw; object-fit:contain; background:var(--color-canvas) }
+.sm-details { margin:0; min-width:0; overflow-wrap:anywhere }
+.sm-entry { padding-block:var(--space-3) }
+.sm-entry:first-child { padding-top:0 }
+.sm-entry + .sm-entry { border-top:1px solid var(--color-line) }
+.sm-entry dt { font:var(--type-meta); color:var(--color-secondary); margin-bottom:var(--space-1) }
+.sm-entry dd { font:var(--type-body); margin:0 }
+.sm-entry strong { margin-inline-end:var(--space-2); font-weight:600 }
+.sm-entry.sm-current dt { color:var(--color-accent); font-weight:600 }
+.sm-form { display:grid; gap:var(--space-4) }
+#supermatrix-demo .sm-form label {
+  display:grid; min-width:0; gap:var(--space-2); font:var(--type-button); color:var(--color-ink);
+}
+.sm-form textarea { resize:vertical }
+.sm-upload { align-items:end }
+.sm-upload input { width:100%; min-width:0; font:var(--type-meta); color:var(--color-secondary) }
+.sm-upload input::file-selector-button {
+  background:var(--color-canvas); color:var(--color-ink); border:1px solid var(--color-line);
+  border-radius:var(--radius-control); padding-inline:var(--space-4); min-height:var(--control-min);
+  cursor:pointer; font:var(--type-button); margin-inline-end:var(--space-2);
+}
+.sm-preview { display:flex; align-items:center; gap:var(--space-2) }
+.sm-preview:empty { display:none }
+.sm-preview img { width:68px; height:54px; object-fit:contain }
+#supermatrix-demo .sm-preview button { width:var(--control-min); height:var(--control-min); font-size:20px }
+.sm-form .sm-help { margin:0 }
+.sm-form .sm-tools { border-top:1px solid var(--color-line); padding-top:var(--space-4) }
+#supermatrix-demo .sm-form button[type=submit] {
+  padding:var(--space-2) var(--space-4); border-radius:var(--radius-control);
+  background:var(--color-accent); color:var(--color-on-accent);
+}
+@media (hover:hover) {
+  #supermatrix-demo :is(.sm-tools button,.sm-edit,.sm-sample):enabled:hover { transform:translateY(-2px) }
+  .sm-upload input:hover::file-selector-button { border-color:var(--color-accent); color:var(--color-accent) }
+}
+.sm-form [role=alert] { color:#b6001a }
+.sm-form [role=alert]:empty { display:none }
+@container (max-width:560px) {
+  #supermatrix-demo .sm-grid tr > th:first-child { width:20% }
+  #supermatrix-demo .sm-grid button:not([aria-pressed]) { font-size:13px }
+  .sm-grid .sm-range { flex-direction:column; gap:var(--space-1) }
+  .sm-range svg { width:60% }
+  .sm-grid td img { aspect-ratio:1.2 }
+  .sm-split { grid-template-columns:100% }
+  .sm-collage { grid-template-columns:5fr 3fr; grid-template-rows:auto auto }
+  .sm-collage > img.sm-attachment { grid-area:auto; grid-column:1 / -1; max-height:48cqw; height:auto }
+  .sm-collage > img.sm-diary { grid-area:1 / 2 / 3; height:100%; max-height:none }
+  #supermatrix-demo select { font-size:16px }
+}
+@container (max-width:460px) {
+  #supermatrix-demo .sm-grid, .sm-grid :is(thead,tbody) { display:block }
+  .sm-grid tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(8px,3.6cqw,16px) }
+  #supermatrix-demo .sm-grid :is(th,td) { padding-inline:0 }
+  #supermatrix-demo .sm-grid tr > th:first-child { grid-column:1/-1; width:auto; padding:0; border:0 }
+  #supermatrix-demo .sm-grid thead th:first-child { display:none }
+  #supermatrix-demo .sm-grid tbody td { padding-top:0; hyphens:auto }
+  .sm-grid [data-compare] { justify-content:start }
+  .sm-grid .sm-note { font-size:13px }
+  #supermatrix-demo .sm-grid .sm-range { min-height:72px }
+}

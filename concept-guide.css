@@ -1,0 +1,101 @@
+:host {
+  display:block;
+  container-type:inline-size;
+  margin-block:var(--space-8);
+  background:var(--color-canvas);
+  color:var(--color-ink);
+  font:400 16px/1.5 Inter,"Board MiSans",MiSans,sans-serif;
+}
+* { box-sizing:border-box }
+section { --gap:clamp(5px,1.2cqw,16px); font-size:clamp(15px,2cqw,22px) }
+header,header strong { display:flex; align-items:center; gap:var(--gap) }
+header { border-bottom:1px solid; padding-bottom:clamp(12px,1.8cqw,20px); font-size:clamp(12px,1.8cqw,19px) }
+header strong { margin-right:auto; font-size:clamp(15px,2cqw,22px); color:var(--color-accent) }
+header svg { width:1.35em }
+header span { color:var(--color-secondary) }
+header b { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:550 }
+h3 { margin:clamp(18px,3cqw,34px) 0; font-size:clamp(19px,4.4cqw,50px); font-weight:600; line-height:1.2; text-wrap:balance }
+h3:lang(en) { letter-spacing:-.045em; font-size:clamp(19px,4.15cqw,50px) }
+.plate { aspect-ratio:3; display:grid; grid-template-rows:minmax(0,1fr); gap:var(--gap); position:relative }
+img { width:100%; height:100%; min-width:0; min-height:0; display:block; object-fit:cover }
+.lamp::after,.styles::after { content:""; position:absolute; inset:0; margin:auto; width:var(--gap); background:var(--color-canvas) }
+.price { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.price img,.value { background:#f5f5f6; object-fit:contain }
+.value { display:grid; align-content:center; justify-items:center; gap:1cqw }
+.value span { color:var(--color-secondary); font-size:clamp(12px,2cqw,26px) }
+.value b { font:560 min(8.3cqw,108px)/1.12 Inter; letter-spacing:-.03em }
+.styles { grid-template-rows:minmax(0,1fr) auto }
+.styles img { object-position:50% 75% }
+.styles::after {
+  width:100%; clip-path:inset(0 1%);
+  background:linear-gradient(90deg,white 0 calc(var(--gap)/3),transparent 0 calc(100% - var(--gap)/3),white 0) 0 0/20% 100%;
+}
+.keys { display:grid; grid-template-columns:repeat(5,1fr); text-align:center; font:550 clamp(13px,2.2cqw,28px)/1 Inter }
+#example { margin-bottom:clamp(18px,3cqw,36px) }
+.head,button { display:grid; grid-template-columns:21% 30% 1fr; gap:var(--gap); align-items:baseline }
+.head { font-size:.85em; color:var(--color-secondary); border-bottom:1px solid var(--color-ink); padding-bottom:12px }
+button {
+  width:100%; font:inherit; text-align:left; cursor:pointer; background:none;
+  border:0; border-bottom:1px solid var(--color-line); padding:clamp(14px,1.5cqw,19px) 0;
+  color:inherit; scroll-margin-block:96px;
+}
+strong { font-weight:600 }
+button strong span { color:var(--color-muted); font-weight:500; font-variant-numeric:tabular-nums; margin-right:1em }
+button[aria-pressed=true],button[aria-pressed=true] span { color:var(--color-accent); border-color:currentColor }
+button:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px }
+@media (hover:hover) { button:hover { background:var(--color-surface) } }
+@container (max-width:680px) {
+  .head { display:none }
+  #example { border-bottom:1px solid; margin-bottom:0; padding-bottom:clamp(16px,3cqw,24px) }
+  button { grid-template-columns:auto 1fr; gap:6px 8px; font-size:clamp(15px,2.7cqw,17px) }
+  button strong span { margin-right:.65em }
+  button>span:nth-child(2) { font-size:.85em; text-align:right; color:var(--color-secondary) }
+  button>span:last-child { grid-column:1/-1 }
+  h3 { font-size:clamp(19px,5.6cqw,36px) }
+  h3:lang(en) { font-size:max(18px,5.15cqw) }
+  header strong { font-size:clamp(15px,2.7cqw,18px) }
+  header { font-size:clamp(12px,2.3cqw,15px) }
+  button[aria-pressed=true]>span:nth-child(2) { color:inherit }
+}
+@container (max-width:355px) {
+  header:lang(en) { display:grid; grid-template-columns:1fr auto }
+  header:lang(en) span { grid-area:2 / 1 }
+  h3:lang(en) { min-height:2.4em; align-content:center }
+}
+
+/* The journal provides its normal .j-lab frame and heading through the slot. */
+:host(.j-lab) { font:var(--type-body); scroll-margin-top:96px }
+:host(.j-lab) section { font:500 14px/1.5 var(--font-body) }
+:host(.j-lab) #example {
+  margin:22px 0 var(--space-4);
+  padding:clamp(10px,2.5cqw,20px);
+  border:0;
+  background:var(--paper);
+}
+.caption {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-3);
+  margin-bottom:var(--space-3);
+  font:var(--type-body);
+  text-wrap:balance;
+}
+.count { white-space:nowrap }
+.caption .count { color:var(--color-secondary); font:var(--type-caption); font-variant-numeric:tabular-nums }
+:host(.j-lab) .head { font:var(--type-caption); border-color:var(--rule) }
+:host(.j-lab) button { min-height:44px; padding-block:var(--space-3); border-color:var(--rule); font-size:14px }
+:host(.j-lab) button[aria-pressed=true] { border-color:var(--accent) }
+:host(.j-lab) button:last-child { border-bottom:0; padding-bottom:0 }
+@media (hover:hover) {
+  :host(.j-lab) button:hover { color:var(--accent) }
+}
+@container (max-width:410px) {
+  .caption:lang(en) strong { min-height:2lh; align-content:center }
+}
+
+@container (max-width:280px) {
+  .caption { font-size:14px; gap:var(--space-1) }
+  .caption:lang(zh) .count { display:none }
+  .caption:lang(en) { font-size:13px }
+}

@@ -83,6 +83,7 @@
   --case-type-chapter: 650 clamp(28px, 3.2vw, 46px)/1.14 var(--font-brand);
 
   --control-min: 44px;
+  --radius-featured-card: clamp(14px, 2vw, 24px);
   --radius-media: 0px;
   --radius-control: 4px;
   --focus-width: 2px;

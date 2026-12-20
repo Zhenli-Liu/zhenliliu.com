@@ -1,0 +1,73 @@
+#poster-workflow {container-name:interview}
+.pw-steps {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:var(--space-3) 0;margin-bottom:var(--space-5)
+}
+.pw-steps [role=tab] {
+  display:grid;justify-items:center;gap:var(--space-2);position:relative;
+  font:var(--type-button);color:var(--color-secondary)
+}
+.pw-steps [role=tab] span {
+  display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+  font:600 14px/1 var(--font-brand);background:var(--color-canvas)
+}
+.pw-steps [role=tab]:not(:last-child)::after {
+  content:'';position:absolute;top:18px;left:calc(50% + 22px);width:calc(100% - 44px);
+  height:1px;background:var(--color-line);pointer-events:none
+}
+.pw-steps [role=tab]:is(:hover,[aria-selected=true]) {color:var(--color-accent)}
+.pw-steps [aria-selected=true] {font-weight:650}
+.pw-steps [aria-selected=true] span {background:var(--color-accent);color:var(--color-on-accent)}
+#pw-panel {
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  background:var(--color-canvas);align-items:center;gap:var(--space-5);
+  padding:clamp(16px,3cqw,24px);font:var(--type-body)
+}
+#pw-panel:focus-visible {outline:var(--focus-width) solid var(--color-accent)}
+.pw-notes {display:grid;gap:var(--space-4);align-content:center}
+.pw-notes strong {display:block;font:var(--type-meta);font-weight:650;margin-bottom:var(--space-1)}
+.pw-notes > div + div {border-top:1px solid var(--color-line);padding-top:var(--space-4)}
+.pw-notes .pw-system {color:var(--color-accent)}
+.pw-notes .pw-change {
+  justify-self:start;font:var(--type-button);padding:0 var(--space-4);
+  min-height:var(--control-min);border-radius:var(--radius-control);
+  background:var(--color-ink);color:var(--color-canvas)
+}
+.pw-notes .pw-change:hover {background:var(--color-accent)}
+.pw-status {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.pw-stage {display:grid;place-items:center;container-type:inline-size;min-width:0}
+.pw-print {display:block;width:100%;height:auto;font-family:var(--font-brand);overflow:hidden}
+.pw-stage > .pw-print {width:56%}
+.pw-stack {display:grid;width:100%;place-items:center;padding-block:6%}
+.pw-stack .pw-print {grid-area:1/1;width:50%}
+.pw-stack .pw-print:first-child {
+  --paper:var(--color-brand-mint);--thread:var(--color-accent);--letter:var(--color-brand-charcoal);
+  transform:translate(-37%,4%) rotate(-11deg)
+}
+.pw-stack .pw-print:nth-child(2) {
+  --paper:var(--color-brand-charcoal);--thread:var(--color-brand-pink);
+  transform:translate(37%,4%) rotate(11deg)
+}
+.pw-stack .pw-print:last-child {position:relative;transform:translateY(-4%);box-shadow:0 6px 18px #0002}
+.pw-form,.pw-copy {display:grid;align-content:center;width:100%;min-height:78cqw;font:var(--type-meta)}
+.pw-form {gap:var(--space-1)}
+.pw-form div {display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);background:var(--color-surface);padding:var(--space-3)}
+.pw-form span {color:var(--color-secondary);flex:none}
+.pw-form b {text-align:right}
+.pw-copy {padding:var(--space-4);background:var(--color-surface);gap:var(--space-3)}
+.pw-copy b {font:700 13cqw/1 var(--font-brand);letter-spacing:-.065em}
+.pw-copy strong {font:var(--type-body);font-weight:600;color:var(--color-accent)}
+.pw-copy span {margin-top:var(--space-4)}
+.pw-sheet {width:100%;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-2)}
+.pw-sheet > div {display:grid;grid-template-rows:36cqw auto;gap:var(--space-1);place-items:center;font:var(--type-caption)}
+.pw-sheet .pw-print {width:auto;height:100%;max-width:100%}
+.pw-sheet b {font:var(--type-button);font-weight:650;color:var(--color-accent);font-variant-numeric:tabular-nums}
+@container interview (max-width:660px) {
+  #pw-panel {grid-template-columns:minmax(0,1fr)}
+  .pw-stage {width:min(100%,330px);justify-self:center}
+}
+@container interview (max-width:510px) {
+  .pw-steps {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pw-steps [role=tab]:nth-child(3)::after {display:none}
+  .pw-steps [role=tab] {gap:var(--space-1)}
+}

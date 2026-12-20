@@ -11,7 +11,6 @@ html body.site-page:is(.home-page,.about-page,.interest-page), html body[data-ca
   --pink: var(--color-nav-interests);
   --paper: var(--color-canvas);
   --card: var(--color-surface);
-  --radius-featured-card: clamp(14px, 2vw, 24px);
   --pad: var(--layout-gutter);
   --ease: var(--ease-out);
   font: var(--type-body);

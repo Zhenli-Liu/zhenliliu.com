@@ -82,7 +82,7 @@ practice_tags = {
     'concept': 'concept validation testing 概念测试',
     'design-matrix': 'design matrix 用户矩阵',
     'supermatrix': 'knowledge platform 知识库',
-    'ai': '人工智能 AI platform 设计平台 interviews 访谈',
+    'ai': '人工智能 AI platform 设计平台 interviews 访谈 设计中心 工作流 物料地图 交付物 上下游 自动化 workflow map handoffs automation',
     'poster': '海报 原型 poster prototype service design 服务设计',
 }
 for key, tags in practice_tags.items():

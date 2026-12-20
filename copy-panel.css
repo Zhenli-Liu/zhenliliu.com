@@ -1,0 +1,77 @@
+/* Keep the copy button outside the scrollable text, like the motion playground. */
+ds-copy-panel {
+  display:block;
+  container-type:inline-size;
+  --panel-pad:clamp(16px,3cqi,24px);
+  --panel-height:240px;
+}
+ds-copy-panel [role=tablist] {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-height:var(--control-min);
+  margin-right:var(--panel-end,0px);
+}
+ds-copy-panel [role=tablist] [role=tab] {
+  display:block;
+  margin:0;
+  padding:var(--space-2) var(--space-3);
+  background:transparent;
+  color:#161618;
+  font:var(--type-button);
+  line-height:20px;
+  cursor:pointer;
+  border:0;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:background-color var(--duration-fast), color var(--duration-fast);
+}
+ds-copy-panel [role=tablist] [role=tab]:hover {background:#e9ebef}
+ds-copy-panel [role=tablist] [role=tab][aria-selected=true] {color:white;background:#161618}
+ds-copy-panel .code-box {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) calc(var(--control-min) + var(--panel-pad) - 4px);
+  margin:var(--space-2) 0 0;
+  padding:0;
+  height:var(--panel-height);
+  overflow:hidden;
+}
+ds-copy-panel .code-box [role=tabpanel] {
+  grid-area:1/1;
+  min-height:0;
+  overflow:auto;
+  padding:var(--panel-pad);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:var(--docs-code);
+  line-height:1.7;
+  tab-size:2;
+  scrollbar-width:thin;
+}
+ds-copy-panel .code-box [hidden] {display:none}
+ds-copy-panel .code-box :is(ins,del)::before {content:none}
+ds-copy-panel .code-box > button {
+  grid-area:1/2;
+  align-self:start;
+  margin:calc(var(--panel-pad) - 8px) auto 0;
+  position:relative;
+}
+ds-copy-panel .code-box [aria-live] {
+  position:absolute;
+  top:100%;
+  font:var(--type-meta);
+  font-size:12px;
+  color:inherit;
+  text-align:center;
+  width:100%;
+}
+ds-copy-panel :is(button,[role=tabpanel],textarea):focus-visible {outline:var(--focus-width) solid var(--color-accent);outline-offset:1px}
+ds-copy-panel .code-box [role=tabpanel]:focus-visible {outline-offset:-3px;border-radius:24px 0 0 24px}
+ds-copy-panel textarea {display:block;box-sizing:border-box;width:100%;padding:var(--space-3);font:var(--docs-code)}
+@container (max-width:420px) {
+  ds-copy-panel [role=tablist] {gap:2px}
+  ds-copy-panel [role=tablist] [role=tab] {padding-inline:8px;font-size:13px}
+  ds-copy-panel .code-box {grid-template-columns:minmax(0,1fr) 48px}
+  ds-copy-panel .code-box [role=tabpanel] {padding-right:var(--space-2)}
+}

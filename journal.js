@@ -157,31 +157,51 @@
   lead.addEventListener('input', schedule)
   schedule()
 
-  const library = journal.querySelector('.j-library')
-  options('.j-library .j-steps', index => {
-    const series = ['a', 'b'][index]
-    library.classList.toggle('single-series', Boolean(series))
-    library.querySelectorAll('[data-series]').forEach(item => {
-      item.hidden = Boolean(series) && item.dataset.series !== series
+  const report = journal.querySelector('#ai-findings')
+  const slides = [...report.querySelectorAll('img')]
+  let reportView, gallery
+  function renderReport() {
+    reportView?.viewer.remove()
+    report.replaceChildren(...slides)
+    reportView = createBoardGallery(lang() === 'en')
+    gallery = reportView.render(report, slides.map(image => ({
+      url: image.src, title: lang() === 'en' ? image.dataset.altEn : image.alt
+    })), gallery?.index)
+  }
+  renderReport()
+  new MutationObserver(renderReport).observe(document.documentElement, {attributes:true, attributeFilter:['lang']})
+
+  const methods = [...journal.querySelectorAll('.j-research > [role=tablist] > button')]
+  function showMethod(index) {
+    methods.forEach((tab, i) => {
+      tab.tabIndex = i === index ? 0 : -1
+      tab.setAttribute('aria-selected', String(i === index))
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index
     })
+  }
+  methods.forEach((tab, i) => {
+    tab.onclick = () => showMethod(i)
+    tab.onkeydown = event => {
+      const n = methods.length
+      const next = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      showMethod(next)
+      methods[next].focus()
+    }
   })
-  library.querySelectorAll('.j-layers button').forEach(button => {
-    const row = document.getElementById(button.getAttribute('aria-controls'))
-    button.addEventListener('click', () => {
-      row.hidden = !row.hidden
-      button.setAttribute('aria-pressed', String(!row.hidden))
-    })
-  })
+  showMethod(0)
 
   const eventName = journal.querySelector('#event-name')
   const date = journal.querySelector('#event-date')
+  const time = journal.querySelector('#event-time')
   const posters = journal.querySelectorAll('.j-prints div')
   function typeset() {
     const title = eventName.value.trim() || eventName.defaultValue
     const [,month,day] = (date.value || date.defaultValue).split('-')
     for (const poster of posters) {
       poster.querySelector('b').textContent = title
-      poster.querySelector('small').textContent = month + ' / ' + day + '  19:30'
+      poster.querySelector('small').textContent = month + ' / ' + day + '  ' + (time.value || time.defaultValue)
     }
     fitPosters()
   }
@@ -198,9 +218,11 @@
   new ResizeObserver(fitPosters).observe(journal.querySelector('.j-prints'))
   eventName.addEventListener('input', typeset)
   date.addEventListener('input', typeset)
+  time.addEventListener('input', typeset)
   journal.querySelector('#event-reset').onclick = () => {
     eventName.value = eventName.defaultValue
     date.value = date.defaultValue
+    time.value = time.defaultValue
     typeset()
     eventName.focus({preventScroll:true})
   }

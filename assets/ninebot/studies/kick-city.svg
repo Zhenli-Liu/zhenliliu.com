@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 296" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="black" x2=".1" y2="1"><stop stop-color="#54575c"/><stop offset=".22" stop-color="#292b32"/><stop offset="1" stop-color="#0d0e12"/></linearGradient>
+  <linearGradient id="steel" x2=".9" y2=".15"><stop stop-color="#737980"/><stop offset=".28" stop-color="#e7e8e9"/><stop offset=".56" stop-color="#9ca1a8"/><stop offset="1" stop-color="#444854"/></linearGradient>
+  <linearGradient id="body" x2=".24" y2="1"><stop stop-color="#effffa"/><stop offset=".14" stop-color="#c2e4db"/><stop offset=".42" stop-color="#9bcfc4"/><stop offset=".83" stop-color="#72b0ac"/><stop offset="1" stop-color="#417a78"/></linearGradient>
+  <linearGradient id="paint" x2=".22" y2="1"><stop stop-color="#838a92"/><stop offset=".35" stop-color="#555d67"/><stop offset=".93" stop-color="#212732"/></linearGradient>
+  <radialGradient id="ground"><stop stop-color="#10171d" stop-opacity=".25"/><stop offset="1" stop-color="#12151d" stop-opacity="0"/></radialGradient>
+  <g id="wheel">
+    <circle r="29" fill="#14151b"/><circle r="24" fill="url(#black)" stroke="#35383e" stroke-width="2"/>
+    <circle r="20" fill="#1f2228" stroke="url(#steel)" stroke-width="2.5"/>
+    <circle r="14" stroke="#5a5e65" stroke-width="8" stroke-dasharray="2 9"/>
+    <circle r="9" fill="url(#steel)"/><circle r="6" fill="#14151b"/>
+  </g>
+</defs>
+<ellipse cx="240" cy="269" rx="219" ry="13" fill="url(#ground)"/>
+<use href="#wheel" x="115" y="238"/><use href="#wheel" x="365" y="238"/>
+<!-- Cable and folded hinge -->
+<path d="M288 30Q312 35 313 80T331 153Q346 179 324 199" stroke="#292c35" stroke-width="2.5"/>
+<path d="M310 29L349 182" stroke="#405457" stroke-width="15"/>
+<path d="M310 29L349 182" stroke="url(#body)" stroke-width="13"/>
+<path d="M311 47L339 157" stroke="#edfffc" stroke-width="2"/>
+<path d="M331 157L346 153L353 180L338 184Z" fill="url(#black)"/>
+<path d="M342 158L334 151L331 153L337 166" fill="#323941"/>
+<path d="M335 167L350 163" stroke="#b2bbbc" stroke-width="3"/>
+<path d="M285 26H324L321 36L304 39L300 30H285Z" fill="url(#black)"/>
+<rect x="267" y="21" width="32" height="10" rx="4" fill="url(#black)"/>
+<path d="M296 22L300 16H319L321 24" fill="#40464b"/>
+<path d="M277 37L296 31" stroke="#292b30" stroke-width="3"/>
+<ellipse cx="324" cy="30" rx="4.5" ry="6.5" fill="#f7ffff" stroke="#708081" stroke-width="2"/>
+<!-- Mudguards, deck and fork -->
+<path d="M81 223C91 194 139 189 152 221L166 236H149C144 207 104 195 86 226Z" fill="url(#body)" stroke="#507e7c" stroke-width="1.5"/>
+<path d="M82 221L88 214" stroke="#ff553e" stroke-width="5"/>
+<path d="M115 238L162 230H298Q311 230 314 218L335 183L349 189L326 235Q321 248 309 248H157L115 244Z" fill="url(#black)"/>
+<path d="M149 227H300Q307 227 313 216L329 187L344 193L324 234Q320 244 304 244H160Z" fill="url(#body)" stroke="#577b7c"/>
+<path d="M152 226H302" stroke="#1e2126" stroke-width="5"/>
+<path d="M163 232H305" stroke="#e7fefb" stroke-width="2"/>
+<rect x="257" y="234" width="30" height="4" rx="2" fill="#f5fff8"/>
+<path d="M328 225Q337 193 371 201Q388 204 395 220Q364 194 328 225" fill="url(#body)" stroke="#527f80" stroke-width="1.5"/>
+<path d="M347 181L365 238" stroke="url(#black)" stroke-width="13"/>
+<path d="M347 194L355 217" stroke="#96c9c0" stroke-width="5"/>
+<circle cx="345" cy="185" r="13" fill="url(#black)"/><circle cx="345" cy="185" r="7" fill="url(#steel)"/>
+<circle cx="345" cy="185" r="4" fill="#282931"/>
+<path d="M115 238h.1m249.9 0h.1" stroke="#959ba0" stroke-width="7"/>
+</svg>

@@ -1,0 +1,103 @@
+/* Minimal Gallery. Keep the source image intact, including the edges of slides. */
+figure.board-gallery {container-type:inline-size; min-width:0}
+.board-gallery button, .board-viewer button {
+  appearance:none; display:grid; place-items:center; margin:0; padding:0;
+  border:none; color:var(--color-ink); background:transparent; cursor:pointer;
+}
+.board-gallery .board-open {
+  position:relative; display:block; width:100%; overflow:hidden; cursor:zoom-in;
+  background:var(--color-surface); border-radius:var(--radius-featured-card);
+  padding:clamp(8px,1.8cqw,16px);
+}
+.board-gallery .board-open picture {display:block}
+.board-gallery .board-open img {
+  display:block; width:100%; height:auto; max-height:max(48cqw,62dvh); object-fit:contain;
+}
+.board-multiple .board-open img {aspect-ratio:16/9; max-height:none}
+.board-gallery .board-expand {
+  position:absolute; right:var(--space-3); bottom:var(--space-3);
+  display:grid; place-items:center; width:var(--control-min); height:var(--control-min);
+  border-radius:50%; background:rgb(238 238 240 / .9); color:var(--color-brand-charcoal);
+  transition:background var(--duration-fast),color var(--duration-fast);
+}
+.board-open:is(:hover,:focus-visible) .board-expand {background:#d6d7da; color:var(--color-ink)}
+.board-gallery.snapshot-photo .board-open {padding:0; border-radius:0}
+.board-gallery.snapshot-photo .board-open img {max-height:none}
+.board-gallery.snapshot-photo .board-expand {width:32px; height:32px; right:8px; bottom:8px}
+.board-gallery.snapshot-photo .board-expand svg {width:18px; height:18px}
+@media (max-width:599px) {
+  .board-gallery .board-workflow img {margin:auto; width:min(100%,360px); max-height:none}
+}
+
+figure.board-gallery > figcaption {
+  margin:var(--space-3) 0 0; display:grid; align-items:center;
+  grid-template-columns:minmax(0,1fr) auto; gap:var(--space-3) var(--space-4);
+  text-align:left;
+}
+.board-gallery .board-info {
+  display:flex; align-items:baseline; gap:var(--space-4); overflow-wrap:anywhere;
+  font:var(--type-body); color:var(--color-ink);
+}
+.board-gallery .board-count, .board-pages span {
+  font:var(--type-meta); color:var(--color-secondary);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.board-gallery .board-nav {display:flex; gap:var(--space-1)}
+.board-gallery .board-nav button, .board-viewer .board-pages button {
+  width:var(--control-min); height:var(--control-min); border-radius:50%;
+  color:var(--color-brand-charcoal); background:#d6d7da;
+  transition:background var(--duration-fast),opacity var(--duration-fast);
+}
+:is(.board-nav,.board-pages) button[data-prev] svg {transform:rotate(180deg)}
+:is(.board-gallery,.board-viewer) :is(.board-nav,.board-pages) button:disabled {
+  background:transparent; opacity:.42; cursor:default;
+}
+:is(.board-gallery,.board-viewer) :is(.board-nav,.board-pages) button:enabled:is(:hover,:focus-visible) {background:#bcbec3}
+.board-gallery .board-strip {
+  grid-column:1/-1; display:flex; flex-wrap:wrap; gap:var(--space-3);
+}
+.board-gallery .board-strip button {
+  width:clamp(52px,16cqw,100px); min-height:var(--control-min);
+  padding-bottom:var(--space-2); border-radius:0; position:relative;
+}
+.board-strip button::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+}
+.board-strip button:hover::after {background:var(--color-line)}
+.board-strip button[aria-pressed=true]::after {background:var(--color-accent)}
+.board-gallery .board-strip img {
+  display:block; width:100%; aspect-ratio:16/9; object-fit:contain;
+  background:var(--color-surface); border-radius:var(--radius-control);
+}
+:is(.board-gallery,.board-viewer) button:focus-visible {
+  outline:var(--focus-width) solid var(--color-accent); outline-offset:2px;
+}
+@container (max-width:520px) {
+  .board-gallery .board-info {flex-direction:column; gap:var(--space-1); font:var(--type-meta)}
+  .board-gallery .board-count {font:var(--type-caption); font-variant-numeric:tabular-nums}
+  .board-gallery .board-strip {gap:var(--space-2)}
+  .board-gallery .board-strip button {width:clamp(44px, calc((100% - 32px) / 5),80px)}
+  .board-gallery .board-expand {right:6px; bottom:6px; width:32px; height:32px}
+  .board-gallery .board-expand svg {width:18px; height:18px}
+}
+
+/* Full-window image viewer */
+html:has(.board-viewer[open]) {overflow:hidden}
+dialog.board-viewer {
+  width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0;
+  background:var(--color-canvas); color:var(--color-ink); border:0; border-radius:0;
+}
+.board-viewer[open] {display:flex; flex-direction:column}
+.board-tools, .board-pages {display:flex; align-items:center; gap:var(--space-2); padding:var(--space-1) var(--space-3); flex:none}
+.board-viewer [hidden] {display:none}
+.board-tools {border-bottom:1px solid var(--color-line)}
+.board-tools #board-name {font:var(--type-meta); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.board-pages {justify-content:center; gap:var(--space-4)}
+.board-viewer button:is([data-close],[data-zoom]) {
+  min-width:var(--control-min); min-height:var(--control-min); font:var(--type-meta);
+  color:var(--color-accent); white-space:nowrap; flex:none;
+}
+.board-tools button:hover {background:var(--color-surface)}
+.board-scroll {overflow:auto; flex:1; display:flex; overscroll-behavior:contain; background:var(--color-surface)}
+.board-scroll img {margin:auto; flex:none; width:auto; height:auto; max-height:100%; max-width:100%; cursor:zoom-in}
+.enlarged .board-scroll img {max-height:none; max-width:none; min-width:150%; cursor:zoom-out}

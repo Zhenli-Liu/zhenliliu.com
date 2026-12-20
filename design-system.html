@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zhenli Liu 个人网站的设计规范与 Design Token Library">
   <title>Design System | Zhenli Liu</title>
-  <link rel="stylesheet" href="design-tokens.css?v=wide-layout">
+  <link rel="stylesheet" href="design-tokens.css?v=gallery-radius">
   <link rel="stylesheet" href="shared-header.css">
   <link rel="stylesheet" href="header-glass.css?v=tate">
   <link rel="stylesheet" href="design-system.css?v=slider">
@@ -28,6 +28,13 @@
   <script defer src="brand-aura.js"></script>
 <link rel="stylesheet" href="accordion.css">
 <script defer src="accordion.js"></script>
+<link rel="stylesheet" href="copy-panel.css">
+<script defer src="copy-panel.js"></script>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="ninebot-gallery.js?v=gallery"></script>
+<link rel="stylesheet" href="method-card.css">
+<script defer src="method-card.js"></script>
+<script defer src="ninebot-methods.js"></script>
   <script defer src="brand.js?v=preview-fit"></script>
 <script src="site-navigation.js?v=scroll-top-2"></script><link rel="stylesheet" href="section-navigation.css"><link rel="stylesheet" href="site-footer.css?v=spacing">
 <link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="video-player.css"><script defer src="video-player.js?v=touch"></script></head>
@@ -68,6 +75,9 @@
           <a href="#slider"><span data-en="Slider">滑杆</span></a>
           <a href="#components"><span data-en="Project Card">项目卡片</span></a>
           <a href="#accordion"><span data-en="Accordion">折叠面板</span></a>
+          <a href="#method-card"><span data-en="Method Card">方法卡片</span></a>
+          <a href="#copy-panel"><span data-en="Tabbed Copy Panel">分栏复制面板</span></a>
+          <a href="#gallery"><span data-en="Gallery">极简画廊</span></a>
           <a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
           <a href="#footer"><span data-en="Footer">页脚</span></a>
         </details>
@@ -103,7 +113,10 @@
 <a href="#slider"><span data-en="Slider">滑杆</span></a>
 <a href="#components"><span data-en="Project Card">项目卡片</span></a>
 <a href="#accordion"><span data-en="Accordion">折叠面板</span></a>
-<a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
+<a href="#method-card"><span data-en="Method Card">方法卡片</span></a>
+          <a href="#copy-panel"><span data-en="Tabbed Copy Panel">分栏复制面板</span></a>
+          <a href="#gallery"><span data-en="Gallery">极简画廊</span></a>
+          <a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
 <a href="#footer"><span data-en="Footer">页脚</span></a></div></div>
 <div><h3><span data-en="Resources">资源</span></h3><div><a href="#changelog"><span data-en="Changelog">更新记录</span></a></div></div>
 </div>
@@ -826,6 +839,72 @@
   <h2 id="accordion-tokens"><span data-en="Tokens used">关联变量</span></h2>
   <div class="token-links"><a href="#accordion-open"><code>--accordion-open</code></a><a href="#accordion-close"><code>--accordion-close</code></a><a href="#accordion-title"><code>--accordion-title</code></a><a href="#accordion-icon"><code>--accordion-icon</code></a><a href="#accordion-stagger"><code>--accordion-stagger</code></a><a href="#accordion-lift"><code>--accordion-lift</code></a><a href="#duration-normal"><code>--duration-normal</code></a><a href="#ease-out"><code>--ease-out</code></a></div>
 </section>
+<section class="pattern" id="method-card" data-keywords="Method Card research method AI prompt materials copy 研究方法 方法卡片 材料 提示词 复制">
+  <h1><span data-en="Method Card">方法卡片</span></h1>
+  <p data-en="Place the method next to the work it explains. A question tells readers when to use it. The materials help them decide whether they can try it with their own data.">把方法放在它所解释的案例片段旁。用一个问题说明何时适用，再列出材料，让读者判断手头的信息够不够。</p>
+  <ds-method-card data-method="affinity" expanded></ds-method-card>
+  <h2 id="method-card-content"><span data-en="Writing a method">如何写一张方法卡片</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="At a glance">收起时</dt><dd data-en="Name the method, ask one specific question and list the inputs. Put editable placeholders in the copied template.">写出方法名、一个具体问题和所需材料。填空位置留在复制的模板里。</dd></div>
+    <div><dt data-en="In detail">展开后</dt><dd data-en="Show steps and the deliverable first. Offer the complete AI prompt alongside an example of revising a claim to fit the evidence.">先展示步骤与预期输出。切换到「AI 提示词」查看完整模板，或在「判断边界」对照改写前后的结论。</dd></div>
+    <div><dt data-en="Copying">复制</dt><dd data-en="The shortcut on a closed card copies the full AI prompt. The icon inside the panel copies the selected view only.">收起时可直接复制完整 AI 提示词。展开后，面板右上角的图标只复制当前视图。</dd></div>
+  </dl>
+  <h2 id="method-card-usage"><span data-en="Using the component">复用组件</span></h2>
+  <p data-en="Use the design tokens, accordion, tabbed copy panel and method card. Set the method after registration. Add expanded to open by default. The optional example pairs an initial claim with a revision.">依次加载设计变量、折叠面板、分栏复制面板和方法卡片。组件注册后传入方法内容。添加 expanded 可默认展开，选填的 example 依次存放原句和改写。</p>
+  <pre>&lt;ds-method-card expanded&gt;&lt;/ds-method-card&gt;
+
+document.querySelector('ds-method-card').method = {
+  number, title, question, materials, steps, output, caution,
+  example: [draft, revision]
+}</pre>
+  <div class="token-links"><a href="#copy-panel" data-en="Tabbed Copy Panel">分栏复制面板</a></div>
+</section>
+<section class="pattern" id="copy-panel" data-keywords="Tabbed Copy Panel tabs diff copy prompt 分栏复制面板 标签切换 对照 差异 提示词">
+  <h1><span data-en="Tabbed Copy Panel">分栏复制面板</span></h1>
+  <p data-en="Let readers compare versions of the same material in place. This fictional interview note shows how a small edit changes what the evidence supports.">把同一份材料的几种写法放在一起，方便切换、对照和复制。下面是一则虚构的访谈笔记。</p>
+  <ds-copy-panel aria-label="访谈笔记示例" data-en-label="Sample interview note"></ds-copy-panel>
+  <h2><span data-en="Behaviour">交互规则</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Tabs">标签</dt><dd data-en="Use the arrow keys to change views, or Home and End to jump to the first and last. Each view starts at the top.">用左右方向键切换，Home 和 End 跳至首尾。切换后从第一行阅读。</dd></div>
+    <div><dt data-en="Revision">修改对照</dt><dd data-en="Pair a minus sign with red for the original and a plus sign with green for the revision. Keep both signs in copied text.">红底减号标出原句，绿底加号标出改写。复制为纯文本后仍保留正负号。</dd></div>
+    <div><dt data-en="Copying">复制</dt><dd data-en="Long text scrolls separately. The copy button stays in place and copies the entire active view. If blocked, the panel selects the text for manual copying.">长文在面板内滚动，复制图标固定在右上角。点击复制当前视图全文。浏览器限制复制时，自动选中文本供手动复制。</dd></div>
+  </dl>
+  <h2><span data-en="Using the component">复用组件</span></h2>
+  <p data-en="Load design-tokens.css, code-box.css, copy-panel.css and copy-panel.js. Each line can be plain text or an object with a kind of heading, input, remove or add.">加载 design-tokens.css、code-box.css、copy-panel.css 和 copy-panel.js。每行可传入纯文本，或用 heading、input、remove、add 分别标记标题、输入、原句和改写。</p>
+  <pre>&lt;ds-copy-panel aria-label="Notes"&gt;&lt;/ds-copy-panel&gt;
+
+document.querySelector('ds-copy-panel').views = [
+  { label: 'Draft', lines: ['Four designers'] },
+  { label: 'Changes', selected: true, lines: [
+    { kind: 'remove', text: 'Four designers' },
+    { kind: 'add', text: 'Four mentions' }
+  ] }
+]</pre>
+</section>
+<section class="pattern" id="gallery" data-keywords="Gallery images thumbnails lightbox zoom 极简画廊 图集 图片 缩略图 全屏 放大">
+  <h1><span data-en="Gallery">极简画廊</span></h1>
+  <p data-en="Keep a sequence of images beside the passage it illustrates. The counter shows where you are, and a blue line marks the selected thumbnail.">让一组图片留在对应的段落里。页码标明阅读进度，蓝色下划线指向当前图片。</p>
+  <figure id="gallery-sample">
+    <img loading="lazy" src="assets/ninebot/images/reviewed/aesthetics-08.jpeg" alt="从用户选图识别审美结构" data-en-alt="How image choices reveal patterns in aesthetic preferences">
+    <img loading="lazy" src="assets/ninebot/images/reviewed/aesthetics-09.jpeg" alt="图片分组的三步验证" data-en-alt="Three steps to validate image groups">
+    <img loading="lazy" src="assets/ninebot/images/reviewed/aesthetics-10.jpeg" alt="图片分组与关系强度（车型已模糊处理）" data-en-alt="Image groups and strength of association (vehicles blurred)">
+    <img loading="lazy" src="assets/ninebot/images/reviewed/aesthetics-11.jpeg" alt="从审美偏好到品牌关联（已脱敏）" data-en-alt="From aesthetic preferences to brand associations (redacted)">
+  </figure>
+  <h2><span data-en="Behaviour">交互规则</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Image">主图</dt><dd data-en="Fit the whole image inside the frame. A single image keeps its caption and opens the viewer without paging controls.">按原比例完整显示图片。只有一张图时，保留图注和放大入口，隐藏翻页和缩略图。</dd></div>
+    <div><dt data-en="Navigation">翻页</dt><dd data-en="Select a thumbnail or use the arrows. The first and last images disable the corresponding arrow. With focus in the gallery, Home and End jump to either end.">点选缩略图或使用左右箭头。到达首尾时停用对应箭头。焦点在画廊内时，Home 和 End 跳至首尾。</dd></div>
+    <div><dt data-en="Viewer">大图</dt><dd data-en="Open the image to inspect details. Press Escape to return to the same image in the article.">点击主图打开大图，再点图片放大细节。按 Esc 返回，正文保留看到的那一张。</dd></div>
+  </dl>
+  <h2><span data-en="Using the component">复用组件</span></h2>
+  <p data-en="Load design-tokens.css, gallery.css and ninebot-gallery.js. Use one viewer per page, with an image URL and a short localised caption for each item.">加载 design-tokens.css、gallery.css 和 ninebot-gallery.js。每页共用一个大图查看器，每张图片提供地址和当前语言的简短图注。</p>
+  <pre>const gallery = createBoardGallery(document.documentElement.lang.startsWith('en'))
+const figure = document.querySelector('#gallery-sample')
+gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
+  url: image.src, title: image.alt
+})))</pre>
+  <div class="token-links"><a href="#buttons" data-en="Gallery controls">画廊翻页</a><a href="segway.html#practice-aesthetics" data-en="View case study ↗">查看案例 ↗</a></div>
+</section>
 <section class="pattern" id="video-player" data-keywords="播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 mp4 video player timeline seek playback controls media">
   <h1><span data-en="Video Player">视频播放器</span></h1>
   <p><span data-en="Play a short film in place. The preview uses the same player as the ASCII animation in Interests.">点击封面即可在原处播放短片。实时预览与兴趣页的 ASCII 动画共用同一个播放器。</span> <a class="experience-reference" href="interest.html#ascii-art"><span data-en="(View ASCII Art Exploration →)">（查看 ASCII 艺术探索 →）</span></a></p>
@@ -1088,6 +1167,28 @@
       try { language = localStorage.getItem('segway-language'); } catch {}
     }
     const english = language === 'en';
+    document.addEventListener('DOMContentLoaded', () => {
+      const sample = document.getElementById('gallery-sample');
+      const gallery = createBoardGallery(english);
+      gallery.render(sample, Array.from(sample.querySelectorAll('img'), image => ({
+        url: image.src, title: english ? image.dataset.enAlt : image.alt
+      })));
+      window.addEventListener('hashchange', () => gallery.viewer.close());
+    });
+    customElements.whenDefined('ds-copy-panel').then(() => {
+      const draft = english ? 'Four designers mentioned rework.' : '有 4 位设计师提到返工。';
+      const revision = english ? 'Rework came up four times. The number of speakers is unknown.' : '返工被提到 4 次。没有受访者编号，人数未知。';
+      const heading = { kind:'heading', text:english ? 'Interview notes' : '访谈笔记' };
+      const source = english ? 'The same person may have mentioned it more than once.' : '同一个人可能不止一次提到这件事。';
+      document.querySelector('#copy-panel ds-copy-panel').views = [
+        {label:english ? 'Draft' : '原稿', lines:[heading, draft]},
+        {label:english ? 'Revision' : '修订稿', lines:[heading, revision]},
+        {label:english ? 'Changes' : '变化', selected:true, lines:[
+          heading, {kind:'remove',text:draft}, {kind:'add',text:revision}, '',
+          {kind:'heading',text:english ? 'Reason for the edit' : '修改依据'}, source
+        ]}
+      ];
+    });
     const languageCode = english ? 'en' : 'zh';
     const trigger = document.querySelector('.language-toggle');
     const mobileButton = document.querySelector('.menu-button');
