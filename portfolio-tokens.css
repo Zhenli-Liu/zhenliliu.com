@@ -403,6 +403,90 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
   font: 500 clamp(17px,1.65vw,26px)/1.16 var(--font-brand);
 }
 .home-page :is(.featured-project,.additional-works) .project-caption time { color: #e2e2e2; }
+.home-page .featured-project:is([data-segway],[data-iasdr]) {
+  position: relative;
+  container-type: inline-size;
+  --print-pad: var(--space-card-inset);
+  --print-paper: var(--color-brand-charcoal);
+  --print-text: #fafbff;
+  --print-muted: #afb1bf;
+  --print-focus: #ad9aff;
+}
+[data-home-theme="dark"] .home-page .featured-project:is([data-segway],[data-iasdr]) {
+  --print-paper: #fafbff;
+  --print-text: var(--color-brand-charcoal);
+  --print-muted: #646774;
+  --print-focus: var(--color-brand-blue);
+}
+.home-page :is([data-segway],[data-iasdr]) .project-card {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  gap: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--print-paper);
+}
+.home-page :is([data-segway],[data-iasdr]) .project-card::after { content: none; }
+.home-page :is([data-segway],[data-iasdr]) .project-card .project-caption {
+  position: relative;
+  inset: auto;
+  color: var(--print-text);
+  justify-content: start;
+  align-items: start;
+}
+.home-page :is([data-segway],[data-iasdr]) .project-card .project-caption time { color: inherit; opacity: .76; }
+@media (max-width: 640px) {
+  .home-page :is([data-segway],[data-iasdr]) .project-card { aspect-ratio: 4 / 3; }
+}
+
+/* The two ASCII covers contrast with the surrounding page. */
+.home-page .featured-project[data-iasdr] {
+  --print-paper: #0d0e14;
+  --print-text: #f5f6fd;
+  --matrix-accent: #7595ff;
+  scroll-margin-top: 14vh;
+}
+[data-home-theme="dark"] .home-page .featured-project[data-iasdr] {
+  --print-paper: #f9faff;
+  --print-text: #08090e;
+  --matrix-accent: var(--color-brand-blue);
+}
+.iasdr-print {
+  position: relative;
+  margin-block: calc(-.5 * var(--print-pad)) min(7cqw, 95px);
+  pointer-events: none;
+}
+.iasdr-print:empty {
+  background: url("assets/iasdr-matrix-dark.webp") center / contain no-repeat;
+}
+[data-home-theme="dark"] .iasdr-print:empty {
+  background-image: url("assets/iasdr-matrix-light.webp");
+}
+.iasdr-print canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.iasdr-play {
+  position: absolute;
+  right: var(--print-pad);
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--print-text);
+  width: clamp(32px, 4cqw, 54px);
+  height: clamp(40px, 8cqw, 115px);
+}
+.iasdr-play svg { width: 40%; fill: currentColor; }
+.iasdr-play:hover { color: var(--matrix-accent); }
+.iasdr-play:focus-visible { outline: 2px solid var(--matrix-accent); outline-offset: -2px; }
+
 .project-open {
   position: absolute;
   z-index: 1;

@@ -177,13 +177,44 @@ body[data-case] .case-grid-pilot .publication-gallery .gallery-group img {
   body[data-case] .case-grid-pilot > .publication-gallery { overflow-x: auto !important; }
 }
 
+/* Show all three stages below the fixed navigation, even on very wide screens. */
+body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
+  display: block;
+  box-sizing: border-box;
+  --print-pad: var(--space-card-inset);
+  --print-text: #f5f6fd;
+  --matrix-accent: #7595ff;
+  position: relative;
+  background: #0d0e14;
+  padding: 64px 3vw 0;
+  margin-top: 0;
+  height: calc(64px + clamp(210px, 36vw, 610px)) !important;
+}
+[data-case="iasdr"] .iasdr-print {
+  margin: 0;
+  height: 100%;
+}
+[data-case="iasdr"] .iasdr-play {
+  height: clamp(44px, 5vw, 80px);
+}
+@media (max-width: 640px) {
+  [data-case="iasdr"] .home-header .menu-button img {
+    box-sizing: content-box;
+    padding: 7px;
+    border-radius: 50%;
+    background: rgb(198 199 205 / 62%);
+  }
+}
+@media (max-width: 699px) {
+  body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
+    height: calc(64px + clamp(190px, 50vw, 275px)) !important;
+  }
+}
+
 /* Keep embedded lettering and diagram labels within the visible cover. */
 @media (min-width: 700px) {
   body[data-case="tate"] .case-grid-pilot > .full-bleed-art {
     height: clamp(min(36vw, 620px), var(--case-cover-height), 37.1vw) !important;
-  }
-  body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
-    height: clamp(min(46vw, 620px), var(--case-cover-height), 63vw) !important;
   }
   body[data-case="boeing"] .case-grid-pilot > .full-bleed-art {
     max-height: 38vw;

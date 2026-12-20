@@ -19,7 +19,7 @@ const portfolioSearchIndex = [
   ["chapter", "volvo#chapter-3", "Research projects", "参与项目", "HMI usability testing 可用性测试 XC70 AR-HUD EX30", "Volvo Cars"],
   ["chapter", "volvo#chapter-4", "Independent initiatives", "独立贡献", "prototype 原型", "Volvo Cars"],
   ["chapter", "volvo#chapter-5", "Reflection", "转变与反思", "", "Volvo Cars"],
-  ["project", "iasdr", "IASDR Student Research", "IASDR 学生研究", "IASDR HMI 车机 汽车 出行 mobility paper 论文 academic design research 设计研究", "IASDR"],
+  ["project", "iasdr", "IASDR — Automotive HMI Research", "IASDR — 车载交互研究", "IASDR HMI 车机 汽车 出行 mobility paper 论文 academic design research 设计研究", "IASDR"],
   ["chapter", "iasdr#chapter-1", "The problem", "研究问题", "", "IASDR"],
   ["chapter", "iasdr#chapter-2", "The research", "研究发现", "HMI 用户研究 user research", "IASDR"],
   ["chapter", "iasdr#chapter-3", "The proposal", "设计提案", "", "IASDR"],
