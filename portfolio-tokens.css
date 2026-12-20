@@ -380,6 +380,11 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
   height: 100%;
   object-fit: cover;
 }
+/* Crop the pale bottom strip in both Bosch cover sizes (12px of 700px). */
+.home-page .additional-works .project-card > img[src$="/21f75.webp"] {
+  height: 102.5%;
+  border-radius: 0;
+}
 .home-page :is(.featured-project,.additional-works) .project-card::after {
   content: "";
   position: absolute;
