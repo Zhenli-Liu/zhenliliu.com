@@ -262,6 +262,9 @@ function mountHalo(trigger,role,listen,signal,moving){
     el.dataset.copy=el.textContent
     el.style.setProperty('--ink',gradient('ink','var(--ink-left)','var(--ink-top)'))
   }
+  const headline=hero.querySelector('.statement')
+  const lines=[...headline.querySelectorAll(':scope > span')]
+  const range=document.createRange()
   const target={current:null,scale:.14}
   const positions={current:{}}
   const frame={current:null},previousTime={current:0},strength={current:0}
@@ -285,7 +288,27 @@ function mountHalo(trigger,role,listen,signal,moving){
     const headerProximity=Math.max(0,1-headerDistance/220)
     const headerScale=.14+.55*headerProximity**2
     const textScale=.14+.86*amount
-    target.scale=Math.max(textScale,headerScale)
+    // Measure only the characters already revealed by the typewriter.
+    let proximity=0
+    if(!headline.hasAttribute('data-slogan') && !trigger.matches('[aria-expanded=true]')){
+      for(const line of lines){
+        const last=line.querySelector('i.typed:not(:has(+ i.typed))')
+        if(!last)continue
+        range.setStart(line,0)
+        range.setEndAfter(last)
+        const box=range.getBoundingClientRect()
+        const distance=Math.hypot(Math.max(box.left-x*size,0,x*size-box.right),
+                                  Math.max(box.top-y*size,0,y*size-box.bottom))
+        proximity=Math.max(proximity,1-distance/145)
+      }
+    }
+    const glow=proximity**2*(3-2*proximity)
+    target.scale=Math.max(textScale,headerScale,.14+1.16*glow)
+    headline.style.setProperty('--headline-light',glow*strength.current)
+    if(glow)for(const line of lines){
+      const box=line.getBoundingClientRect()
+      line.style.setProperty('--beam', 'ellipse '+130*target.scale+'px '+108*target.scale+'px at '+(x*size-box.left)+'px '+(y*size-box.top)+'px')
+    }
     const style = halo.style
     const lagX = back.x - x
     const lagY = back.y - y
@@ -390,6 +413,7 @@ function mountHalo(trigger,role,listen,signal,moving){
     previousTime.current=0
     strength.current=0
     halo.classList.remove('tracking')
+    headline.style.removeProperty('--headline-light')
     for(const el of [trigger,role]){
       el.style.setProperty('--light-strength',0)
       el.style.setProperty('--aura-ink',0)
@@ -487,6 +511,12 @@ function wireIdentity(reset){
     glyph.classList.toggle('typed',index<count)
     glyph.classList.toggle('cursor',index===count)
    })
+   if(!lab){
+    for(const line of statement.children){
+     line.dataset.lit=line.textContent.slice(0,line.querySelectorAll('i.typed').length)
+    }
+    refreshHalo?.()
+   }
    let pause=deleting?65:(lab?.typing ?? 1660)/letters.length
    if(count===letters.length){deleting=true;pause=1400}
    else if(!count){deleting=false;pause=950}

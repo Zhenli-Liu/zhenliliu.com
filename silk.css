@@ -365,6 +365,25 @@ body:has(#hero :is(.strip .sign,.interactive .seed):hover) .pointer-halo{opacity
   .home-page .home-header .design-system-link::after { font-size: 17px; }
 }
 
+/* The overlay follows the typed prefix, leaving the caret and layout intact. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .home-page #hero .statement > span[data-lit] { position:relative; }
+  .home-page #hero .statement > span[data-lit]::after {
+    content:attr(data-lit) / "";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:var(--headline-light,0);
+    background-image:radial-gradient(var(--beam),#86ffd8 0% 16%,#4df7b7 29%,#00b689 39%,#00877f 45%,#d94f9d 53% 60%,#9b4d98 68%,#454e98 81%,transparent 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  [data-home-theme="dark"] .home-page #hero .statement > span[data-lit]::after {
+    background-image:radial-gradient(var(--beam),#bdffe8 0% 14%,#86ffd8 28%,#f8b5de 56%,#c3ccff 75%,transparent 100%);
+  }
+}
+
 /* Only the live dial uses the brand film layout. The intro has its own geometry. */
 #hero .dial-view {
   --dial-size: min(36.25vw,68svh,960px,max(140px,100svh - 190px));
