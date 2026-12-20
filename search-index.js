@@ -94,7 +94,7 @@ const portfolioSearchIndex = [
   ["docs", "design-system#slider", "Slider", "滑杆", "Slider range input parameter continuous discrete step 滑杆 滑块 滑动条 拖动条 参数 连续值 离散值 步长 天数", ""],
   ["docs", "design-system#components", "Project Card", "项目卡片", "", ""],
   ["docs", "design-system#accordion", "Accordion", "折叠面板", "折页 展开 收起 工作经历 逐项淡入 交错 Accordion disclosure work experience motion", ""],
-  ["docs", "design-system#video-player", "Video Player", "视频播放器", "播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 mp4 video player timeline seek playback controls media", ""],
+  ["docs", "design-system#video-player", "Video Player", "视频播放器", "播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 音量调节 悬浮式滑杆 扬声器 mp4 video player timeline seek playback controls volume slider mute speaker media", ""],
   ["docs", "design-system#footer", "Footer", "页脚", "", ""],
   ["docs", "design-system#changelog", "Changelog", "更新记录", "", ""],
   ["docs", "design-system#case-page-layout", "Case study layout", "案例页布局", "Tate Date", ""],
