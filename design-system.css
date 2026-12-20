@@ -510,8 +510,11 @@ main .pattern h2[id] { font: var(--type-heading-s); margin: 28px 0 8px; }
 .token-links a:hover, .reading-switch button[aria-pressed=true] { background: var(--color-accent); color: white; }
 .reading-switch { gap: 4px; margin-bottom: 20px; font: var(--type-meta); }
 .type-case p:lang(zh) { margin-top: 0; }
-#changelog h2 { font: var(--type-heading-s); margin: 32px 0 8px; font-variant-numeric: tabular-nums; }
-#changelog h2 code { margin-left: 12px; color: var(--color-muted); }
+#changelog h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; font: var(--type-heading-s); margin: 32px 0 8px; font-variant-numeric: tabular-nums; }
+#changelog h2 code, #changelog .release-model { color: var(--color-muted); }
+#changelog .release-model { font: var(--type-meta); white-space: nowrap; }
+#changelog h3 { margin: 28px 0 4px; font: var(--type-body); font-weight: 600; }
+#changelog dt a:hover { color: var(--color-accent); }
 #changelog p { margin: 0; color: var(--color-secondary); }
 #changelog dt { font-weight: 500; }
 @container (max-width: 570px) {
