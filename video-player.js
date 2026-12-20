@@ -109,12 +109,14 @@
     let frame, idle, pendingSeek, localFile
     // The local static server ignores Range. Buffer short clips and opted-in
     // demos on first use in local previews. Deployed URLs stream natively.
+    const source = video.currentSrc || video.src || Array.from(video.querySelectorAll('source'))
+      .find(item => !item.media || matchMedia(item.media).matches)?.src
     const useLocalFile = ['127.0.0.1','localhost','[::1]'].includes(location.hostname)
-      && new URL(video.src).origin === location.origin
+      && source && new URL(source).origin === location.origin
       && (duration() <= 15 || video.hasAttribute('data-buffer-local'))
     function prepare() {
       if (!useLocalFile) return
-      localFile ??= fetch(video.src).then(async response => {
+      localFile ??= fetch(source).then(async response => {
         if (!response.ok) return
         video.src = URL.createObjectURL(await response.blob())
       }).catch(() => { /* Keep the original source available. */ })
@@ -256,6 +258,12 @@
     document.addEventListener('visibilitychange', syncPlayback)
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && video.dataset.poster && !video.poster) video.poster = video.dataset.poster
+      // Warm the selected clip only once the player is on screen.
+      if (entry.isIntersecting && !useLocalFile && video.preload === 'none' &&
+          video.querySelector('source[media]') && !navigator.connection?.saveData &&
+          !/2g/.test(navigator.connection?.effectiveType)) {
+        video.preload = 'metadata'
+      }
       visible = entry.isIntersecting && (!playInView || entry.intersectionRatio >= .35)
       syncPlayback()
     }, {threshold: playInView ? [0, .35] : 0}).observe(player)

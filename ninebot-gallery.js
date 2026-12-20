@@ -153,7 +153,10 @@ function createBoardGallery(englishPage) {
       const mini = new Image()
       mini.alt = ''
       mini.loading = 'lazy'
-      mini.src = item.url
+      // Only the selected board and the zoom viewer need the full image.
+      const thumb = item.url.replace(/((?:^|\/)images\/reviewed\/(?:ai-insights|aesthetics|poster)-[\w-]+)\.(?:jpeg|webp)$/, '$1-192w.webp')
+      if (thumb !== item.url) mini.addEventListener('error', () => { mini.src = item.url }, {once:true})
+      mini.src = thumb
       button.append(mini)
       button.onclick = () => gallery.select(i)
       strip.append(button)

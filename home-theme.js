@@ -1,7 +1,7 @@
 (() => {
   // Match site-update.js before the deferred scripts render the Chinese hero.
   const language = new URLSearchParams(location.search).get('lang')
-  if (language === 'zh') {
+  if (language === 'zh' && matchMedia('(min-width: 821px) and (pointer: fine)').matches) {
     const preload = document.createElement('link')
     preload.rel = 'preload'
     preload.as = 'font'
