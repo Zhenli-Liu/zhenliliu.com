@@ -364,3 +364,70 @@ body:has(#hero :is(.strip .sign,.interactive .seed):hover) .pointer-halo{opacity
   .home-page .home-header .design-system-link { font-size: 0; gap: 0; padding-inline: 8px; }
   .home-page .home-header .design-system-link::after { font-size: 17px; }
 }
+
+/* Only the live dial uses the brand film layout. The intro has its own geometry. */
+#hero .dial-view {
+  --dial-size: min(36.25vw,68svh,960px,max(140px,100svh - 190px));
+  --dial-x: calc(50% - var(--dial-size) * 104 / 696);
+  --dial-y: calc(50svh - 64px);
+  --node-size: max(44px,var(--dial-size) * 78 / 696);
+}
+#hero .dial-view:lang(zh) { --dial-x: calc(50% - var(--dial-size) * 48 / 696); }
+#hero .dial-view .orbit {
+  top:var(--dial-y);
+  left:var(--dial-x);
+  width:var(--dial-size);
+}
+#hero .dial-view .seed { width:var(--node-size); height:var(--node-size); }
+#hero .dial-view .mark { width:18%; }
+#hero .dial-view .seed[aria-pressed="true"] svg,
+#hero .dial-view .seed[aria-pressed="true"]::before { transform:scale(1.15); }
+#hero .dial-view .signature {
+  left:calc(var(--dial-x) + var(--seed-radius) + var(--node-size) * .575 + var(--dial-gap));
+  right:3%;
+  top:var(--dial-y);
+  width:auto;
+  transform:translateY(-50%);
+  text-align:left;
+  font:480 max(18px,var(--dial-size) * 50 / 696)/1.16 var(--font-brand);
+  letter-spacing:-.04em;
+}
+#hero .dial-view .signature:lang(zh) { font-weight:425; letter-spacing:-.008em; }
+@media(max-width:820px) and (min-height:501px), (max-width:559px) {
+  #hero .dial-view, #hero .dial-view:lang(zh) {
+    --dial-x:50%;
+    --dial-size:min(78vw,44svh,max(130px,100svh - 286px));
+  }
+  #hero .dial-view .signature {
+    left:5%;
+    right:5%;
+    top:calc(var(--dial-y) + var(--seed-radius) + var(--node-size) / 2 + var(--dial-gap));
+    transform:none;
+    text-align:center;
+    font-size:clamp(20px,5.6vw,30px);
+  }
+}
+
+/* Both lines share one stable hit area, including untyped characters. */
+.home-page #hero button.statement {
+  appearance:none;
+  background:transparent;
+  color:inherit;
+  align-self:flex-start;
+  width:max-content;
+  max-width:100%;
+}
+.home-page #hero button.statement[data-slogan]{width:100%}
+.home-page .dial-hint {
+  position:fixed;
+  inset:0 auto auto 0;
+  z-index:5;
+  pointer-events:none;
+  padding:4px 12px;
+  border:1px solid #fff;
+  border-radius:999px;
+  white-space:nowrap;
+  font:500 13px/1.4 var(--font-brand);
+  color:var(--color-surface);
+  background:var(--color-ink);
+}

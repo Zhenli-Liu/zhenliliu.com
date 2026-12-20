@@ -1,6 +1,7 @@
 (()=>{
 const hero=document.querySelector('#hero')
 const lab=window.silkPreview
+const sound=lab ? null : window.homeSound
 const works=document.querySelector('#works')
 const $=selector=>hero.querySelector(selector)
 let zh, stopIntro=()=>{}, disposeIdentity=()=>{}
@@ -156,6 +157,7 @@ function animateIdentity(){
  }
  const hub=layer.querySelector('.orbit')
  const silkIntro=document.body.dataset.variant==='silk'
+ const stopSound=silkIntro && sound?.intro()
  const shift=silkIntro?1100:0
  if(silkIntro){
   for(const part of hub.querySelectorAll(':scope > .drawing, :scope > .silk-light')){
@@ -200,6 +202,7 @@ function animateIdentity(){
  const deadline=Math.max(...actors.map(actor=>actor.effect.getComputedTiming().endTime))
  const fallback=lab ? null : setTimeout(finish,deadline+250)
  function finish(){
+  if(stopSound)stopSound()
   clearTimeout(fallback)
   events.forEach(e=>window.removeEventListener(e,finish,true))
   actors.forEach(a=>a.cancel())
@@ -403,6 +406,46 @@ function mountHalo(trigger,role,listen,signal,moving){
   return refresh
 }
 
+function wireDialEntry(button,listen,enter){
+ const hint=document.createElement('div')
+ hint.className='dial-hint'
+ hint.hidden=true
+ hint.ariaHidden='true'
+ hint.textContent=t('Click to explore the dial','点击进入圆盘交互')
+ hero.append(hint)
+ const title=[...button.children].map(line=>line.textContent).join(' ')
+ button.setAttribute('aria-label',title+' · '+t('Explore the dial','进入圆盘交互'))
+ const hide=()=>{hint.hidden=true}
+ function position(x,y){
+  if(button.inert || hero.querySelector('.origin'))return
+  hint.hidden=false
+  const gap=12,edge=8
+  const w=hint.offsetWidth,h=hint.offsetHeight
+  const left=Math.max(edge,x+gap+w<=innerWidth-edge ? x+gap : x-gap-w)
+  const top=Math.max(edge,y+gap+h<=innerHeight-edge ? y+gap : y-gap-h)
+  hint.style.transform=`translate3d(${left}px,${top}px,0)`
+ }
+ function hover(e){
+  if(e.pointerType==='mouse')position(e.clientX,e.clientY)
+ }
+ listen(button,'pointerenter',hover)
+ listen(button,'pointermove',hover)
+ listen(button,'pointerleave',hide)
+ listen(button,'pointercancel',hide)
+ listen(button,'focus',()=>{
+  if(!button.matches(':focus-visible'))return
+  const box=button.getBoundingClientRect()
+  position(box.left-12,box.bottom-12)
+ })
+ listen(button,'blur',hide)
+ listen(window,'scroll',hide)
+ listen(window,'blur',hide)
+ listen(window,'resize',hide)
+ listen(document,'keydown',e=>{if(e.key==='Escape')hide()})
+ listen(button,'click',e=>{hide();enter(e)})
+ return hide
+}
+
 function wireIdentity(reset){
  const ctl=new AbortController()
  const listen=(target,event,fn)=>target.addEventListener(event,fn,{signal:ctl.signal})
@@ -416,6 +459,8 @@ function wireIdentity(reset){
  title.replaceChildren(trigger)
 
  const strip=$('.strip'), statement=$('.statement'), detail=$('.detail')
+ let fromHeadline=false,restoreFocus=false
+ const hideHint=silk && !lab ? wireDialEntry(statement,listen,open) : ()=>{}
  let refreshHalo=()=>{}
  let layer,hub,mark,leaveTimer,opening=false,animations=[],angle=0
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -467,11 +512,16 @@ function wireIdentity(reset){
   layer=null
   opening=false
   strip.inert=false
+  statement.inert=false
+  if(restoreFocus)statement.focus({preventScroll:true})
+  restoreFocus=false
+  fromHeadline=false
   trigger.setAttribute('aria-expanded','false')
  }
  function close(){
   clearTimeout(leaveTimer);leaveTimer=null
   if(!opening)return
+  sound?.close()
   opening=false
   layer.style.setProperty('--identity-turn','0deg')
   layer.resetSelection()
@@ -499,6 +549,11 @@ function wireIdentity(reset){
   clearTimeout(leaveTimer);leaveTimer=null
   if(opening)return
   stopIntro()
+  hideHint()
+  restoreFocus=false
+  fromHeadline=e?.currentTarget===statement
+  statement.inert=true
+  sound?.open()
   refreshHalo()
   opening=true
   trigger.setAttribute('aria-expanded','true')
@@ -512,6 +567,7 @@ function wireIdentity(reset){
   angle=0
   layer=createOrbit()
   layer.classList.add('interactive')
+  if(silk && !lab)layer.classList.add('dial-view')
   hub=layer.querySelector('.orbit')
   mark=hub.querySelector('.mark')
   const label=layer.querySelector('.signature')
@@ -535,12 +591,34 @@ function wireIdentity(reset){
    showPrinciple(-1)
   }
   layer.resetSelection=resetSelection
+  layer.addEventListener('transitionend',event=>{
+   if(event.target===layer && event.propertyName==='--identity-turn' && opening && selected>=0){
+    sound?.note(selected,true)
+   }
+  })
   const duration=reduced.matches?1:(lab?.duration ?? 960)
   function tween(el,keys){
    animations.push(el.animate(keys,{duration,fill:'both',easing:'cubic-bezier(.45,0,.18,1)'}))
   }
   tween(hub,[{opacity:0,scale:'.28',rotate:'-60deg'},{opacity:1,scale:'1',rotate:'0deg'}])
-  if(silk){
+  if(silk && !lab){
+   // Match the film's 696px dial, 64px wordmark, 50px principle and 64px gutters.
+   const word=trigger.getBoundingClientRect()
+   const type=getComputedStyle(label)
+   const stacked=type.textAlign==='center'
+   const gap=Math.max(18,r.width*64/696)
+   layer.style.setProperty('--dial-gap',gap+'px')
+   const size=parseFloat(type.fontSize)*64/50
+   const scale=size/parseFloat(getComputedStyle(trigger).fontSize)
+   const x=stacked?cx:cx-radius-gap
+   const y=stacked?2*cy-label.getBoundingClientRect().top-size/2:cy
+   // Animate the live byline without changing the height of the resting header.
+   tween(title,[
+    {transformOrigin:'left center',transform:'translate(0,0) scale(1) translateX(0%)'},
+    {transformOrigin:'left center',fontWeight:510,letterSpacing:'-.046em',
+     transform:`translate(${x-word.left}px,${y-word.top-word.height/2}px) scale(${scale}) translateX(${stacked?-50:-100}%)`}
+   ])
+  }else if(silk){
    const word=trigger.getBoundingClientRect()
    const mobile=matchMedia('(max-width:820px)').matches
    const left=2*cx-label.getBoundingClientRect().left-word.width
@@ -563,10 +641,18 @@ function wireIdentity(reset){
    const degrees=i*72-234
    node.style.setProperty('--seed-angle',degrees+'deg')
    node.setAttribute('aria-pressed','false')
-   node.onpointerenter=e=>{if(selected<0&&e.pointerType==='mouse')showPrinciple(i)}
-   node.onfocus=()=>{if(selected<0)showPrinciple(i)}
+   function preview(){
+    if(selected>=0 || !opening)return
+    showPrinciple(i)
+    if(animations[0]?.playState!=='running')sound?.note(i)
+   }
+   node.onpointerenter=e=>{if(e.pointerType==='mouse')preview()}
+   node.onfocus=()=>{if(node.matches(':focus-visible'))preview()}
    node.onpointerleave=node.onblur=()=>showPrinciple(selected)
    node.onclick=()=>{
+    if(!opening)return
+    if(selected===i || reduced.matches)sound?.note(i,true)
+    else sound?.turn()
     selected=i
     rotation=portfolioOrbit.turnToRight(degrees,rotation)
     layer.style.setProperty('--identity-turn',rotation+'deg')
@@ -580,6 +666,7 @@ function wireIdentity(reset){
    tween(button,[{opacity:1},{opacity:0,offset:.11},{opacity:0}])
   })
   if(e?.pointerType==='mouse')track(e)
+  if(fromHeadline && !e.detail)orbitButtons[0].focus({preventScroll:true})
  }
  if(silk){
   const row=trigger.closest('.byline')
@@ -615,16 +702,23 @@ function wireIdentity(reset){
   const x=e.clientX,y=e.clientY
   const u=Math.max(0,Math.min(1,(x-a.right)/(b.left+b.width*.5-a.right)))
   const within=(x>=b.left-44&&x<=b.right+44&&y>=b.top-44&&y<=b.bottom+44)||x>=a.left-16 && x<=b.right+42 && y>=Math.min(a.top,b.top)-22 && y<=a.bottom+28+u*(b.bottom+50-a.bottom)
-  if(within||layer.contains(e.target)||(silk&&x>=a.left-20&&x<=b.right+44&&y>=b.top-40&&y<=b.bottom+80)){clearTimeout(leaveTimer);leaveTimer=null}
+  if(fromHeadline||within||layer.contains(e.target)||(silk&&x>=a.left-20&&x<=b.right+44&&y>=b.top-40&&y<=b.bottom+80)){clearTimeout(leaveTimer);leaveTimer=null}
   else if(!leaveTimer)leaveTimer=setTimeout(close,160)
  })
  listen(hero,'pointerleave',e=>{if(e.pointerType==='mouse')close()})
  listen(document,'pointerdown',e=>{if(opening&&!trigger.contains(e.target)&&!layer.contains(e.target))close()})
- listen(document,'keydown',e=>{if(opening&&e.key==='Escape'){close();trigger.focus({preventScroll:true})}})
+ listen(document,'keydown',e=>{
+  if(opening&&e.key==='Escape'){
+   const headline=fromHeadline
+   restoreFocus=headline
+   close()
+   if(!headline)trigger.focus({preventScroll:true})
+  }
+ })
  listen(document,'focusin',e=>{if(opening&&e.target!==trigger&&!layer.contains(e.target))close()})
  listen(window,'resize',clean)
  listen(window,'scroll',close)
- return ()=>{ctl.abort();clean()}
+ return ()=>{ctl.abort();restoreFocus=false;clean()}
 }
 function updateHeroLinks(){
  const links=$('.foot')
@@ -653,7 +747,11 @@ function render(first=false){
  zh=document.documentElement.lang.startsWith('zh')
  hero.ariaLabel=t('Introduction','个人介绍')
  const intro=`<h1>Zhenli.</h1><p class="role">${t('Designerly Researcher','设计研究者')}</p>`
- const statement=`<div class="statement"><span>${t('Thinking in systems,','以系统思考')}</span><span>${t('Speaking through Design.','以设计表达')}</span></div>`
+ const headline=t('Thinking in systems,','以系统思考')
+ const second=t('Speaking through Design.','以设计表达')
+ const lines=`<span>${headline}</span><span>${second}</span>`
+ const statement=!lab && document.body.dataset.variant==='silk'
+  ? `<button type="button" class="statement">${lines}</button>` : `<div class="statement">${lines}</div>`
  const detail='<div class="detail" aria-live="polite"></div>'
  hero.innerHTML=`<div class="editor"><div class="byline"><div class="identity-copy">${intro}</div></div>${statement}<div class="strip">${row()}</div>${detail}</div><div class="foot"><a href="#works">${t('Selected Works','精选作品')} ↓</a><a href="design-system.html?lang=${zh?'zh':'en'}#principles">${t('Design Principles','设计原则')} ↗</a></div>`
 
@@ -680,11 +778,16 @@ function render(first=false){
   }
  }
  buttons.forEach((b,i)=>{
-  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&(pinned<0||document.body.dataset.variant==='silk'))show(i)}
+  b.onpointerenter=e=>{
+   if(e.pointerType==='mouse'&&(pinned<0||document.body.dataset.variant==='silk')){
+    show(i)
+    sound?.note(i)
+   }
+  }
   b.onpointerleave=()=>show(pinned)
-  b.onfocus=()=>{if(b.matches(':focus-visible'))show(i)}
+  b.onfocus=()=>{if(b.matches(':focus-visible')){show(i);sound?.note(i)}}
   b.onblur=()=>show(pinned)
-  b.onclick=()=>{pinned=pinned===i?-1:i;show(pinned)}
+  b.onclick=()=>{pinned=pinned===i?-1:i;show(pinned);sound?.note(i,true)}
  })
  hero.onclick=e=>{if(!e.target.closest('button')){pinned=-1;show(-1)}}
  hero.onkeydown=e=>{if(e.key==='Escape'){pinned=-1;show(-1)}}
