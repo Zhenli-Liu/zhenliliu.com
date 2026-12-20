@@ -154,6 +154,10 @@
   }
 
   const move = direction => show(current + (direction > 0 && !single(current) ? 2 : direction), true)
+  function refresh() {
+    if (request) show(current)
+    else progress(current)
+  }
   function translate() {
     seek.setAttribute('aria-label', text('Reading progress', '阅读进度'))
     control('progress').title = text('Show or hide the page ruler', '展开或收起翻页刻度条')
@@ -165,7 +169,7 @@
       control(key).setAttribute('aria-label', name)
     }
     dialog.setAttribute('aria-label', text('Enlarged pages', '放大阅读'))
-    show(current)
+    refresh()
   }
   for (const button of covers) button.onclick = () => {
     edition = button.dataset.cover
@@ -246,9 +250,18 @@
   }).observe(tools)
   narrow.addEventListener('change', () => {
     stops = readingStops()
-    show(current)
+    refresh()
   })
   translate()
   tools.hidden = false
   book.querySelector('.ae-editions').hidden = false
+
+  // Keep the controls and page space stable. A direct article jump may already
+  // have started a different spread before the book approaches the viewport.
+  const nearby = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    nearby.disconnect()
+    if (!request) show(current)
+  }, {rootMargin: '200px 0px'})
+  nearby.observe(pages)
 })()
