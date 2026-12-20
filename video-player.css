@@ -35,7 +35,7 @@
   box-shadow: 0 4px 20px #15152312, inset 0 0 0 1px #ffffff66;
   transition: opacity 200ms ease, translate 200ms var(--ease-out);
 }
-.film-idle .film-bar:not(:has(:focus-visible)) { opacity: 0; translate: 0 4px; pointer-events: none; }
+.film-idle .film-bar:not(:has(:focus-visible, .film-level:not([hidden]))) { opacity: 0; translate: 0 4px; pointer-events: none; }
 .film-bar button {
   display: grid;
   place-items: center;
@@ -95,6 +95,58 @@
 }
 .film-time { font: 500 13px/1 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .film-time span + span { color: #696970; }
+.film-volume { position: relative; }
+.film-volume .film-sound { transition-property: background-color, color; }
+/* The speaker SVG is replaced on volume changes. Keep the button as the pointer target. */
+.film-volume .film-sound svg { pointer-events: none; }
+.film-level:not([hidden]) {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 46px;
+  padding: 14px 0 10px;
+  margin-bottom: 10px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 4px 20px #1515231a, inset 0 0 0 1px #1515230a;
+  font: 500 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+/* Bridge the visual gap so the pointer can reach the slider. */
+.film-level::after { content: ""; position: absolute; inset: 100% 0 -10px; }
+.film-level input {
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 40px;
+  height: clamp(60px, min(28cqw, 50cqw - 60px), 108px);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(to top, var(--color-accent) var(--level), #ceced4 var(--level))
+              center / 4px calc(100% - 14px) no-repeat;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.film-level input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.film-level input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
 @container (max-width: 480px) {
   .film-bar { width: calc(100% - 24px); padding: 3px; gap: 0; bottom: 10px; }
   .film-bar button { width: 36px; height: 36px; }

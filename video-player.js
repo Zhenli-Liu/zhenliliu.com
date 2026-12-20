@@ -16,6 +16,79 @@
     button.title = title
     button.setAttribute('aria-label', title)
   }
+  // Some devices reserve volume adjustment for their hardware buttons.
+  function supportsVolumeControl() {
+    const probe = new Audio()
+    try { probe.volume = 0.5 } catch { return false }
+    return probe.volume === 0.5
+  }
+  const adjustableVolume = supportsVolumeControl()
+  function setupSound(video, sound) {
+    let lastVolume = video.volume || 1
+    function toggleMute() {
+      if (!video.volume) {
+        video.volume = lastVolume
+        video.muted = false
+      } else video.muted = !video.muted
+    }
+    sound.onclick = toggleMute
+    if (!adjustableVolume) return
+
+    const group = document.createElement('div')
+    group.className = 'film-volume'
+    group.innerHTML = `
+      <div class="film-level" hidden>
+        <span aria-hidden="true"></span>
+        <input type="range" min="0" max="100" step="1" aria-orientation="vertical">
+      </div>`
+    const panel = group.firstElementChild
+    const slider = panel.querySelector('input')
+    const value = panel.querySelector('span')
+    sound.replaceWith(group)
+    group.prepend(sound)
+
+    let openOnTap = false
+    group.onpointerenter = event => {
+      if (event.pointerType === 'mouse') panel.hidden = false
+    }
+    group.onpointerleave = event => {
+      if (event.pointerType === 'mouse' && !group.querySelector(':focus-visible, input:active')) panel.hidden = true
+    }
+    sound.onfocus = () => {
+      if (sound.matches(':focus-visible')) panel.hidden = false
+    }
+    group.addEventListener('focusout', event => {
+      if (!group.contains(event.relatedTarget)) panel.hidden = true
+    })
+    group.onkeydown = event => {
+      if (event.key === 'Escape') {
+        sound.focus({preventScroll: true})
+        panel.hidden = true
+      }
+    }
+    sound.onpointerdown = event => { openOnTap = event.pointerType !== 'mouse' && panel.hidden }
+    sound.onclick = event => {
+      if (openOnTap && event.detail) {
+        sound.focus({preventScroll: true})
+        panel.hidden = false
+      } else toggleMute()
+      openOnTap = false
+    }
+    slider.oninput = () => {
+      video.volume = slider.valueAsNumber / 100
+      video.muted = video.volume === 0
+      sync()
+    }
+    function sync() {
+      if (video.volume) lastVolume = video.volume
+      slider.value = video.muted ? 0 : Math.round(video.volume * 100)
+      value.textContent = slider.value + '%'
+      slider.setAttribute('aria-label', text('Volume', '音量'))
+      slider.setAttribute('aria-valuetext', value.textContent)
+      slider.style.setProperty('--level', value.textContent)
+    }
+    return sync
+  }
   function enhance(player) {
     const video = player.querySelector('video')
     const bar = document.createElement('div')
@@ -69,6 +142,7 @@
       label(play, video.ended ? 'replay' : video.paused ? 'play' : 'pause',
         video.ended ? text('Replay','重播') : video.paused ? text('Play','播放') : text('Pause','暂停'))
       label(sound, silent ? 'muted' : 'audio', silent ? text('Unmute','取消静音') : text('Mute','静音'))
+      syncVolume?.()
       label(full, expanded ? 'contract' : 'expand', expanded ? text('Exit full screen','退出全屏') : text('Full screen','全屏'))
       seek.setAttribute('aria-label', text('Video position','播放进度'))
       player.classList.toggle('film-ended',video.ended)
@@ -99,10 +173,7 @@
       if (player.classList.contains('film-idle') && matchMedia('(hover:none)').matches) reveal()
       else toggle()
     }
-    sound.onclick = () => {
-      if (video.volume === 0) { video.volume = 1; video.muted = false }
-      else video.muted = !video.muted
-    }
+    const syncVolume = setupSound(video, sound)
     full.hidden = !(document.fullscreenEnabled || video.webkitEnterFullscreen)
     full.onclick = async () => {
       if (document.fullscreenElement === player) return document.exitFullscreen()

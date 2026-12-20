@@ -97,7 +97,7 @@ const portfolioSearchIndex = [
   ["docs", "design-system#method-card", "Method Card", "方法卡片", "Method Card research method AI prompt materials copy 研究方法 方法卡片 材料 提示词 复制", ""],
   ["docs", "design-system#copy-panel", "Tabbed Copy Panel", "分栏复制面板", "Tabbed Copy Panel tabs diff copy prompt 分栏复制面板 标签切换 对照 差异 提示词", ""],
   ["docs", "design-system#gallery", "Gallery", "极简画廊", "Gallery images thumbnails lightbox zoom 极简画廊 图集 图片 缩略图 全屏 放大", ""],
-  ["docs", "design-system#video-player", "Video Player", "视频播放器", "播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 mp4 video player timeline seek playback controls media", ""],
+  ["docs", "design-system#video-player", "Video Player", "视频播放器", "播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 音量调节 悬浮式滑杆 扬声器 mp4 video player timeline seek playback controls volume slider mute speaker media", ""],
   ["docs", "design-system#footer", "Footer", "页脚", "", ""],
   ["docs", "design-system#changelog", "Changelog", "更新记录", "", ""],
   ["docs", "design-system#case-page-layout", "Case study layout", "案例页布局", "Tate Date", ""],
