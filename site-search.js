@@ -247,10 +247,10 @@
     dialog.style.setProperty('--available', (viewport?.height || innerHeight) + 'px')
     dialog.style.setProperty('--offset', (viewport?.offsetTop || 0) + 'px')
   }
-  function open(tokensOnly = false) {
+  function open() {
     if (dialog.open || document.querySelector('dialog[open]')) return
     document.querySelector('.menu-button[aria-expanded=true]')?.click()
-    tokenMode = tokensOnly
+    tokenMode = false
     input.value = ''
     dialog.setAttribute('aria-label', t('Portfolio search','全站搜索'))
     list.setAttribute('aria-label',t('Search results','搜索结果'))
@@ -301,7 +301,6 @@
   })
   trigger.setAttribute('aria-label', t('Search portfolio','搜索全站'))
   trigger.onclick = () => open()
-  document.querySelector('#example-search')?.addEventListener('click', () => open(true))
 
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1))

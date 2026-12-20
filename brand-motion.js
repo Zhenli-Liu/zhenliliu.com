@@ -1,5 +1,5 @@
 (()=>{
- const en=new URLSearchParams(location.search).get('lang')==='en'
+ const en=new URLSearchParams(location.search).get('lang')!=='zh'
  document.documentElement.lang=en?'en':'zh-CN'
  const $=q=>document.querySelector(q)
  const play=$('#play'),seek=$('#seek'),form=$('form')

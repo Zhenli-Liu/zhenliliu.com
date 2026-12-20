@@ -40,7 +40,7 @@ projects = {
     'segway': ('Segway-Ninebot', '九号 赛格威 出行 mobility design research 设计研究 AI workshop 工作坊'),
     'volvo': ('Volvo Cars', '沃尔沃 汽车 出行 mobility HMI user research 用户研究 UX 设计研究 design research'),
     'iasdr': ('IASDR', 'HMI 车机 汽车 出行 mobility paper 论文 academic design research 设计研究'),
-    'portfolio-journal': ('Design journal', 'AI 人机协作 设计手记 个人网站 作品集 升级 改版 方法论 品牌 human AI collaboration portfolio redesign website branding'),
+    'portfolio-journal': ('Design journal', '个人档案 设计系统 双语 personal design system AI 人机协作 设计手记 个人网站 作品集 升级 改版 方法论 品牌 human AI collaboration portfolio redesign website branding'),
     'aeffect': ('ÆFFECT', 'aeffect 书籍 出版 平面设计 editorial publishing print book graphic design CSM'),
     'tate': ('Tate Date', '泰特 美术馆 艺术 art museum culture dating Hinge UX service design 服务设计 用户研究 user research'),
     'isdin': ('ISDIN', '怡思丁 防晒 网球 可持续 sunscreen sustainability tennis service design 服务设计'),
@@ -48,14 +48,12 @@ projects = {
     'bosch': ('Bosch', '博世 工人 数字化 职业发展 user research 用户研究 UX design research 设计研究'),
 }
 chapter_tags = {
-    'portfolio-journal#architecture': '设计系统架构 设计基础 组件 页面布局 章节导航 项目卡片 AI 人机协作 从零开始 design system architecture foundations components page patterns co-design',
-    'portfolio-journal#pilot': '实验 模板 案例 设计系统 四个项目 Figma 问题定义 templates case studies',
-    'portfolio-journal#directions': '首页 原型 homepage prototypes',
-    'portfolio-journal#motion': 'Silk orbit 圆盘 动效 设计原则 品牌 符号 branding',
-    'portfolio-journal#type-check': 'typography 双语 字号 排版 缓存',
-    'portfolio-journal#shared-rules': '设计系统 栅格 design system grid Tate Date',
-    'portfolio-journal#tokens': 'design tokens spacing 间距 设计变量 Tate Date',
-    'portfolio-journal#documentation': 'documentation typography 规范 字体 文档 design system',
+    'portfolio-journal#architecture': '个人档案 个人品牌 设计哲学 改版 三个目标 个人识别 长期生长 人机协作 design philosophy archive goals personal identity redesign',
+    'portfolio-journal#pilot': '从零到一 旧版个人网站 zhenliliu.com 设计系统架构 设计基础 组件 页面布局 章节导航 AI 人机协作 foundations components page patterns co-design 项目卡片 字标 句点 full stop 品牌识别 Tate Date portfolio wordmark project cards design system',
+    'portfolio-journal#directions': '首页取舍 四版 原型 圆盘 设计宣言 动效 时间轴 homepage prototypes dial statement timing',
+    'portfolio-journal#motion': '五个符号 设计哲学 设计原则 声音 音效 音符 横排 圆盘 动效 品牌 克制 系统 思考 共情 意图 sound design notes five symbols dial design philosophy Silk orbit branding',
+    'portfolio-journal#type-check': '手机阅读 共情 读者 换行 断行 设计研究体系 九号 字号 排版 人机协作 mobile reading empathy typography line breaks Segway',
+    'portfolio-journal#documentation': '品牌组合 字标 身份说明 设计研究者 设计宣言 新旧首页 改版 品牌排版 Brand lockup Zhenli wordmark Designerly Researcher homepage redesign typography',
     'portfolio-journal#identity': 'brand identity branding 标识 品牌设计 品牌理念 光晕 brand concept Quiet Radicalism',
     'segway#starting-point': 'interviews 用户访谈 审美偏好',
     'segway#beyond': 'workshop 工作坊 共创 co-creation',
@@ -63,7 +61,10 @@ chapter_tags = {
     'segway#ai-platform': 'AI 人工智能 访谈 interviews service design 服务设计',
     'volvo#chapter-3': 'HMI usability testing 可用性测试 XC70 AR-HUD EX30',
     'volvo#chapter-4': 'prototype 原型',
-    'iasdr#chapter-2': 'HMI 用户研究 user research',
+    'iasdr#chapter-1': 'HMI 用户研究 访谈 设计评审 user research interviews',
+    'iasdr#chapter-2': '三钻框架 设计决策 方案验证 效果评估 Discover Define Deliver',
+    'iasdr#chapter-3': 'Power BI 数据可视化 中控屏 空调 data visualisation',
+    'iasdr#chapter-4': 'IASDR 2025 论文 DRS paper 10.21606/iasdr.2025.587',
     'tate#chapter-1': 'interviews 用户访谈 用户研究 user research',
     'tate#chapter-3': 'interaction 交互 参观路线 visitor journey',
     'bosch#chapter-3': 'testing 测试',
@@ -98,9 +99,12 @@ for org, en, zh, tags in [
     ('tongji', 'Tongji University', '同济大学', 'industrial design 工业设计'),
 ]:
     add('experience', 'about#experience-' + org, en, zh, tags)
+interest_tags = {
+    'why-we-design': 'Medium essay writing 文章 随笔 人工智能',
+    'ascii-art': 'animal animation video 动物 春节 视频 动画',
+}
 for key, caption in re.findall(r'<figure id="([^"]+)"[^>]*>.*?<h2 ([^>]+)>', page('interest'), re.S):
-    tags = 'animal animation video 动物 春节 视频 动画' if key == 'ascii-art' else ''
-    add('interest', 'interest#' + key, *labels(caption), tags)
+    add('interest', 'interest#' + key, *labels(caption), interest_tags.get(key, ''))
 
 docs = page('design-system')
 sidebar = re.search(r'<aside class="docs-sidebar">.*?</aside>', docs, re.S)[0]
@@ -111,12 +115,14 @@ for key, en, zh in re.findall(r'<a href="#([^"]+)"><span data-en="([^"]+)">([^<]
     if key.startswith('brand-') and key != 'brand-motion':
         tags = tags.replace('Halo Silk ', '')
     if key == 'brand-mark':
-        tags += ' logo 标志'
+        tags += ' logo 标志 字标 句点 wordmark full stop'
     if key != 'overview':
         add('docs', 'design-system#' + key, en, zh, tags)
 for key, en, zh, tags in [
     ('case-page-layout', 'Case study layout', '案例页布局', 'Tate Date'),
     ('halo-playground', 'Halo playground', '光环实验区', 'motion animation silk 动效 动画'),
+    ('gallery-motion', 'The homepage gallery', '首页画廊', 'motion 动效 scroll zoom hover 入场 悬停 放大'),
+    ('motion-guidance', 'Reduced motion', '减少动态效果', '动画 accessibility 动效'),
     ('accordion-motion', 'Accordion transitions', '折叠面板动效', 'motion'),
     ('header-motion', 'Header transitions', '导航栏过渡', 'motion 动效'),
 ]:

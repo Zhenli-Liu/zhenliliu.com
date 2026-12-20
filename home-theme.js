@@ -1,9 +1,6 @@
 (() => {
   // Match site-update.js before the deferred scripts render the Chinese hero.
-  let language = new URLSearchParams(location.search).get('lang')
-  if (!language) {
-    try { language = localStorage.getItem('segway-language') } catch {}
-  }
+  const language = new URLSearchParams(location.search).get('lang')
   if (language === 'zh') {
     const preload = document.createElement('link')
     preload.rel = 'preload'

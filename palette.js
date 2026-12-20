@@ -1,7 +1,6 @@
 function setupPalette(panel, en, renderToken) {
   const page = document.getElementById('colors')
   const frame = page.querySelector('.palette-header iframe')
-  frame.src = 'palette-header.html?lang=' + (en ? 'en' : 'zh')
   const minus = page.querySelector('.palette-strip svg')
   page.querySelector('.inverse-sign').prepend(minus.cloneNode(true))
   const lists = [...page.querySelectorAll('.color-list')]
@@ -83,7 +82,11 @@ function setupPalette(panel, en, renderToken) {
       active = on
       current = undefined
       panel.classList.remove('palette-quiet')
-      if (on) requestAnimationFrame(update)
+      if (on) requestAnimationFrame(() => {
+        if (!active) return
+        if (!frame.hasAttribute('src')) frame.src = 'palette-header.html?lang=' + (en ? 'en' : 'zh')
+        update()
+      })
     },
     select(button) {
       const list = button.closest('.color-list')

@@ -11,7 +11,7 @@ PUBLIC = (
     '*.html', '*.css', '*.js', 'patterns/case-study-layout.json',
     'assets/*.ttf', 'assets/*.svg', 'assets/*.png', 'assets/*.webp',
     'assets/*.gif', 'assets/*OFL.txt', 'assets/figma/*',
-    'assets/portfolio-journal/*', 'assets/video/*.mp4', 'assets/video/*.png',
+    'assets/aeffect/*.webp', 'assets/portfolio-journal/*', 'assets/video/*.mp4', 'assets/video/*.png',
     'assets/ninebot/practices.html', 'assets/ninebot/reader.css',
     'assets/ninebot/ninebot-theme.css', 'assets/ninebot/dclogo.svg',
     'assets/ninebot/fonts/*.woff', 'assets/ninebot/images/covers/*.webp',

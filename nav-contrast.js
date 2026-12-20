@@ -1,7 +1,7 @@
 // 12×12 luminance samples of the homepage covers. Used during local file previews as well.
 const coverLuminance = {
   "a31c5.png": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc9a97cccccccc9aa9cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-  "7166d.png": "dddddddddddddaaacdddddddddddda9dddddddddd66edddeceede54eeeb7026bdb6b610000006ed2000000001de2111000000be2000001100ada100000000cde200000004edc0000",
+  "volvo-journey.webp": "bbbbbbbaaa99bbbbbba66aaacccbb622abaaccccc824bbbaccccc6039bbbccccc931abbbccccb3144bbb8ccccb7b37cb0158ccccb99200008cccb40000004ccc800000003cccb000",
   "dac51.webp": "22222222222222222332222222222222222211321221231113b82aa27c3115ba5bc5ac51116314413611111111111111113444445311001111111100000000000000000000000000",
   "6d4cf.webp": "23222551222223232451222225443452222233223472222233233551222223235951222223234b82222233233a932222332338a52222332335a82222332434732222342433222222",
   "e3462.webp": "a9ed8777bedd89d98457bddd89e9755734ed9a51556744ed795037667add69906bb77bddcc807eeb9bdddea4aedc56ddddcdc9cdbbddddbacd9bbbddddbacedcbbddddb8cdddbbdd",
@@ -83,7 +83,7 @@ const coverLuminance = {
       if (header.contains(element)) continue
       const photo = element instanceof HTMLImageElement ? photoLayer(element, x, y) : null
       let [value, alpha] = photo || colorLayer(getComputedStyle(element).backgroundColor)
-      if (photo && element.closest('#featured-gallery, #additional-gallery')) {
+      if (photo && element.closest('#featured-gallery, #additional-gallery') && !element.closest('[data-cover="light"]')) {
         const box = element.getBoundingClientRect()
         const progress = (y - box.top) / box.height
         value *= progress < .26 ? .09 + progress * 1.2 : progress < .61 ? .4 + (progress - .26) / .35 * .6 : 1 - (progress - .61) / .39 * .53

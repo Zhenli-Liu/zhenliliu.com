@@ -16,7 +16,7 @@ function setupSpacing(panel, english) {
   const prior = job(t('用户体验研究员','UX Researcher'),t('Volvo Cars 亚太中心','Volvo Cars, APAC'))
   const logos = names => '<div class="space-logos">'+names.map(name =>
     '<img src="assets/footer-'+name+'.png" alt="">').join('')+'</div>'
-  const projects = '<div class="space-projects"><img src="assets/figma/a31c5.png" alt=""><img src="assets/figma/7166d.png" alt=""></div>'
+  const projects = '<div class="space-projects"><img src="assets/segway-ascii.webp" alt=""><img src="assets/volvo-journey.webp" alt=""></div>'
   const footer = '<div class="space-footer">'+t('联系','Contact')+'</div>'
   const examples = {
     brand: '<div class="type-wordmark">Zhenli.</div>'+gap('space-1')+'<div class="type-role">'+brand+'</div>',

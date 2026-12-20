@@ -15,8 +15,10 @@
 #brand-concept .b-line{align-items:baseline}
 #brand-concept .b-line>span{color:var(--color-secondary)}
 #brand-concept .b-line strong{font:500 clamp(20px,3.25cqw,48px)/1.16 var(--font-brand);letter-spacing:-.045em}
-.b-sequence{display:block;margin-top:24px}
-.b-sequence img{display:block;width:100%;height:auto}
+/* Keep the controls outside the artwork, including on narrow screens. */
+.b-sequence.film-player:not(:fullscreen){margin-top:24px;background-color:white}
+.b-sequence.film-player:not(:fullscreen) .film-bar{position:relative;inset:auto;margin:12px auto 0}
+.b-sequence.film-player.film-ended video{opacity:1}
 @container (max-width:630px){
  .b-story{display:flex;flex-direction:column;margin:28px 0 44px}
  #brand-concept .b-line{flex-direction:column;gap:8px}

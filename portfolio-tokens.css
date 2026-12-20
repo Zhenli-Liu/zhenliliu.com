@@ -181,8 +181,6 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 /* Lead with two research tracks and keep the rest of the directory compact. */
 .site-page.home-page main { max-width: var(--project-max); }
 @media screen and (min-width: 1600px) {
-  .about-page .bio-text,
-  .about-page .experience .detail > :is(p, ul),
   .interest-page .interest-entry figcaption p {
     max-inline-size: var(--layout-reading);
   }
@@ -400,9 +398,101 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
   color: white;
 }
 .home-page :is(.featured-project,.additional-works) .project-caption h3 {
-  font: 500 clamp(17px,1.65vw,26px)/1.16 var(--font-brand);
+  font: var(--type-project-card);
 }
 .home-page :is(.featured-project,.additional-works) .project-caption time { color: #e2e2e2; }
+/* The journal specimen is printed in the centre of a 720 × 960 cover.
+   Keep its original placement and crop away only the flat blue surround. */
+.home-page .additional-works [data-archive-card] {
+  background: radial-gradient(ellipse 74% 62% at 98% 54%, #211844, transparent),
+              radial-gradient(ellipse 75% 60% at 8% 82%, #123032, transparent), #101012;
+}
+.home-page .additional-works [data-archive-card] > img {
+  clip-path: inset(34.23% 5.68% 12.1%);
+}
+.home-page .additional-works [data-archive-card]::after {
+  background: linear-gradient(#09090be0, #09090b80 16%, transparent 33%, transparent 86%, #09090b88);
+}
+.archive-aura {
+  position: absolute;
+  inset: -5% 0 auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.archive-aura > span {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+}
+.archive-halo {
+  background-image: url("assets/brand-glow-halo.svg"),
+    radial-gradient(closest-side, #2500fdac, #2500fd55 54%, transparent);
+  transform: translate(18%, 2%) scale(1.32);
+  opacity: .8;
+}
+.archive-core {
+  background-image: url("assets/brand-glow-core.svg");
+  transform: translate(22%, 3%) scale(1.3);
+  opacity: .9;
+}
+@media (forced-colors: active) {
+  .archive-aura { display: none; }
+}
+.home-page .featured-project .project-card[data-cover="light"] {
+  container-type: inline-size;
+  background: var(--color-brand-mist);
+}
+.home-page .featured-project [data-cover="light"]::after { content: none; }
+.home-page .featured-project [data-cover="light"] .project-caption { color: var(--color-brand-charcoal); }
+.home-page .featured-project [data-cover="light"] .project-caption time { color: inherit; opacity: .76; }
+@container (max-width: 550px) {
+  .home-page .featured-project [data-cover="light"] .project-caption {
+    right: 62%;
+    padding-right: 0;
+    text-wrap: balance;
+  }
+  .home-page .featured-project [data-cover="light"] .project-caption h3 {
+    font-size: clamp(14px, 5cqw, 17px);
+    word-break: keep-all;
+  }
+}
+/* Anchor both roles inside the dark faces of the cliffs. */
+.home-page [data-volvo] .project-card > img { transform-origin: 68% 86%; }
+.volvo-roles {
+  position: absolute;
+  inset: auto 3.5% 5.5%;
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font: 750 3.25cqw/1 var(--font-brand);
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.volvo-roles span { transform: scaleX(.9); transform-origin: left; }
+.volvo-roles span:last-child { transform-origin: right; }
+@media (max-width: 640px) {
+  /* Extend the sky above the full-width photograph to keep both cliffs in view. */
+  .home-page [data-volvo] .project-card[data-cover="light"] {
+    aspect-ratio: 4 / 3;
+    background: #dedede;
+    justify-content: flex-end;
+  }
+  .home-page [data-volvo] .project-card > img {
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(transparent, black 6%);
+  }
+  .home-page [data-volvo] .project-card .project-caption {
+    right: 0;
+    padding: 3.6cqw;
+    gap: 1cqw;
+  }
+  .home-page [data-volvo] .project-caption time { font-size: 12px; }
+  .volvo-roles { font-size: 3.85cqw; bottom: 3.8%; }
+  .volvo-roles span { transform: scaleX(.78); }
+}
+/* The ASCII cover keeps its caption outside the drawing area. The controls
+   are siblings of the link so they don't intercept case navigation. */
 .home-page .featured-project:is([data-segway],[data-iasdr]) {
   position: relative;
   container-type: inline-size;
@@ -435,8 +525,92 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
   align-items: start;
 }
 .home-page :is([data-segway],[data-iasdr]) .project-card .project-caption time { color: inherit; opacity: .76; }
+.home-page [data-segway] .project-caption::after {
+  content: "";
+  position: absolute;
+  inset: var(--print-pad) var(--print-pad) auto auto;
+  width: min(12.5%, 195px);
+  aspect-ratio: 1280 / 402;
+  background: currentColor;
+  mask: url("assets/ninebot/dclogo.svg") center / contain no-repeat;
+}
+@container (min-width: 551px) {
+  .home-page [data-segway] .project-card .project-caption { padding-right: 18%; }
+}
+html:not([data-home-theme="dark"]) .segway-print > img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+.segway-print {
+  position: relative;
+  margin: calc(-.5 * var(--print-pad)) 0 clamp(42px, 8cqw, 115px);
+  pointer-events: none;
+}
+.segway-print > * {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+}
+.segway-strip {
+  position: absolute;
+  inset: auto var(--print-pad) 0;
+  display: flex;
+  height: clamp(42px, 8cqw, 115px);
+  justify-content: center;
+  align-items: center;
+  color: var(--print-text);
+  font: 500 clamp(11px,1.36cqw,21px)/1.25 Menlo,Consolas,monospace;
+}
+.segway-strip button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--print-muted);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: 6.7cqw;
+  height: min(100%, max(44px, 5cqw));
+}
+.segway-strip button:focus-visible { outline: 2px solid var(--print-focus); outline-offset: -2px; }
+.segway-strip button:is(:hover,[aria-pressed="true"]) { color: var(--print-ink); }
+.segway-strip button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 2px;
+  bottom: 5%;
+  background: currentColor;
+}
+.segway-strip svg { width: 65%; max-height: 60%; fill: currentColor; }
+.segway-strip span { position: absolute; left: 0; }
+.segway-strip .segway-play {
+  position: absolute;
+  right: 0;
+  width: clamp(32px, 4cqw, 54px);
+  color: inherit;
+  --print-ink: var(--print-focus);
+}
+.segway-play svg { width: 40%; }
 @media (max-width: 640px) {
   .home-page :is([data-segway],[data-iasdr]) .project-card { aspect-ratio: 4 / 3; }
+}
+@container (max-width: 720px) {
+  .segway-strip { justify-content: space-between; }
+  .segway-strip span { display: none; }
+  .segway-strip button { width: 12%; }
+  .segway-strip .segway-play { position: relative; width: 10%; }
+  .segway-strip button[aria-pressed="true"]::after { bottom: 11%; }
+}
+@container (max-width: 550px) {
+  .home-page [data-segway] .project-caption::after { display: none; }
+}
+@container (max-width: 290px) {
+  /* Let the illustration share the empty space beside the year on narrow cards. */
+  .segway-print { margin-block: -22px 38px; }
 }
 
 /* The two ASCII covers contrast with the surrounding page. */
@@ -701,3 +875,22 @@ body:has(.footer-aura:hover) .pointer-halo { opacity: 0; }
   --source-left: -576.27%;
   --source-top: -121.74%;
 }
+
+/* Standalone gallery view inside the design system. */
+.home-page[data-card-sample] #hero,
+.home-page[data-card-sample] > :is(header,footer,.skip),
+.home-page[data-card-sample] main > :not([data-sample-gallery]) { display: none; }
+.home-page[data-card-sample] .work-group { padding-block: var(--space-4); }
+.home-page[data-card-sample] .work-group::before,
+.home-page[data-card-sample] .work-group h2,
+.home-page[data-card-sample]:not([data-card-sample="motion"]) .work-group :is(.project-grid > *,.project-card > img) { animation: none; }
+.home-page [data-card-anatomy]::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 4px;
+  border: 2px dashed #02feb3;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.home-page [data-card-anatomy] :is(h3,time) { outline: 1px solid #02feb3; }

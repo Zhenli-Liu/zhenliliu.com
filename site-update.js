@@ -3,8 +3,7 @@
   const trigger = $('.language-toggle, .language-trigger'), options = $('.language-options');
   const menu = $('.menu-button'), nav = $('.site-nav'), header = $('.header-right');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let preferred = new URLSearchParams(location.search).get('lang');
-  if (!preferred) { try { preferred = localStorage.getItem('segway-language'); } catch {} }
+  const preferred = new URLSearchParams(location.search).get('lang');
 
   function closeLanguage() { if (!options) return; options.hidden = true; trigger.setAttribute('aria-expanded', 'false'); }
   function closeMenu() {
@@ -26,7 +25,6 @@
       trigger.setAttribute('aria-label', trigger.title);
     }
     options?.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLang === lang)));
-    try { localStorage.setItem('segway-language', lang); } catch {}
     const current = new URL(location.href); current.searchParams.set('lang', lang);
     history.replaceState(null, '', current);
     syncPortfolioLinks(lang);

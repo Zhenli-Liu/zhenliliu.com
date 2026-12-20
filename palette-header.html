@@ -20,7 +20,7 @@
 const root = document.documentElement
 const theme = document.querySelector('.home-theme-toggle')
 const language = document.querySelector('.language-toggle')
-let en = new URLSearchParams(location.search).get('lang') === 'en'
+let en = new URLSearchParams(location.search).get('lang') !== 'zh'
 theme.hidden = false
 function translate() {
   root.lang = en ? 'en' : 'zh-CN'

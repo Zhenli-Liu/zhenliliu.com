@@ -94,7 +94,6 @@
 
 #type {
   --type-project-group: 400 clamp(28px,3.5vw,48px)/1.12 var(--font-brand);
-  --type-project-card: 500 clamp(17px,1.65vw,26px)/1.16 var(--font-brand);
 }
 .type-roles tbody tr:is(:hover,:focus-visible) { color: var(--color-accent); }
 .preview-stage .role-specimen { display: block; text-align: center; text-wrap: balance; }
@@ -113,24 +112,47 @@
 #type .type-excerpt p { margin: 0; }
 #type .type-excerpt p:not([hidden]) ~ p:not([hidden]) { margin-top: var(--docs-paragraph-gap); }
 
-/* Project card and introduction use the originals' image ratios and type roles. */
-.type-project { display: block; position: relative; color: white; background: #161618; margin: 22px 0; }
-.type-project img { display: block; width: 100%; height: auto; }
-.type-project::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom,#09090be8,#09090b96 26%,transparent 61%,#09090b88); }
-.type-caption { position: absolute; inset: 0 0 auto; z-index: 1; padding: clamp(14px,1.6vw,26px); display: grid; gap: 8px; }
-#type .type-caption h3 { font: var(--type-project-card); margin: 0; }
-.type-caption time { color: #e2e2e2; font: var(--type-meta); }
-.type-open { position: absolute; bottom: 14px; right: 18px; z-index: 1; }
-.type-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 3cqw; }
-.type-intro img { width: 100%; height: auto; }
-#type .type-intro h3 { font: var(--case-type-statement); font-size: clamp(38px,8cqw,86px); letter-spacing: -.065em; margin: 0 0 16px; text-wrap: balance; }
+/* Compare the More Projects portrait card with the case introduction. */
+.type-practice {
+  display: grid;
+  grid-template-columns: clamp(188px, 32%, 340px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4cqw, 56px);
+  margin-block: var(--space-6);
+}
+.type-practice .project-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+  background: var(--color-brand-charcoal);
+}
+.type-practice .project-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.type-practice .project-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom,#09090be8,#09090b96 26%,transparent 61%,#09090b88); }
+.type-practice .project-caption { position: absolute; inset: 0 0 auto; z-index: 1; padding: var(--space-card-inset); display: grid; gap: var(--space-2); }
+#type .project-caption h3 { font: var(--type-project-card); font-size: clamp(17px, 2.7cqw, 26px); color: inherit; margin: 0; text-wrap: balance; }
+#type .project-caption h3:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+.type-practice .project-caption time { color: #e2e2e2; font: var(--type-meta); }
+.type-practice .project-open { position: absolute; bottom: 14px; right: 18px; z-index: 1; }
+.type-practice .project-open svg { display: block; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .type-practice .project-card img { transition: transform .65s var(--ease-out); }
+  .type-practice .project-card:hover img { transform: scale(1.04); }
+}
+.type-intro { overflow-wrap: anywhere; }
+#type .type-intro h3 { color: var(--color-ink); font: var(--case-type-statement); font-size: clamp(38px, 7cqw, 86px); letter-spacing: -.065em; margin: 0 0 var(--space-4); text-wrap: balance; }
 #type .type-intro h3:lang(zh) { letter-spacing: -.025em; }
-.type-summary { font: var(--case-type-summary); max-width: var(--layout-reading); }
+.type-summary { font: var(--case-type-summary); font-size: clamp(16px, 2.2cqw, 20px); }
+.type-intro .case-credits { margin-top: var(--space-6); font: var(--type-meta); color: var(--color-muted); }
+#type .type-intro .case-credits p { margin: 0 0 2px; }
+.type-intro .case-credits strong { font-weight: 600; }
 @container (max-width: 520px) {
-  .type-face, .type-intro { grid-template-columns: 1fr; gap: 10px; }
+  .type-practice { grid-template-columns: minmax(0, 1fr); }
+  .type-practice .project-card { width: min(76%, 300px); }
+  .type-face { grid-template-columns: 1fr; gap: 10px; }
   .type-face .copy { grid-template-columns: 1fr auto; align-items: center; padding: 6px; }
   .type-face code { font-size: 12px; }
-  .type-intro img { grid-row: 2; max-width: 337px; }
   .type-roles { font-size: 14px; }
   #type .row:has(> .sample) { grid-template-columns: minmax(0,1fr) minmax(0,57%); gap: 4px; }
   #type .sample + .copy code { white-space: normal; }

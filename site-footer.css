@@ -1,17 +1,7 @@
-/* Shared portfolio footer, also available when pages are opened locally. */
-.portfolio-footer {
-  background: #000;
-  color: #fff;
-  margin: 0;
-  font: var(--type-body);
-}
-.portfolio-footer .footer-brands {
-  background: var(--color-subtle, #f7f7f7);
-  padding: var(--space-6) var(--layout-gutter);
-  border: 0;
-  border-top: 1px solid var(--color-line);
-}
-.portfolio-footer .footer-logos {
+/* Home logo wall. It can sit independently of the contact area. */
+.logo-wall { padding: var(--space-6) var(--layout-gutter); }
+.home-page[data-card-sample] > .logo-wall { display: none; }
+.logo-wall .logo-grid {
   max-width: var(--layout-max);
   margin: 0 auto;
   padding: 0;
@@ -20,18 +10,33 @@
   grid-template-columns: repeat(9,minmax(0,1fr));
   gap: var(--space-5) clamp(10px,2vw,30px);
 }
-.portfolio-footer .footer-logos li { display: grid; place-items: center; height: 54px; }
-.portfolio-footer .footer-logos img {
+.logo-wall .logo-grid li { display: grid; place-items: center; height: 54px; }
+.logo-wall .logo-grid img {
   width: 100%;
   height: 46px;
   max-width: 128px;
   object-fit: contain;
   filter: grayscale(1);
-  opacity: .65;
+  opacity: .46;
+  transform: scale(.86);
 }
-.portfolio-footer .footer-logo-volvo { max-width: 112px; }
-.portfolio-footer .footer-logo-segway { max-width: 66px; }
-html[data-home-theme="dark"] .home-page .portfolio-footer .footer-brands { background: var(--color-canvas); }
+.logo-wall .logo-grid .logo-volvo { max-width: 112px; }
+.logo-wall .logo-grid .logo-segway { max-width: 66px; }
+html[data-home-theme="dark"] .logo-wall .logo-grid img {
+  filter: brightness(0) invert(1);
+  opacity: .58;
+}
+@media (max-width: 900px) {
+  .logo-wall .logo-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+/* Shared portfolio footer, also available when pages are opened locally. */
+.portfolio-footer {
+  background: #000;
+  color: #fff;
+  margin: 0;
+  font: var(--type-body);
+}
 .portfolio-footer .footer-aura {
   position: relative;
   isolation: isolate;
@@ -60,9 +65,6 @@ html[lang] .portfolio-footer .footer-aura h2 {
   padding-top: 22px;
   color: #d5d5d8;
   font-size: 14px;
-}
-@media (max-width: 900px) {
-  .portfolio-footer .footer-logos { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 .footer-aura :is(.bp-art,.bp-bloom) {
   position: absolute;
@@ -127,15 +129,3 @@ body:has(.footer-aura:hover) .pointer-halo { opacity: 0; }
 
 .portfolio-footer:has(> .footer-contact-surface) { background: transparent; }
 .portfolio-footer:has(> .footer-contact-surface) .footer-contact-surface { background: #000; }
-.portfolio-footer:has(> .footer-contact-surface) .footer-brands {
-  background: transparent;
-  border-top: 0;
-}
-.portfolio-footer:has(> .footer-contact-surface) .footer-logos img {
-  opacity: .46;
-  transform: scale(.86);
-}
-html[data-home-theme="dark"] .portfolio-footer:has(> .footer-contact-surface) .footer-logos img {
-  filter: brightness(0) invert(1);
-  opacity: .58;
-}

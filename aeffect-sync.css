@@ -35,3 +35,143 @@
 body[data-case=aeffect]{--paper:#f5f3ef;--paper-warm:#f5f3ef;background:#f5f3ef}
 body[data-case=aeffect] .case-page,
 body[data-case=aeffect] .publication-gallery{background:#f5f3ef}
+
+/* Issue 4 and the exhibition wall. */
+.ae-story {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--space-6);
+  font: var(--type-body);
+  color: var(--secondary);
+}
+.ae-story > p { max-width: none; }
+.ae-story h3 { font: var(--type-heading-s); color: var(--ink); margin-top: var(--space-4); }
+.ae-story img { width: 100%; height: auto; }
+.ae-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.ae-pair > * { aspect-ratio: 400 / 287; min-width: 0; overflow: hidden; }
+.ae-index, .ae-entry { background: var(--color-surface); isolation: isolate; }
+.ae-index img, .ae-entry img { display: block; mix-blend-mode: multiply; }
+.ae-index:hover { outline: 1px solid var(--color-accent); }
+.ae-card img { width: 239%; max-width: none; transform: translate(-54%, -67.8%); }
+.ae-excerpt { container-type: inline-size; }
+.ae-entry {
+  display: grid;
+  grid-template-columns: 149fr 294fr 140fr;
+  column-gap: 2.3%;
+  align-items: start;
+  padding: 4% 3%;
+}
+.ae-entry img { min-width: 0; }
+@container (max-width: 790px) {
+  .ae-entry { grid-template-columns: 294fr 140fr; column-gap: 5%; }
+  .ae-entry img:first-child { width: 51%; }
+  .ae-entry img:last-child { grid-area: 1 / 2 / 3 / 3; }
+}
+@container (max-width: 570px) {
+  .ae-entry { display: block; }
+  .ae-entry img:last-child { width: min(80%, 260px); margin-top: var(--space-5); }
+}
+.ae-archive p { margin-block: var(--space-4); }
+.ae-archive a { display: inline-block; font: var(--type-meta); padding: var(--space-3) var(--space-4) 0 0; }
+
+@media (max-width: 540px) {
+  .ae-pair { grid-template-columns: 1fr; }
+}
+
+/* PDF sheets are 182 × 256 mm, with four single sheets and 69 spreads. */
+#ae-reader { min-width: 0; scroll-margin-top: 78px; }
+.ae-editions:not([hidden]) {
+  display: flex; align-items: center; gap: clamp(8px, 2vw, 20px);
+  margin-bottom: var(--space-2); font: var(--type-meta);
+}
+.ae-editions strong { margin-right: auto; font-weight: 600; }
+.ae-editions button {
+  display: flex; align-items: center; gap: 7px;
+  border: none; background: none; padding: 0; min-height: 44px; color: inherit;
+}
+.ae-editions button::before {
+  content: ""; width: 14px; height: 19px; background: #1d1d1d;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.ae-editions [data-cover=green]::before { background: #d9f6bd; }
+.ae-editions button:is(:hover,[aria-pressed=true]) { color: var(--color-accent); }
+.ae-pages {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 364 / 256;
+  perspective: 1800px;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  background-color: #f6f6f6;
+  box-shadow: 0 4px 18px #0000000b, 0 0 0 1px #0000000d;
+}
+.ae-pages img.ae-leaf {
+  display: block; width: 50%; height: 100%; min-width: 0;
+  cursor: pointer;
+  border-radius: 0; user-select: none; transform-origin: right center;
+  backface-visibility: hidden;
+}
+.ae-pages .ae-leaf + .ae-leaf { transform-origin: left center; }
+.ae-pages:not(.ae-single)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent 45%, #00000014 49.9%, #00000020 50%, #00000006 52%, transparent 55%);
+}
+.ae-tools:not([hidden]) {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  margin-top: var(--space-2); font: var(--type-meta);
+}
+.ae-tools .film-ruler { order: -1; height: 44px; margin-left: -9px; }
+.ae-tools output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ae-tools svg, .ae-enlarged svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; flex: none; }
+.ae-tools button, .ae-enlarged button {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  background: none; padding: 0; border: 0; border-radius: 50%; color: var(--ink);
+}
+.ae-tools button:disabled { opacity: .25; cursor: default; }
+.ae-tools [data-action=progress] {
+  display: flex; justify-content: center; gap: 4px;
+  width: 9em; border-radius: 8px; font: inherit; color: inherit;
+}
+.ae-tools [data-action=progress] svg { width: 16px; height: 16px; }
+.ae-tools [aria-expanded=true] svg { transform: rotate(180deg); }
+.ae-tools button:enabled:hover, .ae-enlarged button:hover { color: var(--color-accent); }
+.ae-book:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ae-enlarged { inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #f4f4f5; }
+.ae-enlarged[open] { display: flex; flex-direction: column; }
+.ae-enlarged > button { position: absolute; right: 16px; top: 12px; z-index: 1; background: white; }
+.ae-enlarged .ae-tools { padding-inline: 16px; margin: 0; background: white; }
+.ae-enlarged .ae-tools .film-ruler { margin-left: 0; }
+.ae-enlarged [data-action=zoom] { display: none; }
+.ae-detail { display: flex; flex: 1; overflow: auto; overscroll-behavior: contain; }
+.ae-detail img.ae-leaf { flex: none; width: max(50%, 780px); height: auto; aspect-ratio: 182 / 256; margin-block: auto; }
+.ae-detail img:only-child { margin-inline: auto; }
+html:has(.ae-enlarged[open]) { overflow: hidden; }
+@media (max-width: 699px) {
+  .ae-pages { aspect-ratio: 182 / 256; }
+  .ae-pages img.ae-leaf { width: 100%; }
+  .ae-pages img.ae-leaf + img.ae-leaf, .ae-pages::after { display: none; }
+  .ae-tools:not([hidden]) { gap: 0; }
+  .ae-detail img.ae-leaf { width: max(100%, 720px); }
+}
+@media (max-width: 680px) {
+  body:has(#ae-reader.ae-tools-visible) .back-to-top { visibility: hidden; }
+}
+@media (max-width: 540px) {
+  .ae-tools:not([hidden]) { flex-wrap: wrap; justify-content: center; }
+  .ae-tools .film-ruler { flex-basis: 100%; order: 1; margin: 0; }
+}
+@media (max-width: 400px) {
+  .ae-editions strong { display: none; }
+  .ae-editions:not([hidden]) { justify-content: space-between; }
+  .ae-tools output { font-size: 12px; }
+}
+
+.ae-article {
+  position: absolute; border: none; padding: 0; background: transparent;
+  border-radius: 2px;
+}
+.ae-article:focus-visible { background: #2500fd0c; outline-offset: 0; }
+@media (hover: hover) {
+  .ae-article:hover { background: #2500fd0c; }
+}

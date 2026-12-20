@@ -1,138 +1,26 @@
-// Each row pairs a real token with bilingual usage notes and a compact sample.
-function buildFoundations(english, renderToken) {
-  const pages = {
-    effects: {
-      anatomy: [
-        ['radius-media','媒体边界','Media edges','直角保留原图的完整边缘。','Square corners preserve the complete image.'],
-        ['radius-control','控件圆角','Control corners','用轻微圆角勾勒交互区域。','Use a small radius to shape interactive areas.'],
-        ['blur-layer-4','背景模糊','Backdrop blur','弱化背景细节，让前景文字更清楚。','Soften details behind foreground text.']
-      ],
-      variants: [
-        ['blur-layer-1','页头上沿','Top edge','最强的模糊层位于导航区域上方。','The strongest blur sits along the top of the header.'],
-        ['blur-layer-8','页头下沿','Bottom edge','最轻的一层让图片细节逐渐显现。','The lightest layer brings image details back into focus.']
-      ],
-      do: ['在浅色与深色封面上分别检查导航对比度。','Check navigation contrast over both light and dark covers.'],
-      avoid: ['仅靠模糊保证文字清晰，忽略不支持滤镜的环境。','Avoid relying on blur alone when filters are unavailable.']
-    },
-    motion: {
-      anatomy: [
-        ['duration-normal','时长','Duration','决定从起始状态到结束状态所用的时间。','Set the time between the initial and final states.'],
-        ['ease-out','缓动曲线','Easing','让运动在接近目标时减速。','Slow the movement as it approaches its destination.'],
-        ['focus-width','焦点反馈','Focus indicator','让键盘用户看清当前操作位置。','Show keyboard users which control has focus.']
-      ],
-      variants: [
-        ['duration-fast','快速反馈','Quick feedback','适合短距离移动和轻量控件反馈。','Use for short movements and immediate feedback.'],
-        ['motion-header','导航过渡','Header transition','预览导航图标的过渡节奏。','Preview how the navigation icon moves.']
-      ],
-      do: ['响应系统的减少动态效果偏好，保留最终状态。','Respect reduced motion and keep the final state visible.'],
-      avoid: ['让用户必须等待装饰动画结束才能操作。','Avoid blocking interaction until decorative motion finishes.']
-    }
-  }
-
+function buildFoundations(english) {
   const t = (zh,en) => english ? en : zh
-  const examples = {
-    effects: ['.glass-header', ['background: transparent;'], ['background: var(--color-canvas);']],
-    motion: ['.nav-link', ['transition: all 400ms ease;'], ['transition: color var(--motion-header);']],
-  }
-  function addDiff(section, before) {
-    const groups = [examples[section.id]]
-    if (section.id === 'effects') {
-      groups.push(['@supports (backdrop-filter: blur(1px))', [], [
-        '.glass-header {','  background: rgb(255 255 255 / 72%);','  backdrop-filter: blur(var(--blur-layer-4));','}']])
-    }
-    const block = document.createElement('pre')
-    block.tabIndex = 0
-    block.setAttribute('aria-label', t('CSS 修改示例','CSS change example'))
-    renderCodeDiff(block,groups)
-    before.before(block)
-  }
-  const labels = {
-    usage: t('用于','Usage'), anatomy: t('结构','Anatomy'), variants: t('变体与状态','Variants & states'),
-    tokens: t('关联变量','Tokens used'), guidance: t('使用建议','Do & don’t')
-  }
-  const heading = (name,id) => {
-    const node = document.createElement('h2')
-    node.id = id
-    node.textContent = labels[name]
-    return node
-  }
   document.querySelector('.token-preview').id = 'foundation-live'
-  for (const [id,page] of Object.entries(pages)) {
-    const section = document.getElementById(id)
-    const tokens = [...section.querySelectorAll('[data-copy]')]
-    const styles = getComputedStyle(document.documentElement)
-    const values = Object.fromEntries(tokens.map(({dataset:{copy}}) =>
-      [copy,styles.getPropertyValue(copy).trim()]))
-    const title = section.querySelector('h1')
-    const original = [...section.children].slice(1)
-    let usage = original.shift()
-    usage.classList.remove('section-note')
-    section.replaceChildren(title, heading('usage',id+'-usage'), usage)
-    const lead = document.createElement('p')
-    lead.textContent = t('选择条目，在实时预览中查看对应变量的效果。','Select a row to see its token in the live preview.')
-    section.append(heading('anatomy',id+'-anatomy'),lead)
-    for (const group of ['anatomy','variants']) {
-      if (group === 'variants') section.append(heading(group,id+'-variants'))
-      const list = document.createElement('ul')
-      list.className = 'case-options'
-      for (const [key,zh,en,detail,description] of page[group]) {
-        const token = tokens.find(button => button.id === key)
-        if (!section.dataset.initialToken) section.dataset.initialToken = key
-        const row = document.createElement('li')
-        row.innerHTML = '<button type="button" aria-controls="foundation-live"><span class="foundation-mini" aria-hidden="true"></span><span><strong></strong></span></button>'
-        const button = row.firstElementChild
-        button.dataset.example = key
-        button.querySelector('strong').textContent = t(zh,en)
-        button.lastElementChild.append(t(detail,description))
-        const mini = button.firstElementChild
-        mini.style.setProperty('--example','var(--'+key+')')
-        if (id === 'motion') mini.textContent = '→'
-        const select = () => renderToken(token)
-        button.onclick = button.onfocus = select
-        button.onpointerenter = event => { if(event.pointerType === 'mouse') select() }
-        list.append(row)
-      }
-      section.append(list)
-    }
-    const links = document.createElement('div')
-    links.className = 'token-links'
-    for (const [key] of [...page.anatomy,...page.variants]) {
-      const link = document.createElement('a')
-      link.href = '#'+key
-      link.append(document.createElement('code'))
-      link.firstChild.textContent = '--'+key
-      links.append(link)
-    }
-    section.append(heading('tokens',id+'-tokens'),links)
-    for (const node of original) {
-      if (node.matches('h2')) {
-        const sub = document.createElement('h3')
-        if (node.id) sub.id = node.id
-        sub.append(...node.childNodes)
-        section.append(sub)
-      } else section.append(node)
-    }
-    section.append(heading('guidance',id+'-guidance'))
-    for (const [icon,label,copy] of [['✅',t('建议','Do'),page.do],['⚠️',t('避免','Avoid'),page.avoid]]) {
-      const rule = document.createElement('h3')
-      rule.className = 'case-rule-title'
-      rule.innerHTML = '<span aria-hidden="true">'+icon+'</span> '+label
-      const list = document.createElement('ul')
-      list.className = 'case-spec-list'
-      list.innerHTML = '<li><span aria-hidden="true">↳</span><span></span></li>'
-      list.querySelector('span:last-child').textContent = t(...copy)
-      section.append(rule,list)
-    }
+  const motion = document.getElementById('motion')
+  const motionTokens = [...motion.querySelectorAll('[data-copy]')]
+  // Keep the base values in the export even if the reader has reduced motion enabled.
+  const motionValues = Object.fromEntries(motionTokens.map(button =>
+    [button.dataset.copy, button.querySelector('.value').textContent]))
+  addSource(motion, motionTokens, motionValues, t(
+    '首页卡片随滚动上移，封面从 114% 回到原尺寸。仅在支持悬停的精细指针设备上用 650ms 放大封面至 104%。画廊按最近位置更新圆点。导航文字用 400ms ease 进入强调色，移出立即恢复。搜索弹窗用 250ms 淡入并上移 9px。面板展开 480ms、收起 340ms，内容每隔 40ms 入场，窄屏下按 75% 的时长播放。尊重系统的减少动态效果偏好，保留操作和键盘焦点。',
+    'Reveal cards on scroll and settle images from 114% to 100%. For fine pointers with hover, zoom covers to 104% in 650ms. Track the nearest gallery position. Ease into navigation colours over 400ms and restore adaptive text immediately on exit. Fade search in and lift it 9px in 250ms. Open panels in 480ms and close in 340ms. Stagger lines by 40ms. Scale timings to 75% at 699px and below. Respect reduced motion and retain keyboard focus.'
+  ), {media:{'(prefers-reduced-motion: reduce)':{
+    '--duration-fast':'0ms','--duration-normal':'0ms','--motion-header':'0ms ease'
+  }}})
 
-    const prompt = [
-      t('请为我的作品集实现以下'+title.textContent+'规范。','Apply these '+title.textContent.toLowerCase()+' rules to my portfolio.'),
-      ...[...page.anatomy,...page.variants].map(([key,zh,en,detail,description]) =>
-        t(detail,description)+' '+('--'+key)+' ('+values['--'+key]+')'),
-      t(...page.do),t(...page.avoid)
-    ].join('\n')
-    const source = addSource(section,tokens,values,prompt)
-    addDiff(section,source)
-  }
+  const effects = document.getElementById('effects')
+  const effectTokens = [...effects.querySelectorAll('[data-copy]')]
+  const effectStyles = getComputedStyle(document.documentElement)
+  const effectValues = Object.fromEntries(effectTokens.map(({dataset: {copy}}) => [copy, effectStyles.getPropertyValue(copy).trim()]))
+  addSource(effects, effectTokens, effectValues, t(
+    '案例配图使用直角。页头沿用八层蒙版模糊，在没有背景滤镜时使用页面底色。',
+    'Keep case images square. Apply the eight masked blur layers in the header and fall back to the page colour.'
+  ))
 
   // Typography follows the portfolio examples in the HTML, with the same exports as other foundations.
   const type = document.getElementById('type')
@@ -183,7 +71,10 @@ function buildFoundations(english, renderToken) {
       css += '\n@media '+query+' {\n  '+rules(':root',changes).replaceAll('\n','\n  ')+'\n}'
     }
     const formats = {prompt,css,json:JSON.stringify({...values,...variants},null,2)}
-    for (const format of prompt ? ['preview','prompt','css','json'] : ['css','json']) {
+    const formatsShown = ['css','json']
+    if (prompt) formatsShown.unshift('prompt')
+    if (id === 'effects') formatsShown.unshift('preview')
+    for (const format of formatsShown) {
       const button = document.createElement('button')
       button.type = 'button'
       button.textContent = format === 'preview' ? t('预览','Preview') : format === 'prompt' ? 'Prompt' : format.toUpperCase()
@@ -216,10 +107,339 @@ function buildFoundations(english, renderToken) {
           tab.setAttribute('aria-pressed',tab === button)
           document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== button
         }
-        if (format === 'preview') renderToken(section.querySelector('[data-preview]') || tokens[0])
+        if (format === 'preview') section.dispatchEvent(new Event('effect-preview'))
       }
     }
     section.append(source)
     return source
+  }
+}
+
+// Use the portfolio artwork and components for both the reading rail and the resource preview.
+function setupEffectsPreview(english) {
+  const page = document.getElementById('effects')
+  const rail = document.getElementById('effects-live')
+  const groups = [...page.querySelectorAll('[data-effect]')]
+  const sceneButtons = [...page.querySelectorAll('[data-scene]')]
+  const modeButtons = [...page.querySelectorAll('[data-blur-mode]')]
+  const layerSelect = page.querySelector('#blur-layer-select')
+  const radius = page.querySelector('#blur-radius')
+  const reset = page.querySelector('#blur-reset')
+  const copies = [...page.querySelectorAll('.blur-meta [data-copy]')]
+  const defaults = copies.map(button => parseFloat(getComputedStyle(page).getPropertyValue(button.dataset.copy)))
+  const radii = defaults.slice()
+  let scene = 'cover'
+  let mode = 'blur'
+  const lab = page.querySelector('.blur-window')
+  const t = (zh, en) => english ? en : zh
+  const samples = {
+    'radius-media': [t('Tate Date · 案例配图', 'Tate Date · Case image'), '--radius-media · 0px'],
+    layers: [t('案例页 · 渐进模糊', 'Case header · Progressive blur'), t('八层 · 64 → 0.5px', 'Eight layers · 64 → 0.5px')],
+    shadow: [t('移动案例页 · 返回顶部', 'Mobile case · Back to top'), '0 2px 10px · 18%'],
+    header: [t('案例页 · 透明页头', 'Case study · Transparent header'), t('封面透过八层模糊', 'Cover behind eight blur layers')],
+  }
+  let active = false
+  let current = ''
+  let readingGroup = null
+  let pending = 0
+  function art(selector, root = document) {
+    const image = root.querySelector(selector).cloneNode(true)
+    image.loading = 'eager'
+    return image
+  }
+  function makeHeader() {
+    const bar = document.createElement('div')
+    bar.className = 'glass-header fx-header'
+    const labels = document.createElement('div')
+    labels.className = 'fx-nav'
+    labels.append(art('.glass-header .brand img'))
+    for (const item of document.querySelectorAll('body > .home-header .site-nav a')) {
+      const label = document.createElement('span')
+      label.textContent = item.textContent
+      labels.append(label)
+    }
+    bar.append(document.querySelector('body > .glass-header .header-blur').cloneNode(true), labels)
+    return bar
+  }
+  function surface(kind) {
+    const box = document.createElement('div')
+    box.className = 'fx-surface'
+    box.dataset.background = kind
+    if (kind === 'cover' || kind === 'photo') {
+      const image = new Image()
+      image.src = kind === 'cover' ? 'assets/figma/6eb07-1200w.webp' : 'assets/figma/1ff85.webp'
+      image.alt = ''
+      box.append(image)
+    } else if (kind === 'type') {
+      for (const line of ['Tate Date', '以艺术连接人与人', 'Connecting people through art', 'Tate Modern', '艺术与设计', 'Tate Date']) {
+        const text = document.createElement('span')
+        text.textContent = line
+        box.append(text)
+      }
+    }
+    return box
+  }
+  const labHeader = makeHeader()
+  lab.prepend(labHeader)
+  const labContent = lab.querySelector('.blur-content')
+  function applyHeader(bar) {
+    bar.dataset.blurMode = mode
+    bar.querySelector('.header-blur').hidden = mode !== 'blur'
+    copies.forEach((button, i) => bar.style.setProperty(button.dataset.copy, radii[i] + 'px'))
+  }
+  function updateLab() {
+    if (labContent.firstElementChild?.dataset.background !== scene) labContent.replaceChildren(surface(scene))
+    applyHeader(labHeader)
+    const index = layerSelect.selectedIndex
+    radius.value = radii[index]
+    radius.disabled = mode !== 'blur'
+    layerSelect.disabled = radius.disabled
+    radius.closest('ds-slider').refresh?.()
+    copies.forEach((button, i) => {
+      button.hidden = i !== index
+      button.querySelector('.value').textContent = radii[i] + 'px'
+    })
+    reset.disabled = radius.disabled || radii.every((value, i) => value === defaults[i])
+    for (const button of sceneButtons) button.setAttribute('aria-pressed', String(button.dataset.scene === scene))
+    for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.blurMode === mode))
+    page.querySelector('.blur-hint').textContent = mode === 'solid'
+      ? t('浏览器不支持背景滤镜时，页头使用不透明的页面底色。', 'When backdrop filters are unavailable, the header uses the solid page colour.')
+      : t('在画面内滚动，然后切换页头效果，对照同一处背景。', 'Scroll the background beneath the header and compare treatments at the same position.')
+    if (current === 'layers' || current.startsWith('blur-layer-')) show(current, true)
+  }
+  updateLab()
+  for (const button of sceneButtons) button.onclick = () => { scene = button.dataset.scene; updateLab() }
+  for (const button of modeButtons) button.onclick = () => { mode = button.dataset.blurMode; updateLab() }
+  layerSelect.onchange = updateLab
+  radius.oninput = () => {
+    radii[layerSelect.selectedIndex] = radius.valueAsNumber
+    updateLab()
+  }
+  reset.onclick = () => {
+    defaults.forEach((value, i) => radii[i] = value)
+    updateLab()
+  }
+  function draw(key, stage, title, detail) {
+    const layer = /^blur-layer-([1-8])$/.exec(key)
+    stage.replaceChildren()
+    stage.dataset.fx = key
+    const [name, note] = layer
+      ? [t('案例页 · 页头第 ' + layer[1] + ' 层', 'Case header · Layer ' + layer[1]), '--' + key + ' · ' + radii[Number(layer[1]) - 1] + 'px']
+      : samples[key]
+    title.textContent = name
+    detail.textContent = note
+    if (key === 'radius-media' || key === 'shadow') stage.append(art('.case-introduction-art', document.getElementById('spacing-sample-tate').content))
+    else if (key === 'layers' || layer) stage.append(surface(scene))
+    else {
+      const cover = new Image()
+      cover.src = 'assets/figma/6eb07-640w.webp'
+      cover.alt = 'Tate Date'
+      stage.append(cover)
+    }
+    if (key === 'radius-media') return
+    if (key === 'shadow') {
+      const up = document.createElement('span')
+      up.className = 'fx-top'
+      up.setAttribute('aria-hidden','true')
+      const arrow = document.querySelector('.back-to-top svg')
+      if (arrow) up.append(arrow.cloneNode(true))
+      else up.textContent = '↑'
+      stage.append(up)
+      return
+    }
+    const bar = makeHeader()
+    if (layer) {
+      const index = Number(layer[1])
+      const top = index === 1 ? 0 : Math.min(index * 12.5, 87.5)
+      bar.style.setProperty('--band-top', top + '%')
+      bar.style.setProperty('--band-height', index === 1 ? '25%' : '12.5%')
+    }
+    if (key === 'layers' || layer) {
+      applyHeader(bar)
+      detail.textContent = mode === 'blur'
+        ? t('第 ' + layerSelect.value + ' 层', 'Layer ' + layerSelect.value) + ' · ' + radii[layerSelect.selectedIndex] + 'px'
+        : mode === 'solid' ? t('纯色回退', 'Solid fallback') : t('透明原图', 'Transparent')
+    }
+    stage.append(bar)
+  }
+  function localPreview() {
+    const local = document.getElementById('effects-source-preview')
+    if (!local.hidden) draw(current, local.querySelector('.preview-stage'), local.querySelector('.preview-name'), local.querySelector('.preview-value'))
+  }
+  function show(key, refresh = false) {
+    if (key === current && !refresh) return
+    current = key
+    for (const token of page.querySelectorAll('[data-copy]')) {
+      token.toggleAttribute('data-preview', token.id === key)
+    }
+    draw(key, rail.querySelector('.fx-stage'), rail.querySelector('.fx-title'), rail.querySelector('.fx-detail'))
+    localPreview()
+  }
+  function choose(group, token) {
+    if (group !== readingGroup) {
+      readingGroup?.removeAttribute('data-reading-effect')
+      group?.setAttribute('data-reading-effect', '')
+      readingGroup = group
+    }
+    rail.classList.toggle('fx-idle', group?.dataset.effect === 'resources')
+    if (group?.dataset.effect === 'resources') return
+    show(token?.id || group?.dataset.effect || 'radius-media')
+  }
+  function at(element) {
+    if (!element) return null
+    return element.closest('[data-effect]') || element.querySelector('[data-effect]')
+  }
+  for (const group of groups) {
+    const select = event => {
+      const token = event.target.closest('[data-copy]')
+      choose(group, token)
+    }
+    group.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse') select(event)
+    })
+    group.addEventListener('focusin', select)
+    group.addEventListener('click', select)
+  }
+  function syncReading() {
+    pending = 0
+    if (!active) return
+    const line = document.querySelector('body > .home-header').getBoundingClientRect().bottom + 44
+    let group = groups[0]
+    for (const item of groups) {
+      if (item.getBoundingClientRect().top <= line) group = item
+    }
+    if (group !== readingGroup) choose(group)
+  }
+  function schedule() {
+    if (active && !pending) pending = requestAnimationFrame(syncReading)
+  }
+  window.addEventListener('scroll', schedule, {passive:true})
+  window.addEventListener('resize', schedule)
+  page.addEventListener('effect-preview', localPreview)
+  return {
+    select(button) { choose(at(button), button) },
+    activate(on, target) {
+      active = on
+      if (!on) return
+      if (target?.id === 'blur-fallback') {
+        mode = 'solid'
+        updateLab()
+      } else if (target?.id.startsWith('blur-layer-') && target.matches('[data-copy]')) {
+        mode = 'blur'
+        layerSelect.value = target.id.slice('blur-layer-'.length)
+        updateLab()
+      }
+      const group = at(target) || (target?.closest('.case-source') ? groups[groups.length - 1] : groups[0])
+      if (!current) show('radius-media')
+      choose(group, target?.matches('[data-copy]') ? target : null)
+    }
+  }
+}
+
+// Motion examples share the homepage view timeline, header styles and About disclosure.
+function setupMotion(english) {
+  const t = (zh,en) => english ? en : zh
+  const page = document.getElementById('motion')
+  const frame = page.querySelector('iframe')
+  const progress = page.querySelector('#motion-progress')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const narrow = matchMedia('(max-width: 699px)')
+  const example = page.querySelector('[data-accordion]')
+  const details = example.querySelector('details')
+  const instant = page.querySelector('#motion-reduce')
+  const chart = page.querySelector('.motion-timing')
+  const timeline = chart.querySelector('dl')
+  const supportsScroll = CSS.supports('animation-timeline: view()') &&
+    CSS.supports('animation-range: entry-crossing 0% entry-crossing 100px') &&
+    CSS.supports('view-timeline-inset: 0px 20px')
+
+  page.querySelector('.doc-tools button').onclick = () => document.getElementById('open-search').click()
+
+  // Shift only the virtual lower edge of the gallery's view timeline. The actual
+  // homepage owns the easing, stagger, image scale and scroll distances.
+  function scrub() {
+    const grid = frame.contentDocument?.getElementById('featured-gallery')
+    if (!grid || !frame.clientWidth || !supportsScroll || reduced.matches) return
+    const height = frame.clientHeight
+    const length = Math.min(440, height * .56) + (grid.children.length - 1) * Math.min(32, height * .04)
+    const edge = grid.getBoundingClientRect().top + length * progress.valueAsNumber / 100
+    grid.style.viewTimelineInset = '0px ' + (height - edge) + 'px'
+  }
+  function fitGallery() {
+    const group = frame.contentDocument?.querySelector('[data-sample-gallery]')
+    if (!group || !frame.clientWidth) return
+    frame.style.height = Math.ceil(group.getBoundingClientRect().bottom + frame.contentWindow.scrollY) + 'px'
+    scrub()
+  }
+  const observer = new ResizeObserver(fitGallery)
+  frame.onload = () => {
+    const group = frame.contentDocument?.querySelector('[data-sample-gallery]')
+    if (!group) return
+    frame.contentDocument.body.dataset.cardSample = 'motion'
+    observer.observe(group)
+    fitGallery()
+  }
+  progress.oninput = scrub
+
+  let closing = false
+  function drawTiming() {
+    const style = getComputedStyle(example)
+    const pace = parseFloat(style.getPropertyValue('--pace'))
+    const ms = name => Math.round(parseFloat(style.getPropertyValue('--' + name)) * pace)
+    const full = parseFloat(style.getPropertyValue('--accordion-open'))
+    const panel = ms(closing ? 'accordion-close' : 'accordion-open')
+    const delay = closing ? 0 : ms('accordion-stagger')
+    const line = closing ? Math.round(panel * .4) : ms('duration-normal')
+    chart.querySelector('strong').textContent = closing ? t('收起时序','Closing') : t('展开时序','Opening')
+    chart.querySelector('.motion-pace').textContent = !pace ? t('即时切换','Instant') :
+      pace < 1 ? t('窄屏 · 时长缩短 25%','Small screen · 25% shorter') : t('桌面 · 标准时长','Desktop · Standard timing')
+    timeline.replaceChildren()
+    for (const [name, duration, start] of [
+      [t('面板高度','Panel'),panel,0],
+      [t('图标旋转','Icon'),ms('accordion-icon'),0],
+      [t('标题变色','Title'),ms('accordion-title'),0],
+      [t('第一段','Paragraph 1'),line,0],
+      [t('第二段','Paragraph 2'),line,delay],
+      [t('项目链接','Project link'),line,delay * 2]
+    ]) {
+      const row = document.createElement('div')
+      row.innerHTML = '<dt></dt><dd><i aria-hidden="true"></i><span></span></dd>'
+      row.querySelector('dt').textContent = name
+      row.querySelector('i').style.setProperty('--from', start / full * 100 + '%')
+      row.querySelector('i').style.setProperty('--length', duration / full * 100 + '%')
+      row.querySelector('span').textContent = duration ? start + '–' + (start + duration) + ' ms' : '0 ms'
+      timeline.append(row)
+    }
+  }
+  // During a closing transition the native details element is still open.
+  new MutationObserver(() => {
+    closing = !details.open || !!details.querySelector('.accordion-track[inert]')
+    drawTiming()
+  }).observe(details, {attributes:true, subtree:true, attributeFilter:['open','inert']})
+
+  function preferences() {
+    const available = supportsScroll && !reduced.matches
+    progress.closest('ds-slider').hidden = !available
+    page.querySelector('.motion-static').hidden = available
+    instant.disabled = reduced.matches
+    if (reduced.matches) instant.checked = true
+    example.classList.toggle('motion-instant', instant.checked)
+    drawTiming()
+    scrub()
+  }
+  instant.onchange = preferences
+  reduced.onchange = () => {
+    instant.checked = reduced.matches
+    preferences()
+  }
+  narrow.onchange = drawTiming
+  function loadGallery() {
+    if (!page.hidden && !frame.hasAttribute('src')) frame.src = 'index.html?card-sample=segway&lang=' + t('zh','en')
+  }
+  return () => {
+    if (document.readyState === 'complete') loadGallery()
+    else window.addEventListener('load', loadGallery, {once:true})
+    preferences()
+    fitGallery()
   }
 }

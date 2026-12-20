@@ -107,10 +107,11 @@
     const [elapsed, total] = bar.querySelectorAll('.film-time span')
     const duration = () => Number.isFinite(video.duration) ? video.duration : Number(video.dataset.duration)
     let frame, idle, pendingSeek, localFile
-    // The local static server ignores Range. Buffer only short, same-origin
-    // preview clips after an explicit gesture. Deployed URLs stream natively.
+    // The local static server ignores Range. Buffer short clips and opted-in
+    // demos on first use in local previews. Deployed URLs stream natively.
     const useLocalFile = ['127.0.0.1','localhost','[::1]'].includes(location.hostname)
-      && new URL(video.src).origin === location.origin && duration() <= 15
+      && new URL(video.src).origin === location.origin
+      && (duration() <= 15 || video.hasAttribute('data-buffer-local'))
     function prepare() {
       if (!useLocalFile) return
       localFile ??= fetch(video.src).then(async response => {
@@ -156,7 +157,7 @@
     }
     async function toggle() {
       if (!video.paused) return video.pause()
-      if (useLocalFile) await prepare()
+      if (useLocalFile && !video.readyState) await prepare()
       video.play().catch(error => {
         if (error.name !== 'AbortError') nativeFallback()
       })
@@ -227,13 +228,39 @@
       if (!video.paused && !seek.matches(':active')) player.classList.add('film-idle')
     })
     player.addEventListener('focusin', reveal)
-    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause() })
+    // Decorative reels may start in view. Keep a manual pause across scrolls.
+    const playInView = video.hasAttribute('data-play-in-view')
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    let resume = playInView && !motion.matches && !navigator.connection?.saveData
+    const inView = () => !document.hidden && (visible || player.matches(':fullscreen') || video.webkitDisplayingFullscreen)
+    async function syncPlayback() {
+      if (!inView()) {
+        if (playInView && !motion.matches && !video.paused) resume = true
+        video.pause()
+      } else if (resume) {
+        if (useLocalFile && !video.readyState) await prepare()
+        // The viewer may have left the example while the local file was loading.
+        if (!resume || !inView()) return
+        resume = false
+        video.play().catch(() => { /* The play button remains available. */ })
+      }
+    }
+    if (playInView) {
+      video.loop = !motion.matches
+      motion.addEventListener('change', () => {
+        video.loop = !motion.matches
+        if (motion.matches) { resume = false; video.pause() }
+      })
+    }
+    document.addEventListener('visibilitychange', syncPlayback)
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && video.dataset.poster && !video.poster) video.poster = video.dataset.poster
-      if (!entry.isIntersecting && !player.matches(':fullscreen') && !video.webkitDisplayingFullscreen) video.pause()
-    }).observe(player)
+      visible = entry.isIntersecting && (!playInView || entry.intersectionRatio >= .35)
+      syncPlayback()
+    }, {threshold: playInView ? [0, .35] : 0}).observe(player)
     new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
-    video.addEventListener('ended', () => { player.style.backgroundImage = 'url("' + video.poster + '")' })
+    if (!playInView) video.addEventListener('ended', () => { player.style.backgroundImage = 'url("' + video.poster + '")' })
     labels()
     progress()
     player.append(bar)

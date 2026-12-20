@@ -12,19 +12,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zhenli Liu 个人网站的设计规范与 Design Token Library">
   <title>Design System | Zhenli Liu</title>
-  <link rel="stylesheet" href="design-tokens.css?v=gallery-radius">
+  <link rel="stylesheet" href="design-tokens.css?v=card-type">
   <link rel="stylesheet" href="shared-header.css">
   <link rel="stylesheet" href="header-glass.css?v=tate">
-  <link rel="stylesheet" href="design-system.css?v=slider">
+  <link rel="stylesheet" href="design-system.css?v=volume-panel">
   <link rel="stylesheet" href="slider.css">
   <script defer src="slider.js"></script>
   <link rel="stylesheet" href="layout-preview.css?v=scroll-preview">
-  <link rel="stylesheet" href="typography-preview.css?v=spacing">
+  <link rel="stylesheet" href="typography-preview.css?v=single-ink">
   <link rel="stylesheet" href="spacing.css">
 <link rel="stylesheet" href="main-header.css?v=wide-layout">
   <link rel="stylesheet" href="principles.css">
   <script defer src="principles.js"></script>
-  <link rel="stylesheet" href="brand.css?v=footer-links">
+  <script defer data-sound-preview src="home-sound.js?v=sound-guide"></script>
+  <link rel="stylesheet" href="brand.css?v=brand-film">
   <script defer src="brand-aura.js"></script>
 <link rel="stylesheet" href="accordion.css">
 <script defer src="accordion.js"></script>
@@ -35,8 +36,8 @@
 <link rel="stylesheet" href="method-card.css">
 <script defer src="method-card.js"></script>
 <script defer src="ninebot-methods.js"></script>
-  <script defer src="brand.js?v=preview-fit"></script>
-<script src="site-navigation.js?v=scroll-top-2"></script><link rel="stylesheet" href="section-navigation.css"><link rel="stylesheet" href="site-footer.css?v=spacing">
+  <script defer src="brand.js?v=sound-guide"></script>
+<script src="site-navigation.js?v=scroll-top-2"></script><link rel="stylesheet" href="section-navigation.css"><link rel="stylesheet" href="site-footer.css?v=logo-sizing">
 <link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js?v=volume-panel"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="video-player.css?v=shared-volume"><script defer src="video-player.js?v=shared-volume"></script></head>
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
@@ -48,13 +49,14 @@
           <summary><span data-en="Getting Started">入门</span></summary>
           <a href="#overview"><span data-en="Overview">概览</span></a>
           <a href="#principles"><span data-en="Design Principles">设计原则</span></a>
-          <a href="#adoption"><span data-en="Using Tokens">使用变量</span></a>
+          <a href="#adoption"><span data-en="Design Tokens">认识设计变量</span></a>
         </details>
         <details class="nav-group"><summary><span data-en="Brand Identity">品牌识别</span></summary>
           <a href="#brand-concept"><span data-en="Brand Concept">品牌理念</span></a>
           <a href="#brand-mark"><span data-en="Brand Mark">品牌标识</span></a>
           <a href="#brand-language"><span data-en="Visual Language">视觉语言</span></a>
           <a href="#brand-motion"><span data-en="Motion & Interaction">动效与交互</span></a>
+          <a href="#brand-sound"><span data-en="Sound Design">音效设计</span></a>
           <a href="#brand-applications"><span data-en="Applications">品牌应用</span></a>
 
         </details>
@@ -69,6 +71,7 @@
         </details>
         <details class="nav-group">
           <summary><span data-en="Components">组件</span></summary>
+          <a href="#component-index"><span data-en="Component Index">组件总览</span></a>
           <a href="#site-header"><span data-en="Header">页头</span></a>
           <a href="#site-navigation"><span data-en="Navigation">主导航</span></a>
           <a href="#buttons"><span data-en="Buttons">按钮</span></a>
@@ -79,6 +82,7 @@
           <a href="#copy-panel"><span data-en="Tabbed Copy Panel">分栏复制面板</span></a>
           <a href="#gallery"><span data-en="Gallery">极简画廊</span></a>
           <a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
+          <a href="#logo-wall"><span data-en="Logo Wall">品牌与机构展示</span></a>
           <a href="#footer"><span data-en="Footer">页脚</span></a>
         </details>
         <details class="nav-group">
@@ -89,16 +93,45 @@
     </aside>
     <main id="main" tabindex="-1">
       <div id="overview">
-        <h1><span data-en="Overview">概览</span></h1>
-<p><span data-en="Start with the design principles, then explore the rules behind the interface and the case studies.">从设计原则出发，了解作品集界面与案例内容的设计规则。</span></p>
+        <h1><span data-en="Design System">设计系统</span></h1>
+        <p data-en="From the sounds on the homepage to the colours in the navigation, explore how Zhenli Liu’s portfolio looks, sounds and responds.">从首页的提示音到导航的颜色，这里记录了 Zhenli Liu 作品集的设计规则和使用实例。</p>
+        <a class="start-concept b-poster dark" href="#brand-concept" aria-label="Quiet Radicalism · 克制的先锋性 · 品牌理念" data-en-label="Quiet Radicalism · Brand Concept">
+          <span class="bp-art" aria-hidden="true">
+            <img src="assets/brand-glow-halo.svg" alt="" draggable="false">
+            <img src="assets/brand-glow-core.svg" alt="" draggable="false">
+          </span>
+          <span class="bp-bloom" aria-hidden="true"></span>
+          <span class="bp-copy">
+            <span lang="en" class="bp-title"><span data-line="Quiet Radicalism">Quiet Radicalism</span></span>
+          </span>
+          <span class="start-concept-caption">
+            <span lang="zh-Hans">克制的先锋性</span>
+            <span data-en="Brand Concept">品牌理念</span>
+          </span>
+        </a>
+        <div class="start-links">
+          <a href="#brand-sound">
+            <span class="start-notes" aria-hidden="true"></span>
+            <strong data-en="Listen to the sounds">试听首页音效</strong>
+          </a>
+          <a href="#colors">
+            <span class="start-colours" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong data-en="Explore colours">查看色彩变量</strong>
+          </a>
+          <a href="#component-index">
+            <span class="start-controls ci-buttons" aria-hidden="true"></span>
+            <strong data-en="Try the components">试用网站组件</strong>
+          </a>
+        </div>
 <h2 id="contents"><span data-en="Table of contents">目录</span></h2>
 <div class="topic-index">
 <div><h3><span data-en="Getting Started">入门</span></h3><div><a href="#principles"><span data-en="Design Principles">设计原则</span></a>
-<a href="#adoption"><span data-en="Using Tokens">使用变量</span></a></div></div>
+<a href="#adoption"><span data-en="Design Tokens">认识设计变量</span></a></div></div>
 <div><h3><span data-en="Brand Identity">品牌识别</span></h3><div><a href="#brand-concept"><span data-en="Brand Concept">品牌理念</span></a>
 <a href="#brand-mark"><span data-en="Brand Mark">品牌标识</span></a>
 <a href="#brand-language"><span data-en="Visual Language">视觉语言</span></a>
 <a href="#brand-motion"><span data-en="Motion & Interaction">动效与交互</span></a>
+<a href="#brand-sound"><span data-en="Sound Design">音效设计</span></a>
 <a href="#brand-applications"><span data-en="Applications">品牌应用</span></a>
 </div></div>
 <div><h3><span data-en="Foundations">设计基础</span></h3><div><a href="#colors"><span data-en="Color">色彩</span></a>
@@ -107,7 +140,8 @@
 <a href="#layout"><span data-en="Layout">布局</span></a>
 <a href="#effects"><span data-en="Effects">视觉效果</span></a>
 <a href="#motion"><span data-en="Motion">动效</span></a></div></div>
-<div><h3><span data-en="Components">组件</span></h3><div><a href="#site-header"><span data-en="Header">页头</span></a>
+<div><h3><span data-en="Components">组件</span></h3><div><a href="#component-index"><span data-en="Component Index">组件总览</span></a>
+<a href="#site-header"><span data-en="Header">页头</span></a>
 <a href="#site-navigation"><span data-en="Navigation">主导航</span></a>
 <a href="#buttons"><span data-en="Buttons">按钮</span></a>
 <a href="#slider"><span data-en="Slider">滑杆</span></a>
@@ -116,7 +150,8 @@
 <a href="#method-card"><span data-en="Method Card">方法卡片</span></a>
           <a href="#copy-panel"><span data-en="Tabbed Copy Panel">分栏复制面板</span></a>
           <a href="#gallery"><span data-en="Gallery">极简画廊</span></a>
-          <a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
+<a href="#video-player"><span data-en="Video Player">视频播放器</span></a>
+<a href="#logo-wall"><span data-en="Logo Wall">品牌与机构展示</span></a>
 <a href="#footer"><span data-en="Footer">页脚</span></a></div></div>
 <div><h3><span data-en="Resources">资源</span></h3><div><a href="#changelog"><span data-en="Changelog">更新记录</span></a></div></div>
 </div>
@@ -143,11 +178,14 @@
 <p><span data-en="My work is grounded in structure, clarity, and deliberate decisions.">我习惯用理性建立秩序，<br>用克制保持清晰。</span></p><p><span data-en="Beneath that discipline lives a curiosity for the unexpected — saturated colors, experimental interactions, and new ways of seeing and thinking.">在这套严谨的结构之下，我始终保留着对未知的好奇、对感知的敏锐，以及对实验性表达的兴趣。</span></p><p><span data-en="Restraint creates space for expression.">克制，为表达留出空间。</span></p>
 </div>
 <h2><span data-en="Identity and expression">身份与表达</span></h2><div class="b-line"><span data-en="Who I am">我的身份</span><strong>Designerly Researcher</strong></div><div class="b-line"><span data-en="How I think">我的思考方式</span><strong>Thinking in systems.<br>Speaking through design.</strong></div><div class="b-line"><span data-en="How I express">我的表达方式</span><strong>Quiet Radicalism</strong></div>
-<h2><span data-en="Brand personality">品牌气质</span></h2><p><span data-en="A precise grid holds vivid color. As the pointer approaches the restrained typography, light moves through the letters. Five symbols share a geometric rule and regroup into an interactive orbit.">网格精确，色彩鲜活。排版保持克制，鼠标靠近时，字形里的光开始流动。五个符号遵循同一套几何规则，也可以重新组合成一个可探索的圆盘。</span></p>
-<picture class="b-sequence">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand-orbit.webp">
-  <img loading="lazy" width="960" height="480" src="assets/brand-sequence-zh.gif" alt="Zhenli. 字标淡出，五个设计原则围绕标识聚合，再展开成首页色块" data-en-label="The Zhenli. wordmark fades, five principles orbit the mark, then unfold into the homepage strip.">
-</picture>
+<h2 id="brand-personality"><span data-en="Brand personality">品牌气质</span></h2>
+<p><span data-en="A black wordmark gives way to a ring of light. As each symbol reaches the right side of the ring, its design principle appears. The five symbols line up and fill the screen with colour. In the end, they gather into a single dot.">黑色字标淡出，光环亮起。高光沿着圆环流动，五个符号依次转到右侧，带出各自的设计原则。随后，符号排成一行，色彩铺满画面，再收拢成字标末尾的句点。</span></p>
+<div class="b-sequence film-player">
+  <video controls muted playsinline preload="none" width="1920" height="960" data-duration="15" data-play-in-view
+    data-poster="assets/video/brand-orbit.png" src="assets/video/brand-personality-zh.mp4"
+    aria-label="品牌气质短片。五个符号沿圆盘依次展示克制、系统、思考、共情与意图，最后呈现「以系统思考，以设计表达」。"
+    data-en-label="Brand personality film. Five orbiting symbols introduce restraint, systems, thinking, empathy and intent before revealing Thinking in systems. Speaking through design."></video>
+</div>
 <footer><a href="#principles">← <span data-en="Design Principles">设计原则</span></a><a href="#brand-mark"><span data-en="Brand Mark">品牌标识</span> →</a></footer></section>
 <section class="brand-topic" id="brand-mark" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Brand Mark">品牌标识</span></h1>
 <div class="b-tools" role="group" aria-label="标识视图" data-en-label="Mark views">
@@ -216,10 +254,66 @@
 <section class="brand-topic" id="brand-motion" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Motion & Interaction">动效与交互</span></h1>
 <p><span data-en="The opening gathers five design principles into an orbit, then unfolds them into a row for reading. Scrub through the sequence or try the halo effect below.">开场时，五条设计原则先聚成圆盘，再展开为便于阅读的横排。拖动时间轴拆解过程，或在下方试调光环效果。</span></p>
 <iframe id="halo-playground" data-lab title="品牌动画与光环实验区" data-en-label="Brand motion and halo playground" height="980"></iframe><h2><span data-en="Interaction rules">交互规则</span></h2><p><span data-en="The wordmark leads into the logo and halo. Five symbols unfold into the strip. After playback, hover or tap the wordmark to regroup them. Leave or press Esc to return.">开场先显示字标，再出现标识与光环。五个符号从圆盘展开为色块。播放结束后，悬停或点击字标重新聚合，移出或按 Esc 返回。</span></p><p><span data-en="A 680ms hover opens the orbit. On a principle, the headline shows its slogan. Reduced motion skips the opening.">指针停留 680ms 后展开圆盘。触及原则时，标题切换为对应宣言。开启减少动态效果时直接显示首页。</span></p>
-<footer><a href="#brand-language">← <span data-en="Visual Language">视觉语言</span></a><a href="#brand-applications"><span data-en="Applications">品牌应用</span> →</a></footer></section>
+<footer><a href="#brand-language">← <span data-en="Visual Language">视觉语言</span></a><a href="#brand-sound"><span data-en="Sound Design">音效设计</span> →</a></footer></section>
+<section class="brand-topic" id="brand-sound" data-keywords="品牌识别 音效设计 声音 试听 圆盘 音符 提示音 音高 Brand identity sound design audio Web Audio cues notes">
+  <h1><span data-en="Sound Design">音效设计</span></h1>
+  <p><span data-en="A click marks the start of a turn. When the dial stops, the selected symbol plays its note. Press once to listen and again to stop.">圆盘转动时会发出咔嗒声，停稳后响起对应的音符。点击试听，再点一次停止。</span></p>
+  <div class="cue-list" role="group" aria-label="首页音效" data-en-label="Homepage sounds">
+    <button type="button" data-cue="intro" aria-pressed="false">
+      <span class="cue-icon" aria-hidden="true"></span>
+      <span class="cue-label"><span data-en="Opening">首页开场</span><small data-en="Two chimes, a swelling chord and five quick pulses.">两声清音与和弦交叠，随后响起五次短音。</small></span>
+      <svg class="cue-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="cue-length"></span>
+    </button>
+    <button type="button" data-cue="open" aria-pressed="false">
+      <span class="cue-icon" aria-hidden="true"></span>
+      <span class="cue-label"><span data-en="Open dial">展开圆盘</span><small data-en="A low note rises into a pair of brighter tones.">低音起头，两声清亮的高音向上展开。</small></span>
+      <svg class="cue-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="cue-length"></span>
+    </button>
+    <button type="button" data-cue="turn" aria-pressed="false">
+      <span class="cue-icon" aria-hidden="true"></span>
+      <span class="cue-label"><span data-en="Turn dial">转动圆盘</span><small data-en="A short tick marks the start of a turn.">选择另一个符号时，短促的咔嗒声提示转动开始。</small></span>
+      <svg class="cue-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="cue-length"></span>
+    </button>
+    <button type="button" data-cue="close" aria-pressed="false">
+      <span class="cue-icon" aria-hidden="true"></span>
+      <span class="cue-label"><span data-en="Close dial">收起圆盘</span><small data-en="A high note falls back to a lower F.">高音落回低音，圆盘收起。</small></span>
+      <svg class="cue-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="cue-length"></span>
+    </button>
+  </div>
+  <div class="header-caption">
+    <span id="cue-status" role="status"></span>
+    <a href="index.html#hero" data-en="Open homepage ↗">查看首页 ↗</a>
+  </div>
+  <h2><span data-en="Five symbols, five notes">五个符号，五个音符</span></h2>
+  <p><span data-en="Hovering over a symbol or focusing it with the keyboard plays a soft note. Selecting it gives the same pitch more emphasis. Try both versions below.">鼠标悬停或用键盘聚焦符号时，音符轻响。选中时，音高不变，声音更响。切换下方两种状态，点击同一符号对比。</span></p>
+  <div class="catalog-tools">
+    <div class="catalog-filters" role="group" aria-label="音符状态" data-en-label="Note feedback">
+      <button type="button" aria-pressed="true" data-accent="soft" data-en="Hover or focus">悬停或聚焦</button>
+      <button type="button" aria-pressed="false" data-accent="strong" data-en="Select">选中</button>
+    </div>
+  </div>
+  <div class="sound-keys" role="group" aria-label="设计原则音符" data-en-label="Design principle notes">
+    <button type="button" data-note="0" aria-pressed="false"><span class="note-name"></span><span class="note-pitch">F3</span></button>
+    <button type="button" data-note="1" aria-pressed="false"><span class="note-name"></span><span class="note-pitch">C4</span></button>
+    <button type="button" data-note="2" aria-pressed="false"><span class="note-name"></span><span class="note-pitch">G4</span></button>
+    <button type="button" data-note="3" aria-pressed="false"><span class="note-name"></span><span class="note-pitch">D4</span></button>
+    <button type="button" data-note="4" aria-pressed="false"><span class="note-name"></span><span class="note-pitch">A4</span></button>
+  </div>
+  <h2><span data-en="When the homepage stays quiet">首页何时保持安静</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Opening">进入首页</dt><dd data-en="If the browser blocks sound, the opening cue is skipped. It will not play on the next click. Reduced motion skips the opening sequence and its sound.">浏览器限制自动播放时，跳过开场音，后续点击也不会补播。开启「减少动态效果」后，开场动画和开场音一起跳过。</dd></div>
+    <div><dt data-en="Repeated notes">快速划过</dt><dd data-en="Repeated triggers of one symbol within 240 ms are ignored. Different symbols need at least 65 ms between notes.">同一符号在 240 毫秒内重复触发只响一次。划过不同符号时，两个音符至少间隔 65 毫秒。</dd></div>
+    <div><dt data-en="Other media">切换页面与播放媒体</dt><dd data-en="Sounds stop when the tab is hidden. While another video or audio clip on the page plays with sound, the dial stays quiet.">切到其他标签页时，音效停止。同页有视频或音频正在有声播放时，圆盘保持安静。</dd></div>
+  </dl>
+  <footer><a href="#brand-motion">← <span data-en="Motion & Interaction">动效与交互</span></a><a href="#brand-applications"><span data-en="Applications">品牌应用</span> →</a></footer>
+</section>
 <section class="brand-topic" id="brand-applications" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Applications">品牌应用</span></h1>
 <div class="b-tools"><button data-width="1280" aria-pressed="true">1280px</button><button data-width="768" aria-pressed="false">768px</button><button data-width="390" aria-pressed="false">390px</button></div><div class="b-window"><iframe data-home title="Homepage"></iframe></div><p><span data-en="This is the live homepage. The header keeps the standalone mark, narrow layouts hide the strip labels, and the headline stays on two lines.">预览使用真实首页。导航栏保留独立标识，窄屏隐藏色块标签，主标题始终分为两行。</span></p>
-<footer><a href="#principles">← <span data-en="Design Principles">设计原则</span></a></footer></section>
+<footer><a href="#brand-sound">← <span data-en="Sound Design">音效设计</span></a></footer></section>
 <section id="colors" data-initial-token="color-brand-blue" data-keywords="Color palette Quiet Radicalism mint pink blue gradient light dark 品牌色 中性色 色彩角色 渐变 光晕 深色模式">
 <h1 data-en="Color">色彩</h1>
 <p data-en="Quiet Radicalism starts with a quiet reading surface. Black, white and gray carry the text. Blue, mint and pink draw attention to the identity, a design principle or an action.">Quiet Radicalism 的色彩从阅读开始。黑白灰让文字清晰，蓝、薄荷绿和品红则把视线引向品牌标识、设计原则和可操作的细节。</p>
@@ -415,15 +509,8 @@
 
 <h2 id="type-practice"><span data-en="In Practice">实际应用</span></h2>
 <h3 data-en="From project card to case study">从项目卡片到案例页</h3>
-<p><span data-en="The card pairs a project name with its year. The case title describes the goal, and the summary explains the work. Both examples scale to this column.">卡片用项目名和年份帮助读者辨认作品。案例主标题点出项目目的，摘要再交代研究与设计内容。以下示例按文档栏宽缩放。</span></p>
-<a class="type-project" href="tate.html"><img src="assets/figma/e3462.webp" srcset="assets/figma/e3462-640w.webp 640w, assets/figma/e3462.webp 1104w" sizes="100vw" alt="" loading="lazy" width="552" height="350"><div class="type-caption"><h3 data-en="Tate Date - UX for Museum" data-zh="Tate Date — 博物馆用户体验">Tate Date - UX for Museum</h3><time>2024</time></div><span class="type-open" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-<article class="type-intro">
-  <img loading="lazy" src="assets/figma/1ff85-640w.webp" width="640" height="640" alt="两位观众通过一件艺术品互动" data-en-label="Two visitors connecting through a shared artwork">
-  <div>
-    <h3 data-en="Connecting people through art">以艺术 连接人与人</h3>
-    <p class="type-summary"></p>
-  </div>
-</article>
+<p><span data-en="In More Projects, the Tate Date card pairs the project name with the year. The case study opens with a large title in black, followed by a summary and credits in smaller type.">首页「更多项目」的竖卡列出项目名和年份。案例页用黑色大标题点出设计目标，摘要介绍研究与设计过程，下方用小字标注角色与团队。</span></p>
+<div class="type-practice"></div>
 <h3 id="type-guidance" data-en="Contact">联系</h3>
 <p><span data-en="The footer returns to Albert Sans at weight 400, with a line height of 0.98 and tracking of −0.07em. Its title scales with the column, while the email stays at reading size.">页脚标题回到 Albert Sans，字重 400，行高 0.98，字距 −0.07em。标题随栏宽放大，邮箱地址保持正文字号。</span></p>
 <h3 data-en="Typography resources">排版资源</h3>
@@ -508,7 +595,7 @@
 </section>
 <section id="layout" data-keywords="Layout Foundations Grid System Responsive Behavior Page Layouts Case Study Layout Tate Date cover homepage about design system breakpoints 案例页布局 栅格 断点 目录 响应式 首页 关于 设计系统 封面">
 <h1><span data-en="Layout">布局</span></h1>
-<h2 id="case-usage"><span data-en="Usage">用于</span></h2>
+<h2 id="case-usage"><span data-en="Usage">使用场景</span></h2>
 <p><span data-en="Use Tate Date to see how a portfolio case study is laid out, then compare its grid with the homepage, About and the design system.">以 Tate Date 为例，对照案例页、首页、关于页和设计系统的布局。</span></p>
 <p><a class="case-reference" href="tate.html"><span data-en="View Tate Date">查看 Tate Date</span></a></p>
 
@@ -702,96 +789,456 @@
 <h3 id="layout-resources"><span data-en="Layout resources">布局资源</span></h3>
 </section>
 <section id="effects" data-keywords="effects radius elevation transparency 阴影 圆角 透明度 毛玻璃 渐进模糊 渐进式模糊 progressive blur backdrop-filter mask-image">
-  <h1><span data-en="Effects">视觉效果</span></h1>
-  <p class="section-note"><span data-en="Backdrop blur keeps controls in focus while preserving the colors of the image behind them.">背景模糊让前景控件保持清晰，同时保留后方图片的色彩。</span> <a href="#header-demo"><span data-en="Try the scrolling header →">在顶部导航中试滚动 →</span></a></p>
-<h2 id="radius"><span data-en="Radius">圆角</span></h2>
-<div class="row"><span><span data-en="Media radius">媒体圆角</span></span><button type="button" class="copy" data-copy="--radius-media" aria-label="复制 --radius-media" style="--sample:var(--radius-media)"><code>--radius-media</code><span class="value">0px</span></button></div>
-<div class="row"><span><span data-en="Control radius">控件圆角</span></span><button type="button" class="copy" data-copy="--radius-control" aria-label="复制 --radius-control" style="--sample:var(--radius-control)"><code>--radius-control</code><span class="value">4px</span></button></div>
-<h2 id="elevation"><span data-en="Elevation">层次与阴影</span></h2>
-<p><span data-en="Separate flat surfaces with spacing or a divider. Reserve shadows for floating controls.">用留白或分隔线区分平面内容。阴影留给浮层控件。</span></p>
-<h2 id="transparency"><span data-en="Transparency">透明度</span></h2>
-<p><span data-en="Let the cover show through the header. Check icon contrast against both light and dark images.">让封面透过顶部导航显示，并在深浅两种图片上检查图标对比度。</span></p>
-  <h2 id="progressive-blur"><span data-en="Progressive blur">渐进模糊</span></h2>
-  <p><span data-en="Eight layers run from the top edge down to the content. Select a radius to copy its CSS variable.">从上到下排列八层背景滤镜。第一层靠近视口顶部，最后一层贴近内容。点击数值复制对应的 CSS 变量。</span></p>
-  <ol class="blur-scale" aria-label="各层模糊半径，从顶部到底部" data-en-label="Blur radii from top to bottom">
-    <li><button class="copy" type="button" data-copy="--blur-layer-1" aria-label="复制 --blur-layer-1"><code>--blur-layer-1</code><span class="value">64px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-2" aria-label="复制 --blur-layer-2"><code>--blur-layer-2</code><span class="value">32px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-3" aria-label="复制 --blur-layer-3"><code>--blur-layer-3</code><span class="value">16px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-4" aria-label="复制 --blur-layer-4"><code>--blur-layer-4</code><span class="value">8px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-5" aria-label="复制 --blur-layer-5"><code>--blur-layer-5</code><span class="value">4px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-6" aria-label="复制 --blur-layer-6"><code>--blur-layer-6</code><span class="value">2px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-7" aria-label="复制 --blur-layer-7"><code>--blur-layer-7</code><span class="value">1px</span></button></li>
-    <li><button class="copy" type="button" data-copy="--blur-layer-8" aria-label="复制 --blur-layer-8"><code>--blur-layer-8</code><span class="value">0.5px</span></button></li>
-  </ol>
-  <h2 id="blur-mask"><span data-en="Masks &amp; boundaries">蒙版与边界</span></h2>
-  <p><span data-en="Overlap adjacent layers with vertical gradient masks. Each transition spans 12.5% of the container height. Keep the filters behind text and controls, clip them to the container, and let pointer events pass through.">用纵向渐变蒙版衔接相邻层，每段过渡占容器高度的 12.5%。将滤镜放在文字和控件后方，限制在容器内部，并让指针事件穿透滤镜层。</span></p>
-  <h2 id="blur-fallback"><span data-en="Compatibility &amp; readability">兼容与可读性</span></h2>
-  <p><span data-en="Use the page background when backdrop filters are unavailable. Check text contrast over both light and dark images.">浏览器缺少背景滤镜支持时，使用页面底色。用深浅不同的图片检查前景文字的对比度。</span></p>
-</section>
-<section id="motion"><h1><span data-en="Motion">动效</span></h1>
-<p class="section-note"><span data-en="For background blur while scrolling, see">滚动时的背景虚化见</span> <a href="#progressive-blur"><span data-en="Effects · Progressive blur">视觉效果 · 渐进模糊</span></a><span data-en=".">。</span></p><p class="section-note"><span data-en="Keyboard focus adds an outline. Reduced motion sets transition durations to zero.">键盘焦点显示轮廓。开启减少动态效果时，过渡时长归零。</span></p>
+<h1 data-en="Effects">视觉效果</h1>
+<p id="effects-usage" data-en="Explore the edges of a case image, a floating control and the layers of the site header. Select an example or scroll to compare the corresponding design.">从案例配图、悬浮控件到站点页头，逐项查看效果用在什么地方。滚动正文或选择条目，预览会随之切换。</p>
+<div id="effects-anatomy">
+  <h2 id="radius" data-en="Case image edges">案例配图的边界</h2>
+  <div class="fx-block" data-effect="radius-media"><p data-en="Tate Date’s case images have square edges. The image meets the reading grid directly.">Tate Date 的案例配图使用直角，画面边缘直接对齐正文栅格。</p>
+    <button class="copy" type="button" data-copy="--radius-media" aria-label="复制 --radius-media"><code>--radius-media</code><span class="value">0px</span></button></div>
 
-<h2 id="group-control-min"><span data-en="Controls &amp; focus">控件与焦点</span></h2>
-<div class="row"><span><span data-en="Minimum target height">最小操作高度</span></span><button type="button" class="copy" data-copy="--control-min" aria-label="复制 --control-min" style="--sample:var(--control-min)"><code>--control-min</code><span class="value">44px</span></button></div>
-<div class="row"><span><span data-en="Focus outline">焦点轮廓</span></span><button type="button" class="copy" data-copy="--focus-width" aria-label="复制 --focus-width" style="--sample:var(--focus-width)"><code>--focus-width</code><span class="value">2px</span></button></div>
-<h2 id="header-motion"><span data-en="Header transitions">导航栏过渡</span></h2>
-<p class="section-note"><span data-en="Navigation text changes color while the language, search and arrow buttons change background. Both directions use 400ms ease, with no delay or movement.">左侧导航切换文字颜色，右侧语言、搜索和箭头切换底色。移入和移出均使用 400ms ease，无延迟，图标保持原位。</span></p>
-<div class="row"><span data-en="Header hover and focus">导航悬停与聚焦</span><button type="button" class="copy" data-copy="--motion-header" aria-label="复制 --motion-header"><code>--motion-header</code><span class="value">400ms ease</span></button></div>
-<h2 id="accordion-motion"><span data-en="Accordion transitions">折叠面板动效</span></h2>
-<p class="section-note"><span data-en="The panel opens with a decelerating curve. Each line fades in over 300ms, starting 40ms after the previous one. On close, the lines fade together as the panel folds.">面板以减速曲线展开。每项内容用 300ms 淡入，相邻两项间隔 40ms。收起时所有内容同步淡出，面板随之合拢。</span> <a href="#accordion"><span data-en="Try the accordion →">体验折叠面板 →</span></a></p>
-<div class="row"><span data-en="Expand panel">展开面板</span><button type="button" class="copy" data-copy="--accordion-open" aria-label="复制 --accordion-open"><code>--accordion-open</code><span class="value">480ms</span></button></div>
-<div class="row"><span data-en="Collapse panel">收起面板</span><button type="button" class="copy" data-copy="--accordion-close" aria-label="复制 --accordion-close"><code>--accordion-close</code><span class="value">340ms</span></button></div>
-<div class="row"><span data-en="Title color">标题变色</span><button type="button" class="copy" data-copy="--accordion-title" aria-label="复制 --accordion-title"><code>--accordion-title</code><span class="value">220ms</span></button></div>
-<div class="row"><span data-en="Icon rotation">图标旋转</span><button type="button" class="copy" data-copy="--accordion-icon" aria-label="复制 --accordion-icon"><code>--accordion-icon</code><span class="value">320ms</span></button></div>
+</div>
+<div class="fx-block" data-effect="shadow">
+  <h2 id="elevation" data-en="Elevation and shadow">层次与阴影</h2>
+  <p data-en="On a phone, the circular Back to top button floats over the case image. Its 2px downward shadow and fine border keep the edge visible over the photograph.">在手机上，「返回顶部」圆形按钮浮在案例图片之上。向下偏移 2px 的阴影和细描边让按钮边缘在照片上依然清楚。</p>
+</div>
+<div id="effects-variants">
+  <div class="fx-block" data-effect="header"><h2 id="transparency" data-en="Header transparency">页头透明度</h2>
+    <p data-en="The case cover shows through the navigation. The mark and labels sit above the filter and keep their sharp edges.">案例封面延伸到导航下方，颜色透过页头。标识与文字位于滤镜上层，边缘保持清晰。</p></div>
+  <div class="fx-block" data-effect="layers"><h2 id="progressive-blur" data-en="Progressive blur">渐进模糊</h2>
+    <p id="blur-mask" data-en="The 64px header uses eight overlapping filters. By default, blur halves at each step from 64px at the top to 0.5px at the bottom, gradually revealing the detail underneath.">64px 高的页头由八层渐变蒙版叠加。默认模糊半径从顶部的 64px 逐层减半，到底边只剩 0.5px，背景细节随之显现。</p>
+    <div class="blur-lab">
+      <div class="layout-tabs blur-scenes" role="group" aria-label="预览背景" data-en-label="Preview background">
+        <button type="button" data-scene="cover" aria-pressed="true" data-en="Case cover">案例封面</button>
+        <button type="button" data-scene="photo" aria-pressed="false" data-en="Photograph">展厅照片</button>
+        <button type="button" data-scene="type" aria-pressed="false" data-en="Typography">文字排版</button>
+        <button type="button" data-scene="grid" aria-pressed="false" data-en="Grid">细线网格</button>
+      </div>
+      <div class="blur-window" tabindex="0" role="region" aria-label="可滚动的页头预览" data-en-label="Scrollable header preview">
+        <div class="blur-content" aria-hidden="true"></div>
+      </div>
+      <div class="blur-settings">
+        <div class="blur-mode-row" id="blur-fallback">
+          <span data-en="Header">页头</span>
+          <div class="layout-widths blur-modes" role="group" aria-label="页头效果" data-en-label="Header effect">
+            <button type="button" data-blur-mode="blur" aria-pressed="true" data-en="Progressive blur">渐进模糊</button>
+            <button type="button" data-blur-mode="clear" aria-pressed="false" data-en="Transparent">透明原图</button>
+            <button type="button" data-blur-mode="solid" aria-pressed="false" data-en="Solid fallback">纯色回退</button>
+          </div>
+        </div>
+        <div class="blur-parameters">
+          <select id="blur-layer-select" aria-label="选择模糊层" data-en-label="Select a blur layer"><option value="1" data-en="Layer 1">第 1 层</option><option value="2" data-en="Layer 2">第 2 层</option><option value="3" data-en="Layer 3">第 3 层</option><option value="4" data-en="Layer 4">第 4 层</option><option value="5" data-en="Layer 5">第 5 层</option><option value="6" data-en="Layer 6">第 6 层</option><option value="7" data-en="Layer 7">第 7 层</option><option value="8" data-en="Layer 8">第 8 层</option></select>
+          <ds-slider data-suffix="px"><label for="blur-radius" data-en="Blur radius">模糊半径</label><input type="range" id="blur-radius" min="0" max="96" step="0.5" value="64"><output for="blur-radius">64px</output></ds-slider>
+        </div>
+        <div class="blur-meta">
+          <button class="copy" type="button" data-copy="--blur-layer-1" aria-label="复制 --blur-layer-1"><code>--blur-layer-1</code><span class="value">64px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-2" aria-label="复制 --blur-layer-2"><code>--blur-layer-2</code><span class="value">32px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-3" aria-label="复制 --blur-layer-3"><code>--blur-layer-3</code><span class="value">16px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-4" aria-label="复制 --blur-layer-4"><code>--blur-layer-4</code><span class="value">8px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-5" aria-label="复制 --blur-layer-5"><code>--blur-layer-5</code><span class="value">4px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-6" aria-label="复制 --blur-layer-6"><code>--blur-layer-6</code><span class="value">2px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-7" aria-label="复制 --blur-layer-7"><code>--blur-layer-7</code><span class="value">1px</span></button>
+          <button hidden class="copy" type="button" data-copy="--blur-layer-8" aria-label="复制 --blur-layer-8"><code>--blur-layer-8</code><span class="value">0.5px</span></button>
+          <button id="blur-reset" type="button" data-en="Reset radii">还原半径</button>
+        </div>
+        <p class="blur-hint" data-en="Scroll the background beneath the header and compare treatments at the same position.">在画面内滚动，然后切换页头效果，对照同一处背景。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="fx-block" data-effect="header"><h2 id="effects-guidance" data-en="Check on a real cover">在实际封面上检查</h2>
+<p data-en="Scroll a case image beneath the header and check the logo and navigation over both light and dark areas.">滚动案例页，让封面明暗不同的区域经过页头，检查标识与导航文字是否都清楚。</p>
+</div><h2 class="fx-block" data-effect="resources" id="effects-tokens" data-en="Effect resources">效果资源</h2>
+</section>
+<section id="motion" data-keywords="入场 画廊 缩放 悬停 交错 时长 缓动 减少动态效果 scroll hover easing stagger reduced motion">
+<h1><span data-en="Motion">动效</span></h1>
+<p id="motion-usage" data-en="On the homepage, scrolling reveals a project, hovering brings the image closer and the gallery indicator shows where you are. Try each interaction on the same cover.">在首页，向下滚动让项目进入视野，悬停可以看清封面细节，横向切换时圆点标出当前位置。在同一张封面上试试这三种变化。</p>
+<div id="motion-in-use">
+  <h2 id="gallery-motion" data-en="The homepage gallery">首页画廊</h2>
+  <div class="motion-gallery">
+    <div class="motion-frame"><iframe loading="lazy" title="首页精选作品画廊" data-en-label="Live Selected Works gallery"></iframe></div>
+    <ds-slider data-suffix="%"><label for="motion-progress" data-en="Scroll progress">滚动入场进度</label><input id="motion-progress" type="range" min="0" max="100" value="100"><output for="motion-progress">100%</output></ds-slider>
+    <p class="motion-static" hidden data-en="The gallery is shown in its final position. Scroll animation requires a supported browser and motion enabled.">当前展示入场完成后的画廊。滚动入场需要浏览器支持滚动动画，并允许动态效果。</p>
+  </div>
+  <dl class="accordion-spec" id="motion-anatomy">
+    <div><dt data-en="Scroll into view">滚动入场</dt><dd data-en="Move the slider back to the start. Cards rise and fade in one after another. The images shrink from 114% to 100%, settling just after the cards stop moving. Scrolling back reverses the sequence.">把滑杆拖回起点再向右推。卡片依次上移、淡入，封面从 114% 缩回原尺寸，比卡片稍晚停稳。反向拖动就能回看入场过程。</dd></div>
+    <div><dt data-en="Hover over a cover">悬停放大</dt><dd data-en="With a fine pointer, hover over the image. It scales to 104% in 650ms while the caption and frame stay still. On touch screens, tap once to open a case.">鼠标移入后，图片用 650ms 放大到 104%，标题和卡片边界保持原位。触屏上轻点一次即可打开案例。</dd></div>
+    <div><dt data-en="Switch projects">切换项目</dt><dd data-en="Use the arrows or swipe. The browser controls scroll speed. The nearest position is marked by a dot that takes on the theme accent and widens from 9px to 30px over 300ms.">点击箭头或横向滑动。滚动速度由浏览器决定。离当前位置最近的圆点切换到主题强调色，用 300ms 从 9px 延展到 30px。</dd></div>
+  </dl>
+</div>
+<h2 id="header-motion" data-en="Header transitions">导航栏过渡</h2>
+<p data-en="Hover or Tab through the links. Each takes 400ms to reach its own colour. Leaving restores the adaptive text colour immediately. The search button fades between background colours in both directions.">悬停或用 Tab 逐个聚焦导航链接。文字用 400ms 过渡到各自的强调色，移出后立即恢复与背景匹配的字色。搜索按钮的底色在移入和移出时都会渐变。</p>
+<div class="motion-header home-header">
+  <img src="assets/figma/5a36f.png" alt="" width="26" height="26">
+  <div class="site-nav" data-adaptive-ink="dark"><a class="nav-work" href="index.html">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></div>
+  <div class="doc-tools"><button type="button" aria-label="打开全站搜索" data-en-label="Open portfolio search" aria-haspopup="dialog"><img src="assets/search.svg" width="22" height="22" alt=""></button></div>
+</div>
+<p class="motion-caption" data-en="Open search with the magnifying glass. The dialog fades in and rises 9px in 250ms. Press Esc to close it.">点击放大镜打开全站搜索。弹窗在 250ms 内淡入并上移 9px，按 Esc 关闭。</p>
+<h2 id="accordion-motion" data-en="Accordion transitions">折叠面板动效</h2>
+<p data-en="Open the Volvo entry from About. The plus turns 45° as the panel opens. The two paragraphs and the link rise 6px, starting 40ms apart on desktop. Close it mid-way to reverse the movement.">展开 About 页的沃尔沃经历。加号旋转 45°，两段正文和项目链接依次上移 6px，桌面端每项相隔 40ms。展开到一半再次点击，面板会从当前位置收起。</p>
+<div class="motion-disclosure" id="motion-variants">
+  <div class="motion-options">
+    <span data-en="About · Work experience">About · 工作经历</span>
+    <label><input type="checkbox" id="motion-reduce"><span data-en="Reduce motion in this example">示例内减少动态效果</span></label>
+  </div>
+  <div class="accordion-demo motion-example" data-accordion><details><summary><span class="date" data-en="2024">2024</span><span class="role"><span data-en="UX Researcher">用户体验研究员</span><small data-en="Volvo Cars, APAC">Volvo Cars 亚太设计中心</small></span><img src="assets/figma/f7c7c.svg" alt="" class="expand-icon" width="13" height="13"></summary><div class="detail"><p data-en="Projects included: XC70 HMI Usability Test (Qual), HMI Feature AR-HUD Strategy Research (Quan), EX30 Product Evaluation (Mixed).">项目包括：XC70 HMI 可用性测试（定性）、AR-HUD 策略研究（定量）、EX30 产品评估（混合方法）。</p><p data-en="Led independent UX research initiatives—developed lightweight user insight cards and standardized reporting systems, enhancing cross-team visibility, reporting efficiency, and data-driven decision-making through interactive dashboards and structured frameworks.">独立推动用户体验研究，开发轻量化用户洞察卡片与标准化报告体系，通过交互式仪表盘和结构化框架，提升跨团队信息可见性、报告效率与数据驱动决策。</p><a href="volvo.html"><span data-en="See in details →">查看项目详情 →</span></a></div></details></div>
+  <div class="motion-timing">
+    <div class="motion-options"><strong></strong><span class="motion-pace"></span></div>
+    <dl></dl>
+  </div>
+</div>
+<h2 id="motion-guidance" data-en="Reduced motion">减少动态效果</h2>
+<p data-en="With reduced motion enabled, the gallery appears in place, covers stay still on hover and arrows jump directly to the next position. Search opens immediately. The accordion still opens and closes, and keyboard focus remains visible.">开启系统的「减少动态效果」后，画廊直接显示，悬停时封面保持原尺寸，点击箭头直接定位。搜索框即时打开，折叠面板仍可展开和收起，键盘焦点依然可见。</p>
+<p class="motion-links"><a href="#brand-motion" data-en="Brand opening and orbit →">品牌开场与圆盘交互 →</a><a href="#progressive-blur" data-en="Progressive blur →">页头渐进模糊 →</a></p>
+<h2 id="motion-tokens" data-en="Motion resources">动效资源</h2>
+<p data-en="Select a variable to copy its CSS reference. The cover zoom and search entrance have their own timings in the component styles.">点击变量可复制 CSS 引用。封面放大和搜索弹窗的时长分别写在组件样式里。</p>
+<div class="motion-tokens" id="group-duration-fast">
+<div class="row"><span data-en="Sidebar background">侧栏底色</span><button type="button" class="copy" data-copy="--duration-fast" aria-label="复制 --duration-fast"><code>--duration-fast</code><span class="value">180ms</span></button></div>
+<div class="row"><span data-en="Gallery dots and text reveal">画廊圆点与正文淡入</span><button type="button" class="copy" data-copy="--duration-normal" aria-label="复制 --duration-normal"><code>--duration-normal</code><span class="value">300ms</span></button></div>
+<div class="row"><span data-en="Navigation and button colour">导航文字与按钮底色</span><button type="button" class="copy" data-copy="--motion-header" aria-label="复制 --motion-header"><code>--motion-header</code><span class="value">400ms ease</span></button></div>
+<div class="row"><span data-en="Cover and opening curve">封面与面板展开曲线</span><button type="button" class="copy" data-copy="--ease-out" aria-label="复制 --ease-out"><code>--ease-out</code><span class="value">cubic-bezier(.22, 1, .36, 1)</span></button></div>
+<div class="row"><span data-en="Open panel">展开面板</span><button type="button" class="copy" data-copy="--accordion-open" aria-label="复制 --accordion-open"><code>--accordion-open</code><span class="value">480ms</span></button></div>
+<div class="row"><span data-en="Close panel">收起面板</span><button type="button" class="copy" data-copy="--accordion-close" aria-label="复制 --accordion-close"><code>--accordion-close</code><span class="value">340ms</span></button></div>
+<div class="row"><span data-en="Title colour">标题变色</span><button type="button" class="copy" data-copy="--accordion-title" aria-label="复制 --accordion-title"><code>--accordion-title</code><span class="value">220ms</span></button></div>
+<div class="row"><span data-en="Rotate icon">图标旋转</span><button type="button" class="copy" data-copy="--accordion-icon" aria-label="复制 --accordion-icon"><code>--accordion-icon</code><span class="value">320ms</span></button></div>
 <div class="row"><span data-en="Stagger interval">逐项入场间隔</span><button type="button" class="copy" data-copy="--accordion-stagger" aria-label="复制 --accordion-stagger"><code>--accordion-stagger</code><span class="value">40ms</span></button></div>
 <div class="row"><span data-en="Text travel">文字上移距离</span><button type="button" class="copy" data-copy="--accordion-lift" aria-label="复制 --accordion-lift"><code>--accordion-lift</code><span class="value">6px</span></button></div>
-<h2 id="group-duration-fast"><span data-en="Timing &amp; easing">时长与曲线</span></h2>
-<div class="row"><span><span data-en="Quick feedback">快速反馈</span></span><button type="button" class="copy" data-copy="--duration-fast" aria-label="复制 --duration-fast" style="--sample:var(--duration-fast)"><code>--duration-fast</code><span class="value">180ms</span></button></div>
-<div class="row"><span><span data-en="Content entrance">内容入场</span></span><button type="button" class="copy" data-copy="--duration-normal" aria-label="复制 --duration-normal" style="--sample:var(--duration-normal)"><code>--duration-normal</code><span class="value">300ms</span></button></div>
-<div class="row"><span><span data-en="Ease-out curve">减速曲线</span></span><button type="button" class="copy" data-copy="--ease-out" aria-label="复制 --ease-out" style="--sample:var(--ease-out)"><code>--ease-out</code><span class="value">cubic-bezier(.22, 1, .36, 1)</span></button></div>
+</div>
+<div class="motion-tokens" id="group-control-min">
+<div class="row"><span data-en="Minimum control height">控件最小高度</span><button type="button" class="copy" data-copy="--control-min" aria-label="复制 --control-min"><code>--control-min</code><span class="value">44px</span></button></div>
+<div class="row"><span data-en="Focus outline">键盘焦点轮廓</span><button type="button" class="copy" data-copy="--focus-width" aria-label="复制 --focus-width"><code>--focus-width</code><span class="value">2px</span></button></div>
+</div>
 </section>
-<section class="pattern" id="site-header">
-<h1><span data-en="Header">页头</span></h1>
-<h2 id="header-demo"><span data-en="Usage">用于</span></h2>
-<p><span data-en="Keep site navigation in reach while scrolling.">滚动时始终保留站点入口。</span></p>
-<h2 id="header-layout"><span data-en="Anatomy">结构</span></h2>
-<p><span data-en="The 64px header groups the logo and primary links on the left. Language, search and Design System sit on the right.">64px 高的导航栏左侧放标志与主导航，右侧放语言、搜索和设计系统入口。</span></p>
-<h2 id="header-blur"><span data-en="Variants &amp; states">变体与状态</span></h2>
-<p><span data-en="Scroll the preview to see eight layers of blur. On small screens the links collapse into a menu.">滚动预览可观察八层渐进模糊。窄屏下主导航收进菜单。</span></p>
-<h2 id="site-header-4"><span data-en="Tokens used">关联变量</span></h2>
-<div class="token-links"><a href="#type-nav"><code>--type-nav</code></a><a href="#motion-header"><code>--motion-header</code></a><a href="#blur-layer-8"><code>--blur-layer-8</code></a></div>
-<h2 id="header-checks"><span data-en="Do &amp; don’t">使用建议</span></h2>
-<p><span data-en="Check the labels over dark covers. Keep the blur behind the controls.">在深色封面上检查文字对比度。模糊只作用于控件背后的内容。</span></p>
-<a href="index.html"><span data-en="Open homepage ↗">打开首页 ↗</span></a></section>
-<section class="pattern" id="site-navigation">
-<h1><span data-en="Navigation">主导航</span></h1>
-<h2 id="examples"><span data-en="Usage">用于</span></h2>
-<p><span data-en="Help readers move between the three areas of the portfolio.">让读者在作品、兴趣与个人介绍之间切换。</span></p>
-<h2 id="navigation-2"><span data-en="Anatomy">结构</span></h2>
-<p><span data-en="Keep Works, Interests and About in that order.">主导航依次为 Works、Interests、About。</span></p>
-<h2 id="navigation-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
-<p><span data-en="Hover each link to see its accent. Tab through links to check focus.">悬停查看各入口的强调色，使用 Tab 检查键盘焦点。</span></p>
-<h2 id="navigation-4"><span data-en="Tokens used">关联变量</span></h2>
-<div class="token-links"><a href="#type-nav"><code>--type-nav</code></a><a href="#color-nav-works"><code>--color-nav-works</code></a><a href="#color-nav-interests"><code>--color-nav-interests</code></a><a href="#color-nav-about"><code>--color-nav-about</code></a><a href="#motion-header"><code>--motion-header</code></a></div>
-<h2 id="navigation-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
-<p><span data-en="Keep labels visible and provide a focus outline alongside color feedback.">保留文字标签，并在颜色反馈之外提供焦点轮廓。</span></p>
+<section id="component-index" data-keywords="组件总览 组件库 全部组件 索引 component library all components catalogue index">
+  <h1><span data-en="Component Index">组件总览</span></h1>
+  <p data-en="Each component has a home on the site. Select its name to explore the details or follow the page link to see it in use.">这里只收录网站中实际使用的组件。点击组件名称查看说明，点击页面链接查看它在原页中的用法。</p>
+  <div class="catalog-tools">
+    <div class="catalog-filters" role="group" aria-label="组件类别" data-en-label="Component category">
+      <button type="button" data-filter="all" aria-pressed="true"><span data-en="All">全部</span></button>
+      <button type="button" data-filter="navigation" aria-pressed="false"><span data-en="Navigation">站点导航</span></button>
+      <button type="button" data-filter="control" aria-pressed="false"><span data-en="Controls">交互控件</span></button>
+      <button type="button" data-filter="content" aria-pressed="false"><span data-en="Content">内容展示</span></button>
+    </div>
+    <div class="catalog-views" role="group" aria-label="显示方式" data-en-label="View">
+      <button type="button" data-view="grid" aria-label="网格视图" data-en-label="Grid view" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M2 2h7v7H2zm9 0h7v7h-7zM2 11h7v7H2zm9 0h7v7h-7z"/></svg>
+      </button>
+      <button type="button" data-view="list" aria-label="列表视图" data-en-label="List view" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7"><path d="M2 4h16M2 10h16M2 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <ul class="catalog-items" data-view="grid" aria-label="全部组件" data-en-label="All components">
+    <li data-kind="navigation">
+      <a href="#site-header"><span class="catalog-art ci-header" aria-hidden="true">
+        <span><img src="assets/figma/5a36f.png" alt="">Works　Interests　About</span>
+      </span></a>
+      <a href="tate.html" data-en="Tate Date · Cover">Tate Date · 案例封面</a>
+    </li>
+    <li data-kind="navigation">
+      <a href="#site-navigation"><span class="catalog-art ci-nav" aria-hidden="true">
+        <span>Works</span><span>Interests</span><span>About</span>
+      </span></a>
+      <a href="about.html" data-en="About · Main navigation">关于 · 顶部导航</a>
+    </li>
+    <li data-kind="control">
+      <a href="#buttons"><span class="catalog-art ci-buttons" aria-hidden="true">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M20.5 13.2A9 9 0 0 1 10.8 3.5a9 9 0 1 0 9.7 9.7Z"/></svg></span><span data-en="中">EN</span><span><img src="assets/search.svg" alt=""></span>
+      </span></a>
+      <a href="index.html" data-en="Home · Tools">首页 · 工具按钮</a>
+    </li>
+    <li data-kind="control">
+      <a href="#slider"><span class="catalog-art ci-slider" aria-hidden="true">
+        <span><span data-en="Start earlier">提前启动</span><span data-en="2 days">2天</span></span>
+      </span></a>
+      <a href="segway.html#research-schedule" data-en="Segway-Ninebot · Schedule">九号 · 研究排期</a>
+    </li>
+    <li data-kind="content">
+      <a href="#components"><span class="catalog-art ci-project" aria-hidden="true">
+        <span><span data-en="Tate Date - UX for Museum">Tate Date — 博物馆用户体验</span><small>2024</small></span>
+      </span></a>
+      <a href="index.html#additional-gallery" data-en="Home · More Projects">首页 · 更多项目</a>
+    </li>
+    <li data-kind="content">
+      <a href="#accordion"><span class="catalog-art ci-accordion" aria-hidden="true">
+        <span><small>2024</small><span data-en="UX Researcher">用户体验研究员</span><small data-en="Volvo Cars, APAC">Volvo Cars 亚太设计中心</small></span>
+      </span></a>
+      <a href="about.html#work-experience" data-en="About · Work experience">关于 · 工作经历</a>
+    </li>
+    <li data-kind="content">
+      <a href="#method-card"><span class="catalog-art ci-method" aria-hidden="true">
+        <span><small data-en="Research method　03">研究方法　03</small><span data-en="Image affinity analysis">图片亲和分析</span><small data-en="＋ View method">＋ 查看方法</small></span>
+      </span></a>
+      <a href="segway.html#practice-aesthetics" data-en="Segway-Ninebot · Image choices">九号 · 用户审美偏好研究</a>
+    </li>
+    <li data-kind="content">
+      <a href="#copy-panel"><span class="catalog-art ci-copy-panel" aria-hidden="true">
+        <span><small data-en="Draft">原稿</small><small data-en="Revision">修订稿</small><small data-en="Changes">变化</small></span>
+        <span><del data-en="− Four designers">− 4 位设计师</del><ins data-en="+ Four mentions">+ 提及 4 次</ins></span>
+      </span></a>
+      <a href="#method-card" data-en="Method Card · Limits">方法卡片 · 判断边界</a>
+    </li>
+    <li data-kind="content">
+      <a href="#gallery"><span class="catalog-art ci-gallery" aria-hidden="true">
+        <img loading="lazy" src="assets/ninebot/images/reviewed/aesthetics-09.jpeg" alt="">
+        <span>02 / 04 <span>←　→</span></span>
+        <span><i></i><i></i><i></i><i></i></span>
+      </span></a>
+      <a href="segway.html#practice-aesthetics" data-en="Segway-Ninebot · Image choices">九号 · 用户审美偏好研究</a>
+    </li>
+    <li data-kind="content">
+      <a href="#video-player"><span class="catalog-art ci-video" aria-hidden="true">
+        <span class="film-bar"><span class="film-toggle">▶</span><span class="film-ruler"><span class="film-track"></span></span></span>
+      </span></a>
+      <a href="interest.html#ascii-art" data-en="Interests · ASCII art">兴趣 · ASCII 艺术探索</a>
+    </li>
+    <li data-kind="content">
+      <a href="#logo-wall"><span class="catalog-art ci-logos" aria-hidden="true"><span></span></span></a>
+      <a href="index.html#logo-wall" data-en="Home · Logo wall">首页 · 品牌与机构</a>
+    </li>
+    <li data-kind="navigation">
+      <a href="#footer"><span class="catalog-art ci-footer" aria-hidden="true">
+        <span data-en="Contact">联系</span><small></small>
+      </span></a>
+      <a href="index.html#contact" data-en="Home · Contact">首页 · 联系方式</a>
+    </li>
+  </ul>
 </section>
-<section class="pattern" id="buttons">
-<h1><span data-en="Buttons">按钮</span></h1>
-<h2 id="buttons-1"><span data-en="Usage">用于</span></h2>
-<p><span data-en="Give the next action a clear label.">用明确的动词说明下一步操作。</span></p>
-<h2 id="buttons-2"><span data-en="Anatomy">结构</span></h2>
-<p><span data-en="Combine an action label with an optional directional arrow.">操作文字可搭配方向箭头。</span></p>
-<h2 id="buttons-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
-<p><span data-en="Use a filled button for search and a text link for related topics.">搜索使用实心按钮，关联主题使用文字链接。</span></p>
-<h2 id="buttons-4"><span data-en="Tokens used">关联变量</span></h2>
-<div class="token-links"><a href="#type-button"><code>--type-button</code></a><a href="#control-min"><code>--control-min</code></a><a href="#radius-control"><code>--radius-control</code></a><a href="#focus-width"><code>--focus-width</code></a></div>
-<h2 id="buttons-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
-<p><span data-en="Give one action priority. Avoid two competing primary buttons.">突出一个主要操作，避免并排放置两个强调按钮。</span></p>
+<section class="pattern" id="site-header" data-keywords="页头 顶部导航 菜单 主题 语言 搜索 透明 渐进模糊 背景 深色模式 响应式 header sticky navigation mobile menu theme contrast">
+  <h1><span data-en="Header">页头</span></h1>
+  <p data-en="The 64px header stays at the top as you scroll. Switch pages and scroll inside the preview to see how the navigation adapts to the content beneath it.">页头高 64px，滚动时停留在页面顶部。切换页面，在预览框内滚动，观察导航文字如何随下方内容的明暗变化。</p>
+  <div class="catalog-tools" id="header-demo">
+    <div class="catalog-filters" role="group" aria-label="预览页面" data-en-label="Preview page">
+      <button type="button" data-page="tate.html" aria-pressed="true">Tate Date</button>
+      <button type="button" data-page="index.html" aria-pressed="false" data-en="Home">首页</button>
+      <button type="button" data-page="design-system.html" aria-pressed="false" data-en="Design System">设计系统</button>
+    </div>
+    <div class="preview-width">
+      <div class="layout-widths" role="group" aria-label="视口宽度" data-en-label="Viewport width"></div>
+      <select id="header-width" class="layout-width-select" aria-label="视口宽度" data-en-label="Viewport width">
+        <option value="auto" data-en="Fit to width">适应栏宽</option>
+        <option value="1280" data-en="Desktop · 1280px">桌面 · 1280px</option>
+        <option value="768" data-en="Tablet · 768px">平板 · 768px</option>
+        <option value="640" data-en="Menu · 640px">折叠菜单 · 640px</option>
+        <option value="390" data-en="Mobile · 390px">手机 · 390px</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-viewport" id="header-viewport"></div>
+  <div class="header-caption">
+    <span id="header-state" aria-live="polite"></span>
+    <button type="button" id="header-reset" data-en="Reset preview">重置预览</button>
+    <a class="experience-reference" id="header-source" href="tate.html" data-en="Open page ↗">查看实页 ↗</a>
+  </div>
+  <h2 id="header-layout" data-en="What changes by page">不同页面的入口</h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Shared controls">共用入口</dt><dd data-en="The mark leads home. Works, Interests and About sit beside it. Language, search and the Design System link sit on the right.">点击左侧标志回到首页。旁边依次是 Works、Interests 和 About，右侧是语言切换、搜索与设计系统入口。</dd></div>
+    <div><dt data-en="Home">首页</dt><dd data-en="The first circular control switches the homepage between light and dark. It only appears on the homepage.">首页在语言按钮前多放一个主题按钮。点击月亮或太阳，切换首页的深浅模式。</dd></div>
+    <div><dt data-en="Design System">设计系统</dt><dd data-en="The Design System link returns to the overview. Search includes design tokens as well as pages and projects.">右侧「设计系统」回到概览。打开搜索，除了页面和项目，还能直接浏览设计变量。</dd></div>
+  </dl>
+  <h2 id="header-blur" data-en="Over a case cover">封面上的页头</h2>
+  <p><span data-en="Scroll from the Tate Date cover into the article. The three navigation links switch together between white and black. Eight layers of blur soften the background while the controls stay sharp.">在 Tate Date 中从封面滚到正文，三个导航入口的文字会一起切换黑白。八层渐进模糊柔化背景，标志、文字与按钮保持清晰。</span> <a class="experience-reference" href="#progressive-blur" data-en="Explore the blur →">查看渐进模糊 →</a></p>
+  <h2 id="header-checks" data-en="Compact header">窄屏页头</h2>
+  <dl class="accordion-spec">
+    <div><dt>≤ 640px</dt><dd data-en="The links move into a menu. Opening it hides the tools and replaces the menu icon with a close button. Press Esc to close and return focus to the button.">三个入口收进菜单。展开后，工具区暂时隐藏，菜单图标变为关闭按钮。按 Esc 可收起菜单并将焦点移回按钮。</dd></div>
+    <div><dt>≤ 430px</dt><dd data-en="The Design System link keeps its arrow and drops the visible label. Language and search stay in the header when the menu is closed.">「设计系统」入口只显示箭头。菜单收起时，语言和搜索按钮仍然可见。</dd></div>
+  </dl>
+  <h2 id="site-header-4" data-en="Related tokens">关联变量</h2>
+  <div class="token-links"><a href="#type-nav"><code>--type-nav</code></a><a href="#control-min"><code>--control-min</code></a><a href="#motion-header"><code>--motion-header</code></a><a href="#blur-layer-1"><code>--blur-layer-1</code></a><a href="#blur-layer-8"><code>--blur-layer-8</code></a></div>
+</section>
+<section class="pattern" id="site-navigation" data-keywords="主导航 一级导航 当前页 入口 选中 悬停 焦点 菜单 作品 兴趣 关于 Works Interests About navigation links hover focus aria-current">
+  <h1><span data-en="Navigation">主导航</span></h1>
+  <p data-en="Works, Interests and About are the three main destinations. Hover over a link or use Tab to see its accent colour. Follow a link to change the current page inside the preview.">Works、Interests 和 About 是三个同级入口。悬停或用 Tab 聚焦，查看入口的强调色。点击链接，在预览内切换页面。</p>
+  <div id="examples" class="catalog-tools">
+    <div class="nav-readout">
+      <span><span data-en="Current page">当前页</span> <strong id="nav-current" aria-live="polite">—</strong></span>
+      <span><span data-en="Interaction">交互</span> <strong id="nav-feedback">—</strong></span>
+    </div>
+    <div class="preview-width">
+      <div class="layout-widths" role="group" aria-label="视口宽度" data-en-label="Viewport width"></div>
+      <select id="nav-width" class="layout-width-select" aria-label="视口宽度" data-en-label="Viewport width">
+        <option value="auto" data-en="Fit to width">适应栏宽</option>
+        <option value="1280" data-en="Desktop · 1280px">桌面 · 1280px</option>
+        <option value="768" data-en="Tablet · 768px">平板 · 768px</option>
+        <option value="390" data-en="Mobile · 390px">手机 · 390px</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-viewport" id="nav-viewport"></div>
+  <div class="header-caption">
+    <span id="nav-state" aria-live="polite"></span>
+    <button type="button" id="nav-reset" data-en="Reset preview">重置预览</button>
+    <a class="experience-reference" id="nav-source" href="about.html" data-en="Open page ↗">查看实页 ↗</a>
+  </div>
+  <h2 id="navigation-2" data-en="Destinations and accents">入口与强调色</h2>
+  <div class="nav-destinations">
+    <div style="--nav-sample:var(--color-nav-works)">
+      <a href="index.html"><strong>Works</strong><span data-en="Home and projects ↗">首页与作品 ↗</span></a>
+      <a href="#color-nav-works"><code>--color-nav-works</code></a>
+    </div>
+    <div style="--nav-sample:var(--color-nav-interests)">
+      <a href="interest.html"><strong>Interests</strong><span data-en="Interests ↗">兴趣探索 ↗</span></a>
+      <a href="#color-nav-interests"><code>--color-nav-interests</code></a>
+    </div>
+    <div style="--nav-sample:var(--color-nav-about)">
+      <a href="about.html"><strong>About</strong><span data-en="Profile and experience ↗">个人介绍与经历 ↗</span></a>
+      <a href="#color-nav-about"><code>--color-nav-about</code></a>
+    </div>
+  </div>
+  <h2 id="navigation-3" data-en="Current page and interaction">当前位置与交互反馈</h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Current page">当前页</dt><dd><span data-en="Each of the three pages marks its own link with">三个页面各自用</span> <code>aria-current="page"</code> <span data-en="so screen readers can announce it. The links share the same resting colour. Case studies use a separate chapter menu.">标记对应入口，供读屏软件识别。三个入口在常态下保持同色。进入案例后，由章节目录标记阅读位置。</span></dd></div>
+    <div><dt data-en="Hover and focus">悬停与聚焦</dt><dd><span data-en="On desktop the link changes to its accent over 400ms. Keyboard focus also adds an outline. The resting colour returns when the pointer and focus leave.">桌面端的文字在 400ms 内过渡到强调色，键盘聚焦时还会出现轮廓。指针和焦点移开后，文字恢复原色。</span> <a class="experience-reference" href="#header-motion" data-en="Header motion →">查看导航动效 →</a></dd></div>
+    <div><dt data-en="Returning home">回到首页</dt><dd data-en="Works opens the top of the homepage. On the homepage itself, Works and the logo both scroll back to the top.">Works 链接到首页顶部。在首页向下滚动后，再点 Works 或网站标志即可回到页首。</dd></div>
+  </dl>
+  <h2 id="navigation-5" data-en="Mobile menu">移动端菜单</h2>
+  <p><span data-en="At 640px and below, open the menu to see the same three links in a column. Choose a destination to close the menu, or press Esc to return focus to the menu button.">宽度在 640px 及以下时，展开菜单可看到按原顺序纵向排列的三个入口。选择入口后菜单收起，按 Esc 则返回菜单按钮。</span> <a class="experience-reference" href="#site-header" data-en="Explore the header →">查看页头 →</a></p>
+  <h2 id="navigation-4" data-en="Related tokens">关联变量</h2>
+  <div class="token-links"><a href="#type-nav"><code>--type-nav</code></a><a href="#motion-header"><code>--motion-header</code></a><a href="#focus-width"><code>--focus-width</code></a></div>
+</section>
+<section class="pattern" id="buttons" data-keywords="按钮对照 圆形 胶囊形 小圆角矩形 品牌蓝 circle pill rounded rectangle 图标按钮 组合选择 选择文件 翻页 播放 暂停 返回顶部 搜索 主题 切换 复制 菜单 file picker paired choices button inventory controls icon toggle back to top">
+  <h1><span data-en="Buttons">按钮</span></h1>
+  <p id="buttons-1" data-en="Filter by context, then try each button or show its dimensions. Brand blue indicates hover, keyboard focus and selection.">按使用场景筛选按钮，点击试用或查看尺寸。品牌蓝用于悬停、键盘焦点和选中反馈。</p>
+  <div class="catalog-tools" id="buttons-2">
+    <div id="buttons-examples" class="catalog-filters" role="group" aria-label="按使用场景筛选" data-en-label="Filter by context">
+      <button type="button" data-scope="all" aria-pressed="true" data-en="All">全部</button>
+      <button type="button" data-scope="site" aria-pressed="false" data-en="Site tools">站点工具</button>
+      <button type="button" data-scope="content" aria-pressed="false" data-en="Content">内容交互</button>
+      <button type="button" data-scope="docs" aria-pressed="false" data-en="Design system">设计系统</button>
+    </div>
+    <div class="sample-actions">
+      <button id="button-measure" type="button" aria-pressed="false" aria-label="显示尺寸" data-en-label="Show sizes">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 7v5m4-5v3m4-3v5m4-5v3"/></svg>
+        <span data-en="Show sizes">显示尺寸</span>
+      </button>
+    </div>
+  </div>
+  <div class="button-inventory" id="buttons-3">
+    <article data-context="site">
+      <div class="button-stage"><div class="home-header button-toolbar">
+        <div class="doc-tools">
+          <button type="button" class="home-theme-toggle" aria-pressed="false" aria-label="示例深色模式" data-en-label="Dark preview"><span aria-hidden="true" class="theme-sun">☀</span><svg class="theme-moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M20.5 13.2A9 9 0 0 1 10.8 3.5a9 9 0 1 0 9.7 9.7Z"/></svg></button>
+          <button type="button" class="language-toggle" aria-label="切换到英文" data-en-label="Switch to Chinese" data-en="中">EN</button>
+          <button type="button" aria-label="搜索全站" data-en-label="Search portfolio" aria-haspopup="dialog"><img src="assets/search.svg" width="22" height="22" alt=""></button>
+        </div>
+      </div></div>
+      <div class="button-meta"><h3 data-en="Header tools">页头工具</h3><a href="index.html"><span data-en="Home">首页</span> ↗</a></div>
+      <p data-en="The moon switches this preview between light and dark. The other buttons switch the page language and open site search.">月亮切换示例的明暗模式，语言按钮切换本页语言，放大镜打开全站搜索。</p>
+    </article>
+    <article data-context="content">
+      <div class="button-stage"><div class="button-gallery"><div id="button-covers" aria-label="精选作品" data-en-label="Selected Works" role="group" tabindex="0"><div><img src="assets/figma/a31c5.png" alt="My Journey in Segway-Ninebot" loading="lazy" width="552" height="350"><h3 data-en="My Journey in Segway-Ninebot">我在 Segway-Ninebot 的旅程</h3></div><div><img src="assets/volvo-journey.webp" alt="My Journey in Volvo Cars, APAC" loading="lazy" width="1672" height="941"><h3 data-en="My Journey in Volvo Cars, APAC">我在 Volvo Cars 亚太的旅程</h3></div><div><img src="assets/figma/dac51.webp" srcset="assets/figma/dac51-640w.webp 640w, assets/figma/dac51.webp 1712w" sizes="100vw" alt="IASDR — Automotive HMI Research" loading="lazy" width="552" height="350"><h3 data-en="IASDR — Automotive HMI Research">IASDR — 车载交互研究</h3></div></div><div class="button-paging"><div class="featured-controls" role="group" aria-label="Choose a featured project" hidden></div><div class="featured-arrows" hidden>
+<button type="button" aria-controls="button-covers" aria-label="Previous project"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<button type="button" aria-controls="button-covers" aria-label="Next project"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</div></div></div></div>
+      <div class="button-meta"><h3 data-en="Gallery controls">画廊翻页</h3><a href="index.html#works"><span data-en="Selected Works">精选作品</span> ↗</a></div>
+      <p data-en="Use arrows to step through projects or dots to jump. The end arrows become disabled.">箭头逐张切换，圆点直接定位。到达首尾时，对应方向的箭头停用。</p>
+    </article>
+    <article data-context="content">
+      <div class="button-stage"><div class="film-player"><video controls playsinline preload="none" width="1998" height="1364" data-duration="9.027" data-poster="assets/video/asciiart2026.png" src="assets/video/asciiart2026.mp4" aria-label="ASCII 艺术探索" data-en-label="ASCII Art Exploration"></video></div></div>
+      <div class="button-meta"><h3 data-en="Playback controls">播放控制</h3><a href="interest.html#ascii-art"><span data-en="Interests">兴趣</span> ↗</a></div>
+      <p data-en="The left button plays, pauses and replays. Hover over the speaker or tap it to open the volume slider. Full screen is on the right.">左侧按钮控制播放、暂停和重播。悬停或轻触扬声器可展开音量滑杆，最右侧为全屏按钮。</p>
+    </article>
+    <article data-context="content">
+      <div class="button-stage"><div class="button-pairs">
+        <div role="group" aria-label="耳机" data-en-label="Headphones">
+          <button type="button" aria-pressed="false" aria-label="A · 圆润耳机" data-en-label="A · Round headphones"><img src="assets/ninebot/studies/headset-0.svg" width="240" height="152" loading="lazy" alt="">A</button>
+          <button type="button" aria-pressed="false" aria-label="B · 棱角耳机" data-en-label="B · Angular headphones"><img src="assets/ninebot/studies/headset-1.svg" width="240" height="152" loading="lazy" alt="">B</button>
+          <button type="button" aria-pressed="false" aria-label="C · 轻巧耳机" data-en-label="C · Slim headphones"><img src="assets/ninebot/studies/headset-2.svg" width="240" height="152" loading="lazy" alt="">C</button>
+        </div>
+        <div role="group" aria-label="自行车" data-en-label="Bikes">
+          <button type="button" aria-pressed="false" aria-label="1 · 棱角车架" data-en-label="1 · Angular frame"><img src="assets/ninebot/studies/bike-0.svg" width="240" height="152" loading="lazy" alt="">1</button>
+          <button type="button" aria-pressed="false" aria-label="2 · 轻巧车架" data-en-label="2 · Slim frame"><img src="assets/ninebot/studies/bike-1.svg" width="240" height="152" loading="lazy" alt="">2</button>
+          <button type="button" aria-pressed="false" aria-label="3 · 圆润车架" data-en-label="3 · Curved frame"><img src="assets/ninebot/studies/bike-2.svg" width="240" height="152" loading="lazy" alt="">3</button>
+        </div>
+      </div></div>
+      <div class="button-meta"><h3 data-en="Paired choices">组合选择</h3><a href="segway.html#pair-choices"><span data-en="Ninebot · Preferences">九号 · 审美偏好</span> ↗</a></div>
+      <p data-en="Choose one pair of headphones and one bike. Changing your choice in either row keeps the other selection.">耳机和自行车各选一款。换选其中一行时，另一行的选择保留。</p>
+    </article>
+    <article data-context="content">
+      <div class="button-stage">
+        <label class="button-file"><span data-en="Upload image (optional)">上传配图（可选）</span><input type="file" accept="image/jpeg,image/png,image/webp"></label>
+      </div>
+      <div class="button-meta"><h3 data-en="File picker">选择文件</h3><a href="segway.html#supermatrix-demo"><span data-en="Ninebot · SuperMatrix">九号 · 超级型谱</span> ↗</a></div>
+      <p data-en="Open Contribute in SuperMatrix to find this field. This example only displays the file name. Nothing is uploaded.">在超级型谱的「内容后台」中选择配图。这里仅显示文件名，不会上传文件。</p>
+    </article>
+    <article data-context="docs">
+      <div class="button-stage"><div class="button-format">
+        <div class="case-source-controls" role="group" aria-label="示例代码格式" data-en-label="Sample code format">
+          <button type="button" aria-pressed="true" aria-controls="btn-css">CSS</button>
+          <button type="button" aria-pressed="false" aria-controls="btn-json">JSON</button>
+        </div>
+        <div id="btn-css"><pre tabindex="0">--control-min: 44px;</pre></div>
+        <div id="btn-json" hidden><pre tabindex="0">{"--control-min":"44px"}</pre></div>
+      </div></div>
+      <div class="button-meta"><h3 data-en="Format and copy">格式切换与复制</h3><a href="#motion-tokens"><span data-en="Motion resources">动效资源</span> ↗</a></div>
+      <p data-en="Select one format at a time. Copy the visible snippet and look for a confirmation tick.">一次选择一种格式。复制图标只复制当前显示的代码，成功后短暂变成对勾。</p>
+    </article>
+    <article data-context="site">
+      <div class="button-stage"><div class="button-menu">
+        <button type="button" aria-expanded="false" aria-controls="btn-menu-links" aria-label="打开示例菜单" data-en-label="Open sample menu"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button>
+        <div id="btn-menu-links" hidden><a href="index.html">Works</a><a href="interest.html">Interests</a><a href="about.html">About</a></div>
+      </div></div>
+      <div class="button-meta"><h3 data-en="Mobile menu">移动端菜单</h3><a href="#site-header"><span data-en="Header">页头</span> ↗</a></div>
+      <p data-en="The compact header groups three links in a menu. Press again or use Esc to close it.">窄屏页头将三个入口收进菜单。再次点击或按 Esc 关闭。</p>
+    </article>
+    <article data-context="site">
+      <div class="button-stage"><div class="button-top"><button type="button" aria-label="返回顶部" data-en-label="Back to top"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button></div></div>
+      <div class="button-meta"><h3 data-en="Back to top">返回顶部</h3><a href="tate.html#chapter-1"><span data-en="Tate Date">Tate Date</span> ↗</a></div>
+      <p data-en="Appears after scrolling one screen on mobile case pages. Try it to return to the top here.">在手机案例页向下滚过一屏后出现。这里的按钮会回到本页顶部。</p>
+    </article>
+  </div>
+  <h2 id="button-shapes" data-en="Shapes and uses">形状与用途</h2>
+  <dl class="button-shapes">
+    <div>
+      <dt class="shape-circle" data-en="Circle">圆形</dt>
+      <dd data-en="Use a single icon or short label for tools such as search, language and back to top.">容纳一个图标或短标签，适合搜索、语言切换和返回顶部。</dd>
+    </div>
+    <div>
+      <dt class="shape-pill" data-en="Pill">胶囊形</dt>
+      <dd data-en="Choose one option from a set. A dark fill marks the current format, CSS or JSON.">一组选项中只选一项。例如切换 CSS 和 JSON 时，黑底标出当前格式。</dd>
+    </div>
+    <div>
+      <dt class="shape-rect" data-en="Rounded rectangle">小圆角矩形</dt>
+      <dd data-en="In the SuperMatrix form, the outlined file button sits beside the selected file name.">超级型谱的配图字段用细描边框出「选择文件」，右侧显示文件名。</dd>
+    </div>
+  </dl>
+  <h2 id="buttons-5"><span data-en="Which arrows are links?">哪些箭头属于链接？</span></h2>
+  <p data-en="The header link opens the design system. The corner arrow on a project cover belongs to the whole card. Both take you to another page, while gallery arrows change the project in place.">页头的「设计系统」会打开设计规范。项目封面右下角的箭头属于整张卡片，点任何位置都会打开案例。画廊箭头则让你留在原处切换项目。</p>
+  <div class="button-links">
+    <div class="button-stage home-header"><a href="#overview" class="design-system-link" data-en="Design System">设计系统</a></div>
+    <div class="button-stage"><a class="button-project" href="tate.html"><span data-en="Tate Date - UX for Museum">Tate Date — 博物馆用户体验</span><small>2024</small><span aria-hidden="true">↗</span></a></div>
+  </div>
+  <h2 id="button-contexts" data-en="Other controls in use">更多实页用法</h2>
+  <dl class="accordion-spec button-contexts">
+    <div><dt><a href="segway.html#project-index" data-en="Project archive ↗">九号项目档案 ↗</a></dt><dd data-en="Each cover opens a project in a dialog. Closing it returns you to the same index.">封面按钮在原页打开项目档案，关闭后回到原来的项目索引。</dd></div>
+    <div><dt><a href="segway.html#supermatrix-demo" data-en="Model comparison ↗">超级型谱 ↗</a></dt><dd data-en="Select a model, expand comparison rows or use the editing controls to replace a sample image.">在型谱里选择车型、展开对比行。进入编辑视图后，还可以替换示例图片。</dd></div>
+    <div><dt><a href="portfolio-journal.html#architecture" data-en="Design journal ↗">设计手记 ↗</a></dt><dd data-en="The width buttons choose one viewport at a time. The grid switches on and off independently.">宽度按钮在三个视口中单选，栅格按钮可以独立开关。</dd></div>
+    <div><dt><a href="#brand-motion" data-en="Brand interaction →">品牌交互 →</a></dt><dd data-en="The wordmark and symbols act as controls. Replay and reset belong to the playground.">字标和符号也能触发交互。重播和还原参数则用于控制演示。</dd></div>
+  </dl>
+  <h2 id="buttons-4"><span data-en="Related tokens">关联变量</span></h2>
+  <p data-en="Header tools are 36px in diameter and gallery arrows are 44px. The file button has a 4px corner radius and a minimum height of 44px.">页头工具直径为 36px，画廊翻页按钮直径为 44px。「选择文件」使用 4px 圆角，最小高度为 44px。</p>
+  <div class="token-links"><a href="#color-accent"><code>--color-accent</code></a><a href="#type-button"><code>--type-button</code></a><a href="#control-min"><code>--control-min</code></a><button class="copy" type="button" data-copy="--radius-control" aria-label="复制 --radius-control"><code>--radius-control</code><span class="value">4px</span></button><a href="#focus-width"><code>--focus-width</code></a></div>
+  <a class="action" href="design-tokens.css?v=wide-layout" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
 </section>
 <section class="pattern" id="slider" data-keywords="Slider range input parameter continuous discrete step 滑杆 滑块 滑动条 拖动条 参数 连续值 离散值 步长 天数">
   <h1><span data-en="Slider">滑杆</span></h1>
   <p><span data-en="Drag anywhere on the control to adjust a value. The label stays on the left and the current value on the right.">在滑杆任意位置按下或拖动即可调节数值。左侧保留参数名，右侧显示当前值和单位。</span></p>
+  <div id="slider-demo">
+    <ds-slider data-suffix="%">
+      <label for="slider-glow" data-en="Glow">柔光强度</label>
+      <input type="range" id="slider-glow" min="0" max="100" step="any" value="35">
+      <output for="slider-glow">35%</output>
+    </ds-slider>
+    <ds-slider data-unit="day">
+      <label for="slider-days" data-en="Start earlier">提前启动</label>
+      <input type="range" id="slider-days" min="0" max="4" step="1" value="2">
+      <output for="slider-days">2天</output>
+    </ds-slider>
+  </div>
+  <div class="header-caption" id="slider-examples">
+    <button type="button" id="slider-reset" data-en="Reset preview">重置预览</button>
+    <a class="experience-reference" href="#halo-playground"><span data-en="Brand halo →">调节品牌光环 →</span></a>
+    <a class="experience-reference" href="segway.html#research-schedule"><span data-en="Segway research schedule ↗">试排九号研究计划 ↗</span></a>
+  </div>
   <h2 id="slider-modes"><span data-en="Two modes">两种模式</span></h2>
   <dl class="accordion-spec">
     <div><dt data-en="Continuous">连续值</dt><dd><span data-en="Use the full range for fine adjustments. Try changing the glow from 0% to 100% in the preview.">适合微调强度。试着在预览里把柔光从 0% 调到 100%，中间任意位置都可停留。</span> <code>step="any"</code></dd></div>
@@ -799,34 +1246,97 @@
   </dl>
   <h2 id="slider-behaviour"><span data-en="Interaction">交互反馈</span></h2>
   <p><span data-en="The fill follows the value. The marker shortens as it crosses text so both labels stay readable. Use Tab to focus, the arrow keys to adjust, and Home or End to reach either limit.">填充区域随数值变化。竖线经过文字时自动缩短，避免遮住标签和读数。用 Tab 聚焦，方向键微调，Home 和 End 分别跳到最小值和最大值。</span></p>
-  <h2 id="slider-examples"><span data-en="In use">应用实例</span></h2>
-  <p><a class="experience-reference" href="#halo-playground"><span data-en="Adjust the brand halo →">调节品牌光环 →</span></a>　<a class="experience-reference" href="segway.html#research-schedule"><span data-en="Try the Segway research schedule →">试排九号研究计划 →</span></a></p>
-  <h2 id="slider-tokens"><span data-en="Tokens used">关联变量</span></h2>
-  <div class="token-links"><a href="#color-accent"><code>--color-accent</code></a><a href="#control-min"><code>--control-min</code></a><a href="#duration-fast"><code>--duration-fast</code></a></div>
   <h2 id="slider-usage"><span data-en="Use the slider">复用滑杆</span></h2>
   <p><span data-en="Load the styles and script once per page. Each slider needs a unique input ID. Use data-unit for localized units or data-suffix for a fixed symbol. Listen for the input event to update a chart or preview.">每页只需引入一次样式和脚本。为每个输入框指定唯一的 ID。用 data-unit 显示对应语言的单位，用 data-suffix 追加固定符号。监听 input 事件即可同步更新图表或预览。</span></p>
   <pre id="slider-example">&lt;link rel="stylesheet" href="design-tokens.css?v=wide-layout"&gt;
 &lt;link rel="stylesheet" href="slider.css"&gt;
 &lt;script defer src="slider.js"&gt;&lt;/script&gt;</pre>
+  <h2 id="slider-tokens"><span data-en="Related tokens">关联变量</span></h2>
+  <div class="token-links"><a href="#color-accent"><code>--color-accent</code></a><a href="#control-min"><code>--control-min</code></a><a href="#duration-fast"><code>--duration-fast</code></a></div>
 </section>
 <section class="pattern" id="components">
 <h1><span data-en="Project Card">项目卡片</span></h1>
-<h2 id="project"><span data-en="Usage">用于</span></h2>
-<p><span data-en="Let readers choose a project before opening its case study.">帮助读者在进入案例之前选择项目。</span></p>
-<h2 id="components-2"><span data-en="Anatomy">结构</span></h2>
-<p><span data-en="Pair a cover with the project title, year and link.">组合封面、项目名称、年份和案例链接。</span></p>
-<h2 id="components-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
-<p><span data-en="Keep the same reading order when cards stack on mobile.">手机端卡片纵向排列时保持相同阅读顺序。</span></p>
-<h2 id="components-4"><span data-en="Tokens used">关联变量</span></h2>
-<div class="token-links"><a href="#color-surface"><code>--color-surface</code></a><a href="#radius-media"><code>--radius-media</code></a><a href="#space-6"><code>--space-6</code></a><a href="#type-meta"><code>--type-meta</code></a></div>
-<h2 id="components-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
-<p><span data-en="Show the subject of the project and avoid cropping essential details.">让封面呈现项目主题，避免裁掉关键信息。</span></p>
+<p data-en="Both homepage galleries use the whole card as a link. Choose the gallery first, then check how its crop and caption work with your cover.">首页的两组作品都用整张卡片链接到案例。新增项目时，先选展示位置，再根据卡片比例检查封面与标题。</p>
+<div class="card-lab" id="components-3">
+  <div class="catalog-tools" id="card-tools">
+    <select id="card-project" aria-label="项目" data-en-label="Project"><option value="segway" data-en="Selected Works · Segway-Ninebot">精选作品 · 九号</option><option value="tate" data-en="More Projects · Tate Date">更多项目 · Tate Date</option><option value="bosch" data-en="Long title · Bosch">长标题 · Bosch</option></select>
+    <div class="preview-width">
+      <div class="layout-widths" role="group" aria-label="视口宽度" data-en-label="Viewport width"></div>
+      <select id="card-width" class="layout-width-select" aria-label="视口宽度" data-en-label="Viewport width">
+        <option value="1280" data-en="Desktop · 1280px">桌面 · 1280px</option>
+        <option value="390" data-en="Mobile · 390px">手机 · 390px</option>
+      </select>
+    </div>
+    <div class="sample-actions">
+      <button id="card-anatomy" type="button" aria-pressed="false" aria-label="标出结构" data-en-label="Show anatomy">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M15 4v6"/></svg>
+        <span data-en="Show anatomy">标出结构</span>
+      </button>
+    </div>
+  </div>
+  <div class="card-viewport"><iframe loading="lazy" title="首页项目卡片预览" data-en-label="Live homepage project cards"></iframe></div>
+  <div class="header-caption">
+    <span id="card-state" aria-live="polite"></span>
+    <button type="button" id="card-reset" data-en="Reset preview">重置预览</button>
+    <a class="experience-reference" id="card-source" href="index.html#works" data-en="Open homepage ↗">查看首页 ↗</a>
+  </div>
+  <p id="card-legend" hidden data-en="Dashed outline: the whole cover is a link. Solid outlines: the title and year. Gallery controls sit outside the card.">虚线标出整张封面的点击范围，实线标出项目名和年份。画廊切换控件在虚线外。</p>
+</div>
+<h2 id="project" data-en="Choose a gallery">选择展示位置</h2>
+<dl class="accordion-spec">
+  <div><dt data-en="Selected Works">精选作品</dt><dd data-en="Give a project room for a wide image. The Segway-Ninebot cover uses 16:9 on desktop and 4:3 at widths of 640px and below. Keep its subject inside both crops.">适合需要大幅横图呈现的重点项目。九号封面在桌面为 16:9，屏宽不超过 640px 时变为 4:3。选图时确认主体在两种裁切下都完整。</dd></div>
+  <div><dt data-en="More Projects">更多项目</dt><dd data-en="Use a 3:4 portrait card for browsing a collection. Four cards fit across above 800px. At 520px and below, one takes up 76% of the gallery, leaving a glimpse of the next project.">适合并列浏览的项目。Tate Date 使用 3:4 竖卡。屏宽超过 800px 时可并排看四张，520px 及以下时单卡占画廊宽度的 76%，旁边露出下一张。</dd></div>
+</dl>
+<h2 id="components-2" data-en="Inside the card">卡片结构</h2>
+<p data-en="Place the title and year at the top left with the standard card inset and an 8px gap. Align the logo independently at the top right. The Segway-Ninebot cover uses a dark background in light mode and a light background in dark mode.">项目名和年份放在左上角，沿用卡片内边距，两者相隔 8px。右上角的标志独立定位。九号封面随网站主题切换，浅色模式用深底，深色模式用浅底。</p>
+<p data-en="The arrow on a More Projects card belongs to the case link. The dots and arrows below each gallery switch projects.">「更多项目」卡片右下角的箭头属于整卡链接。两组画廊下方的圆点和左右按钮用于切换项目。</p>
+<h2 id="components-5" data-en="Add a project">新增项目</h2>
+<ol class="card-checks">
+  <li data-en="Prepare a cover, a Chinese and English title, a four-digit year and a working case URL. Add the entry to the chosen gallery in index.html.">准备封面、中英文项目名、四位数年份和案例链接。在 index.html 对应画廊里新增条目。</li>
+  <li data-en="Check caption contrast in both themes. Leave space for the longer title to wrap above the year.">检查两种主题下的文字对比度。切到较长的那种语言，确认标题换行后，年份仍完整可见。</li>
+  <li data-en="Tab to the card and press Enter to check the destination. On a phone, swipe to browse and tap once to open the case.">用 Tab 聚焦卡片，按回车核对目标案例。在手机上横滑浏览，再轻触卡片检查跳转。</li>
+</ol>
+<h2 id="components-4" data-en="Related tokens">关联变量</h2>
+<div class="token-links"><a href="#space-card-inset"><code>--space-card-inset</code></a><a href="#space-2"><code>--space-2</code></a><a href="#type-project-card" data-en="Project title">项目标题</a><a href="#type-meta"><code>--type-meta</code></a></div>
 </section>
 <section class="pattern" id="accordion" data-keywords="折页 展开 收起 工作经历 逐项淡入 交错 Accordion disclosure work experience motion">
   <h1><span data-en="Accordion">折叠面板</span></h1>
   <p><span data-en="In the live preview, open both roles to compare them. Click again during the transition to reverse it.">在实时预览中展开两段经历，对照阅读。动画过程中再次点击，可以随时反向。</span></p>
-  <h2 id="accordion-usage"><span data-en="Usage">用于</span></h2>
-  <p><span data-en="Keep the dates, role and organization visible. Expand a role to read about the work and follow its project link.">把时间、职位和机构留在标题行。读者可以快速浏览履历，按需展开工作内容，再进入相关案例。</span> <a class="experience-reference" href="about.html#work-experience"><span data-en="(View work experience →)">（查看工作经历 →）</span></a></p>
+  <div id="accordion-demo" class="accordion-demo" data-accordion>
+    <details>
+      <summary>
+        <span class="date">2025-2026</span>
+        <span class="role"><span data-en="Design Researcher">设计研究员/用户体验研究员</span><small>Segway-Ninebot Design Lab</small></span>
+        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
+      </summary>
+      <div class="detail">
+        <p data-en="I joined the design lab as its first design researcher.">作为设计实验室的首位设计研究员，我从零开始建立研究工作。</p>
+        <ul>
+          <li data-en="I brought studies of aesthetic preferences into product research.">将审美偏好研究融入产品调研。</li>
+          <li data-en="I prototyped a shared platform for finding design knowledge.">搭建原型，让团队可以查找和对照设计资料。</li>
+        </ul>
+        <a href="segway.html"><span data-en="View project →">查看项目详情 →</span></a>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span class="date">2024</span>
+        <span class="role"><span data-en="UX Researcher">用户体验研究员</span><small data-en="Volvo Cars, APAC">Volvo Cars 亚太设计中心</small></span>
+        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
+      </summary>
+      <div class="detail">
+        <p data-en="I studied how drivers interact with in-car interfaces.">我参与了车载人机界面的用户体验研究。</p>
+        <p data-en="The work included XC70 usability tests and an EX30 product evaluation.">项目包括 XC70 可用性测试和 EX30 产品评估。</p>
+        <a href="volvo.html"><span data-en="View project →">查看项目详情 →</span></a>
+      </div>
+    </details>
+  </div>
+  <div class="header-caption">
+    <button type="button" id="accordion-reset" data-en="Reset preview">重置预览</button>
+    <a class="experience-reference" href="about.html#work-experience" data-en="View work experience ↗">查看工作经历 ↗</a>
+  </div>
+  <h2 id="accordion-usage"><span data-en="Usage">使用场景</span></h2>
+  <p><span data-en="Keep the dates, role and organization visible. Expand a role to read about the work and follow its project link.">把时间、职位和机构留在标题行。读者可以快速浏览履历，按需展开工作内容，再进入相关案例。</span></p>
   <h2 id="accordion-states"><span data-en="Interaction and timing">交互与节奏</span></h2>
   <dl class="accordion-spec">
     <div><dt data-en="Feedback">即时反馈</dt><dd data-en="The title turns blue in 220ms. The plus rotates 45° in 320ms.">标题在 220ms 内变蓝，加号在 320ms 内旋转 45°。</dd></div>
@@ -836,7 +1346,7 @@
   </dl>
   <h2 id="accordion-access"><span data-en="Keyboard and reduced motion">键盘与减少动态效果</span></h2>
   <p><span data-en="Use Tab to focus a heading and Enter or Space to toggle it. Collapsed links leave the tab order. With reduced motion enabled, the panel changes state immediately.">用 Tab 聚焦标题，按回车或空格切换状态。收起后，键盘焦点会跳过隐藏的链接。开启减少动态效果时，面板直接切换状态。</span></p>
-  <h2 id="accordion-tokens"><span data-en="Tokens used">关联变量</span></h2>
+  <h2 id="accordion-tokens"><span data-en="Related tokens">关联变量</span></h2>
   <div class="token-links"><a href="#accordion-open"><code>--accordion-open</code></a><a href="#accordion-close"><code>--accordion-close</code></a><a href="#accordion-title"><code>--accordion-title</code></a><a href="#accordion-icon"><code>--accordion-icon</code></a><a href="#accordion-stagger"><code>--accordion-stagger</code></a><a href="#accordion-lift"><code>--accordion-lift</code></a><a href="#duration-normal"><code>--duration-normal</code></a><a href="#ease-out"><code>--ease-out</code></a></div>
 </section>
 <section class="pattern" id="method-card" data-keywords="Method Card research method AI prompt materials copy 研究方法 方法卡片 材料 提示词 复制">
@@ -905,33 +1415,140 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 })))</pre>
   <div class="token-links"><a href="#buttons" data-en="Gallery controls">画廊翻页</a><a href="segway.html#practice-aesthetics" data-en="View case study ↗">查看案例 ↗</a></div>
 </section>
-<section class="pattern" id="video-player" data-keywords="播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 音量调节 悬浮式滑杆 扬声器 mp4 video player timeline seek playback controls volume slider mute speaker media">
+<section class="pattern" id="video-player" data-keywords="播放 视频 动画 进度条 刻度 时间轴 全屏 影片 静音 音量调节 悬浮式滑杆 扬声器 点播 循环 自动播放 品牌气质 兴趣 ASCII mp4 video player timeline seek playback controls volume slider mute speaker media autoplay loop brand personality">
   <h1><span data-en="Video Player">视频播放器</span></h1>
-  <p><span data-en="Play a short film in place. The preview uses the same player as the ASCII animation in Interests.">点击封面即可在原处播放短片。实时预览与兴趣页的 ASCII 动画共用同一个播放器。</span> <a class="experience-reference" href="interest.html#ascii-art"><span data-en="(View ASCII Art Exploration →)">（查看 ASCII 艺术探索 →）</span></a></p>
-  <h2 id="video-playback"><span data-en="Playback">播放与控制</span></h2>
+  <p data-en="Compare the two control layouts. Hover over the speaker or tap it to try the volume slider.">切换两部短片，对比控制栏的位置。悬停或轻触扬声器，试试悬浮音量滑杆。</p>
+  <div class="catalog-tools" id="video-tools">
+    <div class="catalog-filters" role="group" aria-label="示例短片" data-en-label="Example films">
+      <button type="button" aria-controls="film-ascii" aria-pressed="true" data-en="ASCII art">ASCII 艺术探索</button>
+      <button type="button" aria-controls="film-brand" aria-pressed="false" data-en="Brand personality">品牌气质</button>
+    </div>
+    <div class="preview-width">
+      <div class="layout-widths" role="group" aria-label="播放器宽度" data-en-label="Player width"></div>
+      <select id="video-width" class="layout-width-select" aria-label="播放器宽度" data-en-label="Player width">
+        <option value="100%" data-en="Fit to width">适应栏宽</option>
+        <option>480px</option>
+        <option>320px</option>
+        <option>240px</option>
+      </select>
+    </div>
+  </div>
+  <div id="film-ascii" class="film-example">
+    <div class="film-player"><video controls playsinline preload="none" width="1998" height="1364" data-duration="9.027" data-poster="assets/video/asciiart2026.png" src="assets/video/asciiart2026.mp4" aria-label="ASCII 艺术探索" data-en-label="ASCII Art Exploration"></video></div>
+    <div class="header-caption">
+      <span data-en="On demand · Overlaid controls">手动点播 · 控制栏浮在画面上</span>
+      <a class="experience-reference" href="interest.html#ascii-art" data-en="View in Interests ↗">在兴趣页查看 ↗</a>
+    </div>
+  </div>
+  <div id="film-brand" class="film-example" hidden>
+    <div class="b-sequence film-player"></div>
+    <div class="header-caption">
+      <span data-en="Muted on entry · Controls below the film">默认静音 · 控制栏位于画面下方</span>
+      <a class="experience-reference" href="#brand-personality" data-en="View in Brand Concept →">在品牌理念中查看 →</a>
+    </div>
+  </div>
+  <h2 id="video-playback"><span data-en="Playback behaviour">播放方式</span></h2>
   <dl class="accordion-spec">
-    <div><dt data-en="Cover">封面</dt><dd data-en="Choose a clear frame and preserve the original aspect ratio. Let the viewer start playback.">选取能看清主体的画面，保留原始比例。由访客主动开始播放。</dd></div>
-    <div><dt data-en="Timeline">时间轴</dt><dd data-en="Drag the playhead or focus the timeline and use the arrow keys. Blue ticks mark elapsed time.">拖动刻度条，或聚焦后用方向键调整进度。蓝色刻度表示已播放的部分。</dd></div>
-    <div><dt data-en="Controls">控制栏</dt><dd data-en="Use the round button to play, pause or replay. During playback the controls fade after 1.8 seconds of inactivity. Move the pointer or tap to reveal them.">圆形按钮切换播放、暂停与重播。播放时，控制栏在闲置 1.8 秒后淡出，移动指针或轻触画面即可唤回。</dd></div>
+    <div><dt data-en="ASCII art">ASCII 艺术探索</dt><dd data-en="Select the poster to play. Leaving the viewport or switching tabs pauses the film. Press play to resume. When it ends, the poster returns with a replay button.">点击封面开始播放。画面完全移出视口或切换浏览器标签页时暂停，返回后点击播放可从原处继续。播完后恢复封面，播放键变为重播键。</dd></div>
+    <div><dt data-en="Brand personality">品牌气质</dt><dd data-en="The film starts muted and loops when at least 35% of the player is visible. It pauses below that threshold and resumes on return. A manual pause takes priority.">播放器至少有 35% 进入视口时，短片开始静音循环。低于这个比例时暂停，滚回后继续。手动暂停后，滚回也不会自动播放。</dd></div>
+    <div><dt data-en="Viewer preferences">播放偏好</dt><dd data-en="The brand film waits for a click if the browser reports reduced motion or data saving. Reduced motion also disables looping.">浏览器开启「减少动态效果」或省流量模式时，品牌短片等待点击后再播放。「减少动态效果」还会关闭循环。</dd></div>
+  </dl>
+  <h2 id="video-controls"><span data-en="Controls and timeline">控制栏与时间轴</span></h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Seeking">调整进度</dt><dd data-en="Drag the ruler or use Tab to focus it and the arrow keys to seek. Blue ticks show elapsed time. The tall blue line marks the current frame.">拖动刻度条，或用 Tab 聚焦后按左右方向键微调进度。蓝色刻度表示已播放的部分，蓝色竖线标记当前位置。</dd></div>
     <div><dt data-en="Volume">音量调节</dt><dd data-en="Hover over the speaker to open a vertical slider above it. Drag to set the volume from 0% to 100%. The timeline stays the same width. Click the speaker to mute or restore the previous volume.">音量调节采用悬浮式设计。鼠标悬停在扬声器上时，按钮上方展开竖向滑杆，进度条宽度保持不变。拖动可在 0% 到 100% 之间调节音量，单击扬声器可静音或恢复之前的音量。</dd></div>
     <div><dt data-en="Touch and keyboard">触屏与键盘</dt><dd data-en="Tap the speaker to show the slider. Tap it again to toggle mute. On devices with system-only volume, use the hardware buttons. With a keyboard, tab to the speaker, then to the slider. Use ↑ and ↓ to adjust by 1% and Esc to close.">轻触扬声器展开滑杆，再次轻触可切换静音。仅支持系统音量的设备请用机身音量键调节。用 Tab 依次聚焦扬声器和滑杆，按 ↑ 或 ↓ 每次调节 1%，按 Esc 收起。</dd></div>
-    <div><dt data-en="Off screen">离开画面</dt><dd data-en="Playback pauses when the film leaves the viewport or the browser tab becomes hidden. Resume from the same frame.">视频完全滑出视口或切换浏览器标签页时自动暂停，返回后可从原处继续。</dd></div>
+    <div><dt data-en="Full screen">全屏</dt><dd data-en="The full-screen button appears on the right when the browser supports it.">浏览器支持全屏播放时，控制栏最右侧显示全屏按钮。</dd></div>
+    <div><dt data-en="Visibility">显示与隐藏</dt><dd data-en="During playback, the controls fade after 1.8 seconds of inactivity. Move the pointer or tap to bring them back. They stay visible when paused or focused with the keyboard.">播放时，控制栏在闲置 1.8 秒后淡出。移动指针或轻触画面可唤回控制栏。暂停或用键盘聚焦控件时，控制栏保持可见。</dd></div>
+    <div><dt data-en="Narrow players">窄幅适配</dt><dd data-en="Try the widths above. At 480px and below, buttons shrink from 40px to 36px. At 320px only elapsed time remains. At 245px and below, both times disappear to leave room for seeking.">切换上方的播放器宽度。宽度不超过 480px 时，按钮从 40px 缩至 36px。到 320px 时只显示已播放时间，245px 及以下隐藏全部时间读数，给刻度条留出空间。</dd></div>
   </dl>
-  <h2 id="video-tokens"><span data-en="Tokens used">关联变量</span></h2>
+  <h2 id="video-tokens"><span data-en="Related tokens">关联变量</span></h2>
   <div class="token-links"><a href="#color-accent"><code>--color-accent</code></a><a href="#font-body"><code>--font-body</code></a><a href="#ease-out"><code>--ease-out</code></a></div>
 </section>
-<section class="pattern" id="footer">
-<h1><span data-en="Footer">页脚</span></h1>
-<h2 id="footer-links"><span data-en="Usage">用于</span></h2>
-<p><span data-en="Offer a way to continue after reading the page.">为读完页面的访客提供下一步入口。</span></p>
-<h2 id="footer-2"><span data-en="Anatomy">结构</span></h2>
-<p><span data-en="Repeat the main destinations in the header order.">沿用顶部主导航的入口顺序。</span></p>
-<h2 id="footer-3"><span data-en="Variants &amp; states">变体与状态</span></h2>
-<p><span data-en="On a dark background, switch to the inverse text color.">深色背景上使用反白文字。</span></p>
-<h2 id="footer-4"><span data-en="Tokens used">关联变量</span></h2>
-<div class="token-links"><a href="#color-inverse"><code>--color-inverse</code></a><a href="#color-on-inverse"><code>--color-on-inverse</code></a><a href="#type-nav"><code>--type-nav</code></a></div>
-<h2 id="footer-5"><span data-en="Do &amp; don’t">使用建议</span></h2>
-<p><span data-en="Keep links legible and avoid duplicating the full site directory.">保持链接清晰可读，避免重复整个站点目录。</span></p>
+<section class="pattern" id="logo-wall" data-keywords="品牌与机构展示 标识墙 品牌墙 标志墙 标识尺寸 栅格 排列 响应式 首页 logo wall brands institutions grid responsive Segway Ninebot Volvo IASDR Central Saint Martins Boeing Tate Bosch ISDIN">
+  <h1><span data-en="Logo Wall">品牌与机构展示</span></h1>
+  <p data-en="Nine marks sit between the project list and the footer. Switch between 901px and 900px to see the row wrap into a three-column grid.">首页在作品列表与页脚之间展示九个标识。切换 901px 和 900px，观察一行九列如何换成三行三列。</p>
+  <div class="layout-tools" id="wall-tools">
+    <div class="layout-widths" role="group" aria-label="视口宽度" data-en-label="Viewport width"></div>
+    <select class="sample-width layout-width-select" aria-label="视口宽度" data-en-label="Viewport width">
+      <option value="2560" data-en="Large screen · 2560px">大屏 · 2560px</option>
+      <option value="1280" selected data-en="Desktop · 1280px">桌面 · 1280px</option>
+      <option value="901" data-en="Above breakpoint · 901px">断点以上 · 901px</option>
+      <option value="900" data-en="Tablet · 900px">平板 · 900px</option>
+      <option value="390" data-en="Mobile · 390px">手机 · 390px</option>
+    </select>
+    <div class="sample-actions">
+      <button id="wall-grid" type="button" aria-pressed="false" aria-label="显示网格" data-en-label="Show grid">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>
+        <span data-en="Show grid">显示网格</span>
+      </button>
+      <button id="wall-dark" type="button" aria-pressed="false" aria-label="深色模式" data-en-label="Dark mode">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2A9 9 0 0 1 10.8 3.5a9 9 0 1 0 9.7 9.7Z"/></svg>
+        <span data-en="Dark mode">深色模式</span>
+      </button>
+    </div>
+  </div>
+  <div class="card-viewport"><iframe loading="lazy" title="首页品牌与机构展示" data-en-label="Homepage logo wall"></iframe></div>
+  <div class="header-caption">
+    <span id="wall-state" role="status"></span>
+    <a class="experience-reference" href="index.html#logo-wall" data-en="Open homepage ↗">查看首页 ↗</a>
+  </div>
+  <h2 id="logo-wall-size" data-en="Marks at actual size">标识的实际尺寸</h2>
+  <p data-en="Each mark below is shown at 1:1 for the selected viewport. Measurements include transparent padding in the artwork and are rounded to the nearest CSS pixel.">下方按所选视口的实际大小展示标识。宽高包含素材自带的透明留白，四舍五入到整数像素。</p>
+  <ul id="wall-marks"></ul>
+  <h2 id="logo-wall-layout" data-en="Layout and alignment">排列与对齐</h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Reading order">排列顺序</dt><dd data-en="Above 900px, all nine marks share a row. At 900px and below, read each row from left to right. IASDR starts the second row and Tate the third.">超过 900px 时，九个标识横排一行。900px 及以下从左到右逐行排列，第二行从 IASDR 开始，第三行从 Tate 开始。</dd></div>
+    <div><dt data-en="Optical sizing">视觉尺寸</dt><dd data-en="Each 54px cell centres a 46px-high image box. The width is capped at 128px, with limits of 112px for Volvo and 66px for Segway. Each image fits proportionally inside its box and scales to 86%.">每格高 54px，图片框高 46px，水平、垂直居中。框宽通常不超过 128px，Volvo 上限为 112px，Segway 为 66px。图片按原比例完整放入框内，再缩放至 86%。</dd></div>
+    <div><dt data-en="Spacing">间距</dt><dd data-en="Allow 24px above and below the grid and 20px between rows. The column gap is 2% of the viewport width, limited to 10–30px. Side padding is 5%, limited to 20–64px.">网格上下各留 24px，行距 20px。列距取视口宽度的 2%，限制在 10–30px。左右内边距各取视口宽度的 5%，限制在 20–64px。</dd></div>
+    <div><dt data-en="Wide screens">大屏布局</dt><dd data-en="The grid is centred with a maximum width of 1280px. From 1600px, the limit increases to 90% of the viewport, up to 2240px. Marks keep their individual width limits.">网格居中，最大宽度为 1280px。视口达到 1600px 后，最大宽度改为视口的 90%，上限为 2240px。标识的宽度上限保持不变。</dd></div>
+    <div><dt data-en="Contrast">明暗对比</dt><dd data-en="Light mode uses greyscale marks at 46% opacity. Dark mode uses white marks at 58% opacity.">浅色模式下，标识转为灰度，不透明度为 46%。深色模式下改为白色，不透明度为 58%。</dd></div>
+  </dl>
+  <h2 id="logo-wall-tokens" data-en="Related tokens">关联变量</h2>
+  <div class="token-links"><a href="#layout-max"><code>--layout-max</code></a><a href="#layout-gutter"><code>--layout-gutter</code></a><a href="#space-6"><code>--space-6</code></a><a href="#space-5"><code>--space-5</code></a></div>
+</section>
+<section class="pattern" id="footer" data-keywords="联系 邮箱 页脚 版权 光晕 署名 触控 跟随 响应式 反白 减少动态效果 contact footer email mailto copyright glow aura pointer responsive reduced motion">
+  <h1><span data-en="Footer">页脚</span></h1>
+  <p data-en="Move across the title and email to see the glow follow your pointer. Switch the title language or show the grid to compare the layout at 601px and 600px.">在标题和邮箱上移动指针，观察光晕如何跟随。切换标题语言，打开网格，对比 601px 和 600px 下的排版。</p>
+  <div class="layout-tools" id="footer-links">
+    <div class="layout-widths" role="group" aria-label="视口宽度" data-en-label="Viewport width"></div>
+    <select class="sample-width layout-width-select" aria-label="视口宽度" data-en-label="Viewport width">
+      <option value="2560" data-height="1440" data-en="Large screen · 2560px">大屏 · 2560px</option>
+      <option value="1280" data-height="800" selected data-en="Desktop · 1280px">桌面 · 1280px</option>
+      <option value="601" data-height="720" data-en="Two columns · 601px">双栏 · 601px</option>
+      <option value="600" data-height="720" data-en="Single column · 600px">单栏 · 600px</option>
+      <option value="390" data-height="844" data-en="Mobile · 390px">手机 · 390px</option>
+    </select>
+    <div class="sample-actions">
+      <button id="footer-grid" type="button" aria-pressed="false" aria-label="显示网格" data-en-label="Show grid">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>
+        <span data-en="Show grid">显示网格</span>
+      </button>
+      <button id="footer-language" type="button"></button>
+    </div>
+  </div>
+  <div class="card-viewport"><iframe loading="lazy" title="联系区与版权信息" data-en-label="Contact area and copyright"></iframe></div>
+  <div class="header-caption">
+    <span id="footer-state" role="status"></span>
+    <a class="experience-reference" href="index.html#contact" data-en="Open homepage ↗">查看首页 ↗</a>
+    <a class="experience-reference" href="tate.html#contact">Tate Date ↗</a>
+  </div>
+  <h2 id="footer-2" data-en="Layout and type">布局与排版</h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Contact column">联系栏</dt><dd data-en="Above 600px, the title and email share the left column of a 1.2 to 1 grid. The right column stays empty. At 600px and below, both use the full content width.">宽度超过 600px 时，内容区按 1.2 比 1 分栏，标题与邮箱上下排列在左栏，右栏留白。600px 及以下改为单栏，两者共用整栏宽度。</dd></div>
+    <div><dt data-en="Bilingual title">双语标题</dt><dd><span data-en="The English title uses 31% of the column width as its font size. The Chinese title uses 43%, capped at 150px. The email stays at 16px.">英文 Contact 的字号取所在栏宽的 31%，中文「联系」取 43%，上限为 150px。邮箱保持 16px。</span> <a class="experience-reference" href="#type-guidance" data-en="View typography →">查看排版 →</a></dd></div>
+    <div><dt data-en="Height and credit">高度与署名</dt><dd data-en="The footer takes up 78% of the small viewport height, with a minimum of 430px in two columns and 480px in one. A 1px rule separates the 14px copyright line from the contact area.">页脚高度取小视口高度的 78%，双栏时至少 430px，单栏时至少 480px。底部用 1px 分隔线隔开版权信息，年份与署名使用 14px 字号。</dd></div>
+  </dl>
+  <h2 id="footer-3" data-en="Light and interaction">光晕与交互</h2>
+  <dl class="accordion-spec">
+    <div><dt data-en="Pointer and touch">鼠标与触控</dt><dd data-en="The glow follows the pointer across the black surface. The letters pick up its colours as it passes. Move away or lift your finger to let the glow fade.">在黑色区域内移动指针，光晕跟随移动，经过标题和邮箱时，文字也随之变色。移开指针或抬起手指后，光晕渐隐。</dd></div>
+    <div><dt data-en="Email">邮件联系</dt><dd data-en="Click the address or focus it with Tab and press Enter to open a draft in the configured email app.">点击邮箱，或用 Tab 聚焦后按回车，在已配置的邮件应用中打开新邮件草稿。</dd></div>
+    <div><dt data-en="Reduced motion">减少动态效果</dt><dd data-en="Both themes use a black background. With reduced motion enabled, the text stays white and the glow is disabled.">浅色与深色模式都保留黑底。系统开启「减少动态效果」时，文字保持白色，光晕停止跟随。</dd></div>
+  </dl>
+  <h2 id="footer-5" data-en="On the site">实页中的位置</h2>
+  <p><span data-en="On the homepage, the footer follows the">首页的页脚接在</span> <a class="experience-reference" href="#logo-wall" data-en="logo wall">品牌与机构展示</a><span data-en=". In browsers with scroll-driven animation, the title and email rise into view. Case studies such as Tate Date go straight to the contact area.">之后。浏览器支持滚动动效时，标题和邮箱随滚动向上浮现。Tate Date 等案例页在正文结束后直接展示联系区。</span></p>
+  <h2 id="footer-4" data-en="Related tokens">关联变量</h2>
+  <div class="token-links"><a href="#font-brand"><code>--font-brand</code></a><a href="#type-body"><code>--type-body</code></a><a href="#layout-max"><code>--layout-max</code></a><a href="#layout-gutter"><code>--layout-gutter</code></a><a href="#space-4"><code>--space-4</code></a></div>
 </section>
 
 
@@ -941,6 +1558,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 
 <section id="principles" data-keywords="design principles 设计原则 Restraint 克制 Systems 系统 Thinking 思考 Empathy 共情 Intent 意图">
         <h1><span data-en="Design Principles">设计原则</span></h1>
+        <p data-en="Each symbol on the homepage represents a design principle. Select one to see how it shapes the site.">首页的五个符号分别代表一条设计原则。点开任一符号，看看它如何影响页面设计。</p>
         <div class="principle-strip">
           <article style="--delay:0ms">
             <b>01</b>
@@ -994,22 +1612,115 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
           </article>
         </div>
       </section>
-<section id="adoption" data-keywords="installation 安装 CSS using tokens"><h1><span data-en="Using Tokens">使用变量</span></h1>        <h2 id="install"><span data-en="Load the stylesheet">引入样式</span></h2>
-<p><span data-en="Save the CSS file alongside the page and load it before your page styles. The font files come from the portfolio’s assets directory.">下载 CSS，放到页面同级目录。在页面样式前加载它。字体文件从作品集的 assets 目录读取。</span></p>
-<a class="action" href="design-tokens.css?v=wide-layout" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
-<pre>&lt;link rel="stylesheet" href="design-tokens.css?v=wide-layout"&gt;</pre>
-<h2 id="explore"><span data-en="Find a token">查找变量</span></h2>
-<p><span data-en="Search for a name or value such as #2500FD. Use the copy button beside a token to copy its CSS reference.">按名称或色值搜索，例如 #2500FD。点击变量旁的复制按钮，获取 CSS 引用。</span></p>
-<h2 id="usage"><span data-en="Use a CSS variable">引用 CSS 变量</span></h2>
-<pre><code>.project-card {
-  background: var(--color-surface);
-  padding: var(--space-6);
+<section id="adoption" data-keywords="installation 安装 CSS using tokens 使用变量 设计变量 复制 变量库 网站架构 系统架构 site architecture">
+  <h1><span data-en="Design Tokens">认识设计变量</span></h1>
+  <p data-en="Design tokens give names to values such as colours, type sizes and spacing so pages can share them.">给颜色、字号或间距起一个名字，让不同页面共用这个设置，就有了设计变量。</p>
+  <h2 id="explore"><span data-en="One change, two pages">改一处，两页同步变色</span></h2>
+  <p data-en="Tate Date and Volvo Cars share the same token for the About hover colour. Select pink below and see which parts of each header change.">Tate Date 和 Volvo Cars 共用「About 悬停色」这个变量。试着选一下粉色，看看两个页头里哪些地方变了，哪些没变。</p>
+  <div class="token-demo">
+    <div class="token-choices" role="group" aria-label="试换 About 的悬停色" data-en-label="Try an About hover colour">
+      <strong data-en="About hover colour">About 悬停色</strong>
+      <label><input type="radio" name="about-colour" value="blue" checked><span data-en="Blue (default)">蓝色（默认）</span></label>
+      <label><input type="radio" name="about-colour" value="pink"><span data-en="Pink">粉色</span></label>
+    </div>
+    <div class="token-pages">
+      <figure>
+        <div><img src="assets/figma/5a36f.png" alt="">Works<span>Interests</span><strong>About</strong></div>
+        <img src="assets/figma/6eb07.webp" loading="lazy" width="2560" height="948" alt="">
+        <figcaption>Tate Date</figcaption>
+      </figure>
+      <figure>
+        <div><img src="assets/figma/5a36f.png" alt="">Works<span>Interests</span><strong>About</strong></div>
+        <img src="assets/figma/3bf5d.webp" loading="lazy" width="2560" height="948" alt="">
+        <figcaption>Volvo Cars</figcaption>
+      </figure>
+    </div>
+    <p role="status">
+      <span data-en="Both About links show the default blue. The blue in each logo comes from the image itself.">两处 About 默认都是蓝色。标识里的蓝色来自图片本身。</span>
+      <span data-en="Both About links are now pink. The logos stay blue because they do not use this setting.">两处 About 都变成了粉色。标识没有用到这个设置，所以蓝色保持不变。</span>
+    </p>
+  </div>
+  <div class="token-paths">
+    <a href="#color-nav-about" data-en="Find the original colour →">查看原始色值 →</a>
+    <a href="#site-navigation" data-en="Try the navigation →">试用主导航 →</a>
+  </div>
+
+  <h2 id="site-architecture"><span data-en="How my website fits together">个人网站的系统架构</span></h2>
+  <p data-en="My portfolio is a static website. Each page has its own HTML content. Shared CSS files define the tokens and component styles. JavaScript handles interactions such as language switching and search.">我的作品集是一个静态网站。每个页面都有自己的 HTML 内容，通过共享的 CSS 使用同一套变量和组件样式。语言切换、搜索等交互由 JavaScript 负责。</p>
+  <ol class="site-layers">
+    <li>
+      <div class="layer-label"><strong data-en="Design tokens">设计变量</strong><span data-en="Define the rules">定义共用规则</span></div>
+      <div class="layer-links layer-tokens">
+        <a href="#colors"><i aria-hidden="true" class="layer-colours"></i><span data-en="Colour">色彩</span></a>
+        <a href="#type"><i aria-hidden="true">Aa</i><span data-en="Type">字体</span></a>
+        <a href="#spacing"><i aria-hidden="true" class="layer-space">↔</i><span data-en="Spacing">间距</span></a>
+        <a href="#motion"><svg aria-hidden="true" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 28C30 28 18 4 45 4"/><circle cx="4" cy="28" r="2.5" fill="currentColor"/><circle cx="44" cy="4" r="2.5" fill="currentColor"/></svg><span data-en="Motion">动效</span></a>
+      </div>
+    </li>
+    <li>
+      <div class="layer-label"><strong data-en="Components">组件</strong><span data-en="Use those rules">引用变量</span></div>
+      <div class="layer-links">
+        <a href="#site-navigation" data-en="Navigation">主导航</a>
+        <a href="#buttons" data-en="Buttons">按钮</a>
+        <a href="#components" data-en="Project cards">项目卡片</a>
+        <a href="#footer" data-en="Footer">页脚</a>
+      </div>
+    </li>
+    <li>
+      <div class="layer-label"><strong data-en="Site sections">网站入口</strong><span data-en="Combine components">按需组合组件</span></div>
+      <div class="layer-links layer-pages">
+        <a href="index.html"><strong>Works</strong><span data-en="Projects and journal">作品与设计手记</span></a>
+        <a href="interest.html"><strong>Interests</strong><span data-en="Experiments and photography">实验与摄影</span></a>
+        <a href="about.html"><strong>About</strong><span data-en="Work and education">工作与教育经历</span></a>
+        <a href="#overview"><strong data-en="Design System">设计系统</strong><span data-en="Guidelines and examples">规范与示例</span></a>
+      </div>
+    </li>
+  </ol>
+  <p data-en="For example, the header and footer both use the 24px spacing token. The navigation also uses a 400ms colour transition that drops to 0ms when reduced motion is enabled. The design system lets me check those rules on real components before I reuse them.">比如，页头和页脚都用到 24px 的间距变量。导航变色的过渡时间也由变量控制，默认是 400ms，开启「减少动态效果」后变为 0ms。我可以在设计系统里对照真实组件，检查这些规则在不同页面上的表现。</p>
+
+  <div class="token-setup">
+  <h2 id="token-code"><span data-en="Use design tokens in code">在代码中使用设计变量</span></h2>
+  <h3 id="install"><span data-en="1. Load the stylesheet">1. 引入样式</span></h3>
+  <p data-en="For a new page, save the stylesheet alongside the HTML file and load it before your page styles. Custom fonts use the portfolio’s assets folder.">新建页面时，将样式表放在 HTML 文件旁，在页面自己的样式之前加载。自定义字体还需要作品集 assets 目录里的字体文件。</p>
+  <a class="action" href="design-tokens.css?v=wide-layout" download><span data-en="Download CSS ↓">下载 CSS ↓</span></a>
+  <pre>&lt;link rel="stylesheet" href="design-tokens.css?v=wide-layout"&gt;</pre>
+  <h3 id="usage"><span data-en="2. Reference the token in CSS">2. 在 CSS 中引用变量</span></h3>
+  <p><span data-en="In the colour library, use the copy icon next to ">在色彩库里，点击 </span><a href="#color-nav-about"><code>--color-nav-about</code></a><span data-en=" to copy its CSS reference. The rule below uses it for both hover and keyboard focus."> 右侧的复制图标，得到下方的变量引用。鼠标悬停和键盘聚焦都使用这个颜色。</span></p>
+  <pre><code>.home-header .nav-about:is(:hover, :focus-visible) {
+  color: var(--color-nav-about);
 }</code></pre>
-<a href="#color-surface"><span data-en="Card background">卡片背景</span></a> · <a href="#space-6"><span data-en="Card padding">卡片内边距</span></a></section>
-<section id="changelog"><h1><span data-en="Changelog">更新记录</span></h1><table><thead><tr><th scope="col"><span data-en="Version">版本</span></th><th scope="col"><span data-en="Date">日期</span></th><th scope="col"><span data-en="Changes">改动</span></th></tr></thead><tbody>
-<tr><td><code>05dc422</code></td><td><time>2026-12-16</time></td><td><span data-en="Added five design principles and aligned header transitions.">加入五条设计原则，统一顶部导航动效。</span></td></tr>
-<tr><td><code>d526720</code></td><td><time>2026-12-15</time></td><td><span data-en="Added bilingual documentation and shared progressive blur.">引入双语设计文档和共用的渐进模糊导航。</span></td></tr>
-</tbody></table></section>
+  </div>
+</section>
+<section id="changelog" data-keywords="更新记录 更新日志 版本 变更 changelog release notes">
+  <h1><span data-en="Changelog">更新记录</span></h1>
+  <h2><time datetime="2026-12-20">2026-12-20</time></h2>
+  <dl class="accordion-spec">
+    <div>
+      <dt><a href="#brand-sound" data-en="Sound Design →">音效设计 →</a></dt>
+      <dd data-en="Added the homepage opening and dial sounds, with waveforms and durations. Compare the soft and accented notes for each of the five symbols.">加入首页开场和圆盘交互音效，展示波形与时长。可试听五个符号在悬停和选中时的声音。</dd>
+    </div>
+    <div>
+      <dt><a href="#overview" data-en="Getting Started →">入门 →</a></dt>
+      <dd data-en="The overview opens with the interactive Quiet Radicalism poster and links to sounds, colours and components. Design Tokens shows how one setting updates two pages, alongside the site architecture and code examples.">概览加入「克制的先锋性」互动海报和音效、色彩、组件三个入口。「认识设计变量」演示了两个页面如何共用一个颜色设置，并展示网站架构与代码示例。</dd>
+    </div>
+    <div>
+      <dt><a href="#effects" data-en="Effects →">视觉效果 →</a></dt>
+      <dd data-en="Combined the progressive blur controls and solid fallback in one preview. Switch backgrounds to check the header against different content.">将渐进模糊参数和纯色回退合并到同一预览，可切换背景检查页头效果。</dd>
+    </div>
+    <div>
+      <dt><a href="#motion" data-en="Motion →">动效 →</a></dt>
+      <dd data-en="Added interactive examples of gallery entrances and accordion timing, with a reduced motion comparison.">加入画廊入场和折叠面板的交互示例，可对比减少动态效果时的表现。</dd>
+    </div>
+    <div>
+      <dt><a href="#component-index" data-en="Components →">组件 →</a></dt>
+      <dd data-en="Added a filterable index with grid and list views. Aligned preview controls and linked each component to a live example.">加入可筛选的组件总览，支持网格与列表切换。统一预览工具栏，为各组件补充实页入口。</dd>
+    </div>
+  </dl>
+  <h2><time datetime="2026-12-16">2026-12-16</time> <code>05dc422</code></h2>
+  <p data-en="Added five design principles and aligned header transitions.">加入五条设计原则，统一顶部导航动效。</p>
+  <h2><time datetime="2026-12-15">2026-12-15</time> <code>d526720</code></h2>
+  <p data-en="Added bilingual documentation and shared progressive blur.">引入双语设计文档和共用的渐进模糊导航。</p>
+</section>
     </main>
     <aside class="token-preview" hidden>
       <h2><span data-en="Live preview">实时预览</span></h2>
@@ -1026,69 +1737,9 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
         <div class="case-drawing" aria-hidden="true"></div>
         <div aria-live="polite"><strong></strong><div class="case-note"></div></div>
       </div>
-<div class="pattern-demo" data-demo="site-header" hidden>
-  <iframe class="header-demo" data-page="index.html" loading="lazy" title="首页顶部导航滚动预览" data-en-label="Homepage header scroll preview"></iframe>
-
-</div>
-<div class="pattern-demo" data-demo="site-navigation" hidden>
-<div class="nav-demo"><a href="index.html#works">Works</a><a href="interest.html">Interests</a><a href="about.html">About</a></div>
-</div>
-<div class="pattern-demo" data-demo="buttons" hidden>
-  <div class="example">
-    <button class="action primary" type="button" id="example-search"><span data-en="Search tokens">搜索变量</span></button>
-    <a class="action" href="#motion"><span data-en="Focus and timing →">焦点和时长 →</span></a>
-  </div>
-
-</div>
-<div class="pattern-demo" data-demo="slider" hidden>
-  <ds-slider data-suffix="%">
-    <label for="slider-glow" data-en="Glow">柔光强度</label>
-    <input type="range" id="slider-glow" min="0" max="100" step="any" value="35">
-    <output for="slider-glow">35%</output>
-  </ds-slider>
-  <ds-slider data-unit="day">
-    <label for="slider-days" data-en="Start earlier">提前启动</label>
-    <input type="range" id="slider-days" min="0" max="4" step="1" value="2">
-    <output for="slider-days">2天</output>
-  </ds-slider>
-</div>
-<div class="pattern-demo" data-demo="components" hidden>
-<article class="example"><img src="assets/figma/e3462.webp" alt="Tate Date 项目展示" data-en-label="Tate Date project cover" loading="lazy" width="552" height="350"><h2>Tate Date</h2><time datetime="2024">2024</time><a class="action primary" href="tate.html"><span data-en="View case study →">查看案例 →</span></a></article>
-</div>
-  <div id="accordion-demo" class="pattern-demo accordion-demo" data-demo="accordion" data-accordion hidden>
-    <details>
-      <summary>
-        <span class="date" data-en="2025 — Present">2025 — 至今</span>
-        <span class="role"><span data-en="Design Researcher">设计研究员</span><small>Segway-Ninebot Design Lab</small></span>
-        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
-      </summary>
-      <div class="detail">
-        <p data-en="I joined the design lab as its first design researcher.">作为设计实验室的首位设计研究员，我从零开始建立研究工作。</p>
-        <ul>
-          <li data-en="I brought studies of aesthetic preferences into product research.">将审美偏好研究融入产品调研。</li>
-          <li data-en="I prototyped a shared platform for finding design knowledge.">搭建原型，让团队可以查找和对照设计资料。</li>
-        </ul>
-        <a href="segway.html"><span data-en="View project →">查看项目详情 →</span></a>
-      </div>
-    </details>
-    <details>
-      <summary>
-        <span class="date">2024</span>
-        <span class="role"><span data-en="UX Researcher">用户体验研究员</span><small data-en="Volvo Cars, APAC">Volvo Cars 亚太中心</small></span>
-        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
-      </summary>
-      <div class="detail">
-        <p data-en="I studied how drivers interact with in-car interfaces.">我参与了车载人机界面的用户体验研究。</p>
-        <p data-en="The work included XC70 usability tests and an EX30 product evaluation.">项目包括 XC70 可用性测试和 EX30 产品评估。</p>
-        <a href="volvo.html"><span data-en="View project →">查看项目详情 →</span></a>
-      </div>
-    </details>
-  </div>
-<div class="pattern-demo" data-demo="video-player" hidden>
-  <div class="film-player"><video controls playsinline preload="none" width="1998" height="1364" data-duration="9.027" data-poster="assets/video/asciiart2026.png" src="https://media.zhenli.systems/video/asciiart2026.mp4" aria-label="ASCII 艺术探索" data-en-label="ASCII Art Exploration"></video></div>
-</div>
-<div class="pattern-demo" data-demo="footer" hidden>
-<article class="example inverse"><h2><span data-en="Navigation &amp; footer">站点导航与页脚</span></h2><a class="action" href="index.html#works">Works →</a><a class="action" href="interest.html">Interests →</a><a class="action" href="about.html">About →</a></article>
+<div id="effects-live" data-demo="effects" hidden>
+  <div class="fx-stage"></div>
+  <strong class="fx-title"></strong><span class="fx-detail"></span>
 </div>
 <div class="pattern-demo" data-demo="article" hidden>
 <article><strong><span data-en="Checking in with a pet">托运旅程中的沟通负担</span></strong><p><span data-en="Time pressure makes it harder for pet owners to communicate with ground staff.">时间压力让宠物主人与地勤之间的沟通更困难。</span></p>
@@ -1119,7 +1770,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 <div class="bp-bloom" aria-hidden="true"></div><div class="footer-intro"><div class="footer-title"><h2 data-en="Contact" data-zh="联系">联系</h2></div><p><a href="mailto:liuzl0921@gmail.com">liuzl0921@gmail.com</a></p></div><div class="footer-bottom"><span>© 2026 Zhenli Liu</span></div></div></footer>
   <div id="feedback" role="status"></div>
   <script src="code-diff.js"></script>
-  <script src="palette.js"></script>
+  <script src="palette.js?v=on-demand"></script>
 <!-- spacing-samples:start -->
 <template id="spacing-sample-index">
 <section class="work-group featured-works" id="works" aria-labelledby="featured-works-title">
@@ -1128,13 +1779,16 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 
 </div>
 <div class="project-grid" id="featured-gallery">
-<article class="featured-project">
-<a class="project-card" href="segway.html"><img src="assets/figma/a31c5.png" alt="My Journey in Segway-Ninebot" loading="lazy" width="552" height="350"><div class="project-caption"><h3 data-en="My Journey in Segway-Ninebot" data-zh="我在 Segway-Ninebot 的旅程">My Journey in Segway-Ninebot</h3><time>2026</time></div></a>
+<article class="featured-project" data-segway>
+<a class="project-card" href="segway.html" data-cover="ascii"><div class="project-caption"><h3 data-en="My Journey in Segway-Ninebot" data-zh="我在 Segway-Ninebot 的旅程">My Journey in Segway-Ninebot</h3><time>2026</time></div>
+<div class="segway-print" aria-hidden="true"><img src="assets/segway-ascii.webp" alt="" width="1600" height="680" loading="lazy"></div></a>
 </article>
-<article class="featured-project">
-<a class="project-card" href="volvo.html"><img src="assets/figma/7166d.png" alt="My Journey in Volvo Cars, APAC" loading="lazy" width="552" height="350"><div class="project-caption"><h3 data-en="My Journey in Volvo Cars, APAC" data-zh="我在 Volvo Cars 亚太的旅程">My Journey in Volvo Cars, APAC</h3><time>2024</time></div></a></article>
-<article class="featured-project">
-<a class="project-card" href="iasdr.html"><img src="assets/figma/dac51.webp" srcset="assets/figma/dac51-640w.webp 640w, assets/figma/dac51.webp 1712w" sizes="100vw" alt="IASDR Student Research" loading="lazy" width="552" height="350"><div class="project-caption"><h3 data-en="IASDR Student Research" data-zh="IASDR 学生研究">IASDR Student Research</h3><time>2025</time></div></a>
+<article class="featured-project" data-volvo>
+<a class="project-card" href="volvo.html" data-cover="light"><img src="assets/volvo-journey.webp" alt="" loading="lazy" width="1672" height="941"><div class="project-caption"><h3 data-en="My Journey in Volvo Cars, APAC" data-zh="我在 Volvo&nbsp;Cars 亚太的旅程">My Journey in Volvo Cars, APAC</h3><time>2024</time></div>
+<span class="volvo-roles" lang="en"><span>Designer</span> <span>Researcher</span></span></a></article>
+<article class="featured-project" data-iasdr id="iasdr-card">
+<a class="project-card" href="iasdr.html" data-cover="ascii"><div class="project-caption"><h3 data-en="IASDR — Automotive HMI Research" data-zh="IASDR — 车载交互研究">IASDR — Automotive HMI Research</h3><time>2025</time></div>
+<div class="iasdr-print" aria-hidden="true"></div></a>
 </article>
 </div>
 <div class="additional-navigation"><div class="featured-controls" role="group" aria-label="Choose a featured project" hidden></div><div class="featured-arrows" hidden>
@@ -1143,11 +1797,14 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 </div></div>
 </section>
 </template>
+<template id="type-card-tate">
+<a class="project-card" href="tate.html"><img src="assets/tate-date.webp" srcset="assets/tate-date-600w.webp 600w, assets/tate-date.webp 1086w" sizes="(max-width: 520px) 76vw, (max-width: 800px) 45vw, 23vw" alt="Tate Date - UX for Museum" loading="lazy" width="1086" height="1448"><div class="project-caption"><h3 data-en="Tate Date - UX for Museum" data-zh="Tate Date — 博物馆用户体验">Tate Date - UX for Museum</h3><time>2024</time></div><span class="project-open" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+</template>
 <template id="spacing-sample-tate">
 <section class="case-introduction" aria-label="Project overview">
   <img class="case-introduction-art" src="assets/figma/1ff85.webp" srcset="assets/figma/1ff85-640w.webp 640w, assets/figma/1ff85.webp 1254w" sizes="(max-width: 699px) 100vw, 25vw" width="1254" height="1254" alt="Two Tate visitors connecting through a shared artwork">
   <div class="case-introduction-copy">
-    <h1><span data-en="Connecting" data-zh="以艺术">Connecting</span> <span data-en="people through art" data-zh="连接人与人">people through art</span></h1>
+    <h1><span data-en="Connecting" data-zh="以艺术">Connecting</span><span data-en=" people through art" data-zh="连接人与人"> people through art</span></h1>
     <p class="case-summary" data-en="Tate Date explores how art can help young museum visitors start conversations. We researched what visitors seek beyond the art, proposed a Hinge × Tate partnership, and designed a visitor journey, interface concepts and conversation scenarios for the gallery." data-zh="Tate Date 探索艺术如何帮助年轻的博物馆访客开启对话。我们研究访客在艺术之外的需求，提出 Hinge × Tate 合作概念，并设计了访客旅程、界面概念以及美术馆内的对话场景。">Tate Date explores how art can help young museum visitors start conversations. We researched what visitors seek beyond the art, proposed a Hinge × Tate partnership, and designed a visitor journey, interface concepts and conversation scenarios for the gallery.</p>
     <div class="case-credits">
       <p><strong data-en="My role:" data-zh="我的角色：">My role:</strong> <span data-en="User Research &amp; UX Strategy Design" data-zh="用户研究与 UX 策略设计">User Research &amp; UX Strategy Design</span></p>
@@ -1157,18 +1814,18 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
   </div>
 </section>
 </template>
+<template id="logo-wall-sample">
+<section class="logo-wall" id="logo-wall" aria-label="Brands and institutions"><ul class="logo-grid"><li class="multiply"><img src="assets/footer-lab.png" alt="Segway-Ninebot" loading="lazy"></li><li><img class="logo-volvo" src="assets/footer-volvo.png" alt="Volvo" loading="lazy"></li><li><img class="logo-segway" src="assets/footer-segway.png" alt="Segway" loading="lazy"></li><li class=""><img src="assets/footer-iasdr.png" alt="IASDR" loading="lazy"></li><li class=""><img src="assets/footer-csm.png" alt="Central Saint Martins" loading="lazy"></li><li class="darken"><img src="assets/footer-boeing.png" alt="Boeing" loading="lazy"></li><li class=""><img src="assets/footer-tate.png" alt="Tate" loading="lazy"></li><li class=""><img src="assets/footer-bosch.png" alt="Bosch" loading="lazy"></li><li class=""><img src="assets/footer-isdin.png" alt="ISDIN" loading="lazy"></li></ul></section>
+</template>
 <!-- spacing-samples:end -->
+  <script src="featured-works.js"></script>
   <script src="spacing.js?v=inline-samples"></script>
-  <script src="foundations.js?v=spacing"></script>
+  <script src="foundations.js?v=tate-sample"></script>
   <script src="layout.js?v=scroll-preview"></script>
   <script src="case-preview.js?v=compact-tabs"></script>
   <script>
     const pageUrl = new URL(location.href);
-    let language = pageUrl.searchParams.get('lang');
-    if (!['en', 'zh'].includes(language)) {
-      try { language = localStorage.getItem('segway-language'); } catch {}
-    }
-    const english = language === 'en';
+    const english = pageUrl.searchParams.get('lang') !== 'zh';
     document.addEventListener('DOMContentLoaded', () => {
       const sample = document.getElementById('gallery-sample');
       const gallery = createBoardGallery(english);
@@ -1204,7 +1861,11 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
     trigger.addEventListener('click', () => {
       const destination = new URL(location.href);
       destination.searchParams.set('lang', nextLanguage);
-      try { localStorage.setItem('segway-language', nextLanguage); } catch {}
+      if (!document.getElementById('components').hidden) {
+        destination.searchParams.set('card', cardProject.value);
+        destination.searchParams.set('viewport', cardWidth.value);
+        destination.searchParams.set('anatomy', isPressed(cardAnatomy) ? '1' : '0');
+      }
       location.assign(destination);
     });
     function toggleNavigation(open) {
@@ -1238,6 +1899,227 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
         meta.content = 'Design guidelines and CSS tokens for Zhenli Liu’s portfolio.';
       });
     }
+    // Use the same translated names as the component pages. Each example opens the portfolio.
+    function setupComponentIndex() {
+      const index = document.getElementById('component-index');
+      const list = index.querySelector('ul');
+      const entries = [...list.children];
+      const filters = index.querySelectorAll('[data-filter]');
+      const views = index.querySelectorAll('button[data-view]');
+      const art = index.querySelector('.ci-logos > span');
+      for (const image of document.getElementById('logo-wall-sample').content.querySelectorAll('img')) {
+        art.append(image.cloneNode());
+      }
+      index.querySelector('.ci-footer small').textContent = document.querySelector('.portfolio-footer .footer-intro a').textContent;
+      for (const item of entries) {
+        const [detail, example] = item.querySelectorAll('a');
+        const name = document.createElement('strong');
+        name.textContent = document.querySelector(detail.hash + ' h1').textContent;
+        detail.append(name);
+        const kind = document.createElement('span');
+        kind.className = 'catalog-kind';
+        kind.textContent = index.querySelector('[data-filter="' + item.dataset.kind + '"] span').textContent;
+        example.before(kind);
+        example.title = english ? 'View on the site' : '查看实页';
+      }
+      for (const filter of filters) {
+        const matches = item => filter.dataset.filter === 'all' || filter.dataset.filter === item.dataset.kind;
+        const count = document.createElement('small');
+        count.textContent = entries.filter(matches).length;
+        filter.append(count);
+        filter.onclick = () => {
+          filters.forEach(button => button.setAttribute('aria-pressed', button === filter));
+          entries.forEach(item => item.hidden = !matches(item));
+        };
+      }
+      for (const view of views) {
+        view.title = view.getAttribute('aria-label');
+        view.onclick = () => {
+          list.dataset.view = view.dataset.view;
+          views.forEach(button => button.setAttribute('aria-pressed', button === view));
+        };
+      }
+    }
+    setupComponentIndex();
+    const startControls = document.querySelector('.start-controls');
+    for (const icon of document.querySelectorAll('#component-index .ci-buttons > span')) {
+      startControls.append(icon.cloneNode(true));
+    }
+
+    // Use the site's own gallery, search, language, video and clipboard behaviour.
+    function setupButtonExamples() {
+      const page = document.getElementById('buttons');
+      const examples = page.querySelectorAll('[data-context]');
+      const filters = page.querySelectorAll('[data-scope]');
+      const sizeSwitch = page.querySelector('#button-measure');
+      const [theme, languageButton, search] = page.querySelectorAll('.doc-tools button');
+      initializeProjectGallery(page.querySelector('#button-covers'));
+      theme.onclick = () => {
+        const dark = theme.getAttribute('aria-pressed') !== 'true';
+        theme.setAttribute('aria-pressed', dark);
+        theme.closest('.button-stage').dataset.homeTheme = dark ? 'dark' : 'light';
+      };
+      languageButton.onclick = () => trigger.click();
+      search.onclick = () => document.getElementById('open-search').click();
+      page.querySelector('.button-top button').onclick = () => document.querySelector('body > .back-to-top').click();
+      const menu = page.querySelector('.button-menu');
+      const opener = menu.querySelector('button');
+      const links = menu.querySelector('div');
+      function setMenu(open) {
+        links.hidden = !open;
+        opener.setAttribute('aria-expanded', open);
+        opener.setAttribute('aria-label', english ? (open ? 'Close sample menu' : 'Open sample menu') : (open ? '关闭示例菜单' : '打开示例菜单'));
+      }
+      opener.onclick = () => setMenu(links.hidden);
+      menu.onkeydown = event => {
+        if (event.key === 'Escape' && !links.hidden) {
+          setMenu(false);
+          opener.focus();
+        }
+      };
+      page.querySelectorAll('.button-pairs [role="group"]').forEach(group => {
+        const choices = group.querySelectorAll('button');
+        choices.forEach(button => button.onclick = () => {
+          choices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
+        });
+      });
+      const formats = page.querySelectorAll('.case-source-controls button');
+      formats.forEach(button => button.onclick = () => {
+        formats.forEach(option => {
+          option.setAttribute('aria-pressed', option === button);
+          document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+        });
+      });
+      filters.forEach(button => button.onclick = () => {
+        filters.forEach(option => option.setAttribute('aria-pressed', option === button));
+        examples.forEach(example => {
+          example.hidden = button.dataset.scope !== 'all' && button.dataset.scope !== example.dataset.context;
+        });
+      });
+
+      // Measure the rendered button boxes, including the ones built by video-player.js.
+      function measure() {
+        if (!isPressed(sizeSwitch) || page.hidden) return;
+        for (const example of examples) {
+          if (example.hidden) continue;
+          const caption = example.querySelector('.button-size');
+          const field = example.querySelector('input[type=file]');
+          if (field) {
+            const box = field.getBoundingClientRect();
+            caption.textContent = (english ? 'File field' : '整个文件控件') + ' · ' + Math.round(box.width) + ' × ' + Math.round(box.height) + ' px';
+            continue;
+          }
+          const sizes = new Set();
+          for (const control of example.querySelectorAll('button')) {
+            const box = control.getBoundingClientRect();
+            if (box.width) sizes.add(Math.round(box.width) + ' × ' + Math.round(box.height));
+          }
+          const label = [...sizes].join(' · ') + ' px';
+          if (caption.textContent !== label) caption.textContent = label;
+        }
+      }
+      const observer = new ResizeObserver(measure);
+      examples.forEach(example => {
+        const size = document.createElement('div');
+        size.className = 'button-size';
+        example.querySelector('.button-stage').after(size);
+        example.querySelectorAll('button, input[type=file]').forEach(control => observer.observe(control));
+      });
+      setupToggle(sizeSwitch, measure);
+    }
+    document.addEventListener('DOMContentLoaded', setupButtonExamples);
+
+    function isPressed(button) {
+      return button.getAttribute('aria-pressed') === 'true';
+    }
+    function setupToggle(button, update) {
+      button.title = button.getAttribute('aria-label');
+      button.onclick = () => {
+        button.setAttribute('aria-pressed', !isPressed(button));
+        update();
+      };
+    }
+    // The buttons and compact menu share one value across layout changes.
+    function setupSampleWidths(select) {
+      const group = select.previousElementSibling;
+      for (const option of select.options) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = /^\d+$/.test(option.value) ? option.value + 'px' : option.textContent;
+        button.title = option.textContent;
+        button.onclick = () => {
+          select.value = option.value;
+          select.dispatchEvent(new Event('change', {bubbles: true}));
+        };
+        group.append(button);
+      }
+      function sync() {
+        [...group.children].forEach((button, i) => {
+          button.setAttribute('aria-pressed', i === select.selectedIndex);
+          button.disabled = select.options[i].disabled;
+        });
+      }
+      select.addEventListener('change', sync);
+      sync();
+      return sync;
+    }
+
+    document.getElementById('slider-reset').onclick = () => {
+      for (const input of document.querySelectorAll('#slider-demo input')) {
+        input.value = input.defaultValue;
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+    };
+    document.getElementById('accordion-reset').onclick = () => {
+      for (const panel of document.querySelectorAll('#accordion-demo details[open]')) {
+        if (!panel.querySelector('.accordion-track[inert]')) panel.querySelector('summary').click();
+      }
+    };
+
+    // Copy the original film before the deferred scripts localise and enhance both players.
+    document.querySelector('#film-brand .film-player').append(
+      document.querySelector('#brand-concept .b-sequence video').cloneNode(true)
+    );
+    const filmButtons = document.querySelectorAll('#video-tools .catalog-filters button');
+    for (const button of filmButtons) {
+      button.onclick = () => {
+        for (const item of filmButtons) {
+          item.setAttribute('aria-pressed', item === button);
+          document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+        }
+      };
+    }
+    const filmWidth = document.getElementById('video-width');
+    const filmSection = document.getElementById('video-player');
+    const syncFilmWidth = setupSampleWidths(filmWidth);
+    function fitFilm() {
+      const available = filmSection.clientWidth;
+      if (!available) return;
+      for (const option of filmWidth.options) {
+        option.disabled = option.value.endsWith('px') && parseInt(option.value, 10) > available;
+      }
+      if (filmWidth.selectedOptions[0]?.disabled) filmWidth.selectedIndex = 0;
+      syncFilmWidth();
+      filmSection.style.setProperty('--film-width', filmWidth.value);
+    }
+    filmWidth.onchange = fitFilm;
+    new ResizeObserver(fitFilm).observe(filmSection);
+
+    // Keep the typography comparison in sync with the homepage and case excerpts.
+    const practice = document.querySelector('.type-practice');
+    const project = document.getElementById('type-card-tate').content.querySelector('a').cloneNode(true);
+    project.querySelector('img').alt = '';
+    const intro = document.getElementById('spacing-sample-tate').content.querySelector('.case-introduction-copy').cloneNode(true);
+    intro.classList.add('type-intro');
+    const heading = intro.querySelector('h1');
+    const subheading = document.createElement('h3');
+    subheading.append(...heading.childNodes);
+    heading.replaceWith(subheading);
+    intro.querySelector('.case-summary').classList.add('type-summary');
+    practice.append(project, intro);
+    practice.querySelectorAll('[data-en][data-zh]').forEach(node => {
+      node.textContent = node.dataset[languageCode];
+    });
     syncPortfolioLinks(languageCode);
     document.querySelectorAll('.palette-modes > div').forEach(box => {
       const style = getComputedStyle(box);
@@ -1259,8 +2141,6 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
     }
     modes.forEach(button => button.addEventListener('click', () => setReading(button.dataset.reading)));
     setReading(english ? 'en' : 'mixed');
-    const excerpt = document.querySelector(english ? '.type-excerpt p:lang(en)' : '.type-excerpt [data-mixed]');
-    document.querySelector('.type-summary').textContent = excerpt.textContent;
     // Reuse the brand chapter's five symbols without duplicating SVG IDs or controls.
     const strip = document.querySelector('.type-strip:not(.palette-strip)');
     document.querySelectorAll('#brand-language .b-symbols button svg').forEach(symbol => {
@@ -1269,8 +2149,120 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
       strip.append(copy);
       document.querySelector('.palette-strip').append(copy.cloneNode(true));
     });
-    const preview = document.querySelector('.header-demo');
-    preview.src = preview.dataset.page + '?lang=' + languageCode;
+    // Read the real page marker separately from transient pointer and keyboard feedback.
+    function trackNavigation(frame, source) {
+      const doc = frame.contentDocument;
+      const nav = doc?.querySelector('header .site-nav');
+      const current = document.getElementById('nav-current');
+      const feedback = document.getElementById('nav-feedback');
+      feedback.textContent = '—';
+      current.textContent = nav?.querySelector('[aria-current="page"]')?.textContent || '—';
+      source.hidden = !nav;
+      if (!nav) return;
+      // Language changes and section links can update the URL without a new page load.
+      const syncSource = () => { source.href = doc.URL; };
+      syncSource();
+      new MutationObserver(syncSource).observe(doc.documentElement, { attributeFilter: ['lang'] });
+      doc.defaultView.addEventListener('hashchange', syncSource);
+      let hover, focus;
+      function display() {
+        const link = focus || hover;
+        if (!link) {
+          feedback.textContent = '—';
+          return;
+        }
+        const label = focus ? (english ? 'Focus' : '聚焦') : (english ? 'Hover' : '悬停');
+        const dot = document.createElement('i');
+        const style = doc.defaultView.getComputedStyle(link);
+        dot.style.backgroundColor = style.getPropertyValue('--nav-highlight') ||
+          style.getPropertyValue('--color-nav-' + link.textContent.toLowerCase());
+        feedback.replaceChildren(dot, label + ' · ' + link.textContent);
+      }
+      for (const link of nav.querySelectorAll('a')) {
+        link.addEventListener('pointerenter', e => {
+          if (e.pointerType !== 'touch') { hover = link; display(); }
+        });
+        link.addEventListener('pointerleave', () => { hover = null; display(); });
+        link.addEventListener('focus', () => {
+          if (link.matches(':focus-visible')) { focus = link; display(); }
+        });
+        link.addEventListener('blur', () => { focus = null; display(); });
+      }
+    }
+
+    // Load just the selected page and keep its scroll position when resizing.
+    function setupHeaderPreview(sectionId, prefix) {
+      const section = document.getElementById(sectionId);
+      const navigation = sectionId === 'site-navigation';
+      const stage = document.getElementById(prefix + '-viewport');
+      const width = document.getElementById(prefix + '-width');
+      const tabs = section.querySelectorAll('[data-page]');
+      const source = document.getElementById(prefix + '-source');
+      const status = document.getElementById(prefix + '-state');
+      const reset = document.getElementById(prefix + '-reset');
+      let current = tabs[0];
+      function fit() {
+        const frame = stage.querySelector('iframe');
+        if (!frame || !stage.clientWidth) return;
+        const w = Number(width.value) || stage.clientWidth;
+        const scale = Math.min(1, stage.clientWidth / w);
+        const h = w <= 430 ? 540 : w <= 640 ? 440 : Math.round(Math.max(380, Math.min(w * .5, 460 / scale)));
+        frame.width = w;
+        frame.height = h;
+        frame.style.transform = 'scale(' + scale + ')';
+        stage.style.height = Math.ceil(h * scale) + 2 + 'px';
+        const state = w <= 430 ? (english ? 'Menu and arrow' : '菜单与箭头')
+          : w <= 640 ? (english ? 'Menu' : '折叠菜单') : (english ? 'Full navigation' : '完整导航');
+        status.textContent = w + 'px · ' + state;
+      }
+      function show(tab) {
+        current = tab;
+        tabs.forEach(item => item.setAttribute('aria-pressed', item === tab));
+        const url = new URL(navigation ? 'about.html' : tab.dataset.page, document.baseURI);
+        url.searchParams.set('lang', languageCode);
+        source.href = url.href;
+        const frame = document.createElement('iframe');
+        frame.title = navigation ? (english ? 'Live main navigation' : '主导航实页预览')
+          : tab.textContent + (english ? ' header preview' : ' 页头预览');
+        if (navigation) {
+          document.getElementById('nav-current').textContent = '—';
+          document.getElementById('nav-feedback').textContent = '—';
+          frame.addEventListener('load', () => trackNavigation(frame, source));
+        }
+        frame.loading = 'lazy';
+        frame.setAttribute('credentialless', '');
+        frame.src = url.href;
+        stage.replaceChildren(frame);
+        fit();
+      }
+      tabs.forEach(tab => tab.onclick = () => show(tab));
+      reset.onclick = () => show(current);
+      setupSampleWidths(width);
+      width.onchange = fit;
+      new ResizeObserver(fit).observe(stage);
+      // If this chapter opens inside the preview itself, offer a direct link instead.
+      if (window !== window.top) {
+        stage.hidden = reset.hidden = section.querySelector('.catalog-tools').hidden = true;
+        status.textContent = english ? 'Open the full guide to use this preview.' : '在完整设计系统中查看实页预览。';
+        source.href = 'design-system.html?lang=' + languageCode + '#' + sectionId;
+        source.target = '_top';
+        return () => {};
+      }
+      function activate(active) {
+        if (!active) stage.replaceChildren();
+        else if (!stage.firstElementChild && document.readyState !== 'loading') show(current);
+      }
+      document.addEventListener('DOMContentLoaded', () => activate(!section.hidden), {once:true});
+      // Scroll restoration can place the mobile chapter menu back over the article.
+      window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+        if (location.hash === '#' + sectionId && innerWidth <= 680 && section.getBoundingClientRect().top > 100) {
+          section.scrollIntoView({block:'start', behavior:'instant'});
+        }
+      }), {once:true});
+      return activate;
+    }
+    const activateHeader = setupHeaderPreview('site-header', 'header');
+    const activateNavigation = setupHeaderPreview('site-navigation', 'nav');
 
     const tokens = [...document.querySelectorAll('[data-copy]')];
     tokens.forEach(button => { button.id = button.dataset.copy.slice(2); });
@@ -1282,6 +2274,205 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
       });
     }
     syncDocRules();
+    const cardLab = document.querySelector('.card-lab');
+    const cardProject = cardLab.querySelector('#card-project');
+    const cardWidth = cardLab.querySelector('#card-width');
+    const cardAnatomy = cardLab.querySelector('#card-anatomy');
+    cardAnatomy.setAttribute('aria-pressed', pageUrl.searchParams.get('anatomy') === '1');
+    const incomingCard = pageUrl.searchParams.get('card');
+    if ([...cardProject.options].some(option => option.value === incomingCard)) cardProject.value = incomingCard;
+    const incomingWidth = pageUrl.searchParams.get('viewport');
+    cardWidth.value = ['390', '1280'].includes(incomingWidth) ? incomingWidth : (innerWidth < 681 ? '390' : '1280');
+    const cardViewport = cardLab.querySelector('.card-viewport');
+    const cardFrame = cardViewport.querySelector('iframe');
+    const cardState = cardLab.querySelector('#card-state');
+    const cardSource = cardLab.querySelector('#card-source');
+    // Keep a real CSS viewport inside the scaled documentation preview.
+    function fitCardPreview() {
+      if (!cardViewport.clientWidth) return;
+      const width = Number(cardWidth.value);
+      const height = width === 390 ? 620 : 820;
+      const scale = Math.min(1, cardViewport.clientWidth / width, 540 / height);
+      cardState.textContent = width + 'px · ' + (english ? 'Preview ' : '预览 ') + Math.round(scale * 100) + '%';
+      cardFrame.style.width = width + 'px';
+      cardFrame.style.height = height + 'px';
+      cardFrame.style.transform = 'scale(' + scale + ')';
+      cardViewport.style.height = Math.round(height * scale) + 'px';
+    }
+    function showCardPreview() {
+      fitCardPreview();
+      const anchor = cardProject.value === 'segway' ? '#featured-gallery' : '#additional-gallery';
+      cardSource.href = 'index.html?lang=' + languageCode + anchor;
+      cardLab.querySelector('#card-legend').hidden = !isPressed(cardAnatomy);
+      const url = new URL('index.html', document.baseURI);
+      url.searchParams.set('lang', languageCode);
+      url.searchParams.set('card-sample', cardProject.value);
+      if (isPressed(cardAnatomy)) url.searchParams.set('anatomy', '1');
+      cardFrame.src = url.href;
+    }
+    function openCardPreview() {
+      if (!cardLab.closest('section').hidden && !cardFrame.hasAttribute('src') && document.readyState !== 'loading') {
+        showCardPreview();
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(openCardPreview), {once:true});
+    setupSampleWidths(cardWidth);
+    setupToggle(cardAnatomy, showCardPreview);
+    cardProject.onchange = cardWidth.onchange = showCardPreview;
+    document.getElementById('card-reset').onclick = showCardPreview;
+    new ResizeObserver(fitCardPreview).observe(cardViewport);
+    // Measurements inside the iframe exclude the preview's outer fit-to-column scale.
+    function measureLogoWall(wall, scale) {
+      const grid = wall.querySelector('.logo-grid');
+      const styles = grid.ownerDocument.defaultView.getComputedStyle(grid);
+      const columns = styles.gridTemplateColumns.split(' ').length;
+      const rows = Math.ceil(grid.children.length / columns);
+      const cell = grid.firstElementChild.getBoundingClientRect();
+      const cellSize = Math.round(cell.width) + ' × ' + cell.height + 'px';
+      const zoom = Math.round(scale * 100) + '%';
+      document.getElementById('wall-state').textContent = english
+        ? `${columns} cols × ${rows} ${rows === 1 ? 'row' : 'rows'} · ${cellSize} cell · ${zoom} scale`
+        : `${rows} 行 ${columns} 列 · 每格 ${cellSize} · 预览 ${zoom}`;
+      const list = document.getElementById('wall-marks');
+      list.style.backgroundColor = styles.getPropertyValue('--color-canvas');
+      list.style.color = styles.getPropertyValue('--color-ink');
+      grid.querySelectorAll('img').forEach((image, index) => {
+        let item = list.children[index];
+        if (!item) {
+          item = document.createElement('li');
+          const mark = image.cloneNode();
+          mark.alt = '';
+          const name = document.createElement('span');
+          name.textContent = image.alt;
+          item.append(mark, name, document.createElement('small'));
+          list.append(item);
+        }
+        if (!image.naturalWidth) return;
+        const computed = image.ownerDocument.defaultView.getComputedStyle(image);
+        const box = image.getBoundingClientRect();
+        // object-fit: contain preserves the source ratio within the transformed image box.
+        const ratio = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+        const w = image.naturalWidth * ratio;
+        const h = image.naturalHeight * ratio;
+        Object.assign(item.firstElementChild.style, {
+          width: w + 'px', height: h + 'px', opacity: computed.opacity, filter: computed.filter
+        });
+        item.lastElementChild.textContent = Math.round(w) + ' × ' + Math.round(h) + 'px';
+      });
+    }
+    // Render the homepage excerpt and the shared contact block at real CSS breakpoints.
+    function setupSiteSample(id, sample) {
+      const section = document.getElementById(id);
+      const width = section.querySelector('.sample-width');
+      const stage = section.querySelector('.card-viewport');
+      const frame = stage.querySelector('iframe');
+      const isWall = id === 'logo-wall';
+      const grid = section.querySelector(isWall ? '#wall-grid' : '#footer-grid');
+      const dark = section.querySelector('#wall-dark');
+      const language = section.querySelector('#footer-language');
+      const status = section.querySelector('#footer-state');
+      let previewLang = languageCode;
+      if (innerWidth < 681) width.value = '390';
+      setupSampleWidths(width);
+      for (const toggle of section.querySelectorAll('.sample-actions [aria-pressed]')) setupToggle(toggle, update);
+      if (language) language.onclick = () => {
+        previewLang = previewLang === 'en' ? 'zh' : 'en';
+        update();
+      };
+      function fit() {
+        if (!stage.clientWidth) return;
+        const w = Number(width.value);
+        const h = Number(width.selectedOptions[0].dataset.height) || 550;
+        const scale = Math.min(1, stage.clientWidth / w);
+        frame.width = w;
+        frame.height = h;
+        frame.style.transform = 'scale(' + scale + ')';
+        const content = frame.contentDocument?.body?.firstElementChild;
+        if (!content) return;
+        const height = content.offsetHeight;
+        stage.style.height = Math.ceil(height * scale) + 2 + 'px';
+        if (isWall) measureLogoWall(content, scale);
+        else {
+          const title = content.querySelector('h2');
+          const size = Math.round(content.ownerDocument.defaultView.getComputedStyle(title).fontSize.replace('px',''));
+          const viewport = w + ' × ' + h;
+          status.textContent = english
+            ? `${viewport} · Title ${size}px · Footer ${height}px`
+            : `${viewport} · 标题 ${size}px · 页脚高 ${height}px`;
+        }
+      }
+      function update() {
+        const root = frame.contentDocument?.documentElement;
+        if (!root) return;
+        root.dataset.homeTheme = dark && isPressed(dark) ? 'dark' : 'light';
+        root.classList.toggle('show-grid', isPressed(grid));
+        if (language) {
+          const title = root.querySelector('.footer-title h2');
+          root.lang = previewLang;
+          if (title && title.textContent !== title.dataset[previewLang]) title.textContent = title.dataset[previewLang];
+          const toEnglish = previewLang === 'zh';
+          language.textContent = toEnglish ? 'EN' : '中';
+          language.title = english
+            ? (toEnglish ? 'Preview English title' : 'Preview Chinese title')
+            : (toEnglish ? '预览英文标题' : '预览中文标题');
+          language.setAttribute('aria-label', language.title);
+        }
+        fit();
+      }
+      width.addEventListener('change', update);
+      new ResizeObserver(fit).observe(stage);
+      frame.addEventListener('load', update);
+      let opened = false;
+      function openSample() {
+        if (opened || section.hidden || document.readyState === 'loading') return;
+        opened = true;
+        fit();
+        const copy = sample.cloneNode(true);
+        copy.querySelectorAll('img').forEach(img => img.loading = 'eager');
+        const head = `
+          <link rel="stylesheet" href="design-tokens.css?v=wide-layout">
+          <link rel="stylesheet" href="home-theme.css?v=palette">
+          <link rel="stylesheet" href="site-footer.css?v=logo-sizing">
+          <style>
+            * { box-sizing:border-box }
+            html { overflow:hidden; background:var(--color-canvas) }
+            /* Reserve the scrollbar width of a scrolling portfolio page. */
+            body { margin:0; font:var(--type-body); overflow:hidden; scrollbar-gutter:stable }
+            body:has(.portfolio-footer) { background:#000 }
+            .show-grid :is(.footer-title,.footer-intro p,.footer-bottom) {
+              outline:1px dashed var(--color-nav-works); outline-offset:3px;
+            }
+            @media (min-width:601px) {
+              .show-grid .footer-intro::after {
+                content:""; grid-column:2; grid-row:1 / 3; justify-self:stretch;
+                outline:1px dashed #ffffff70; outline-offset:3px; pointer-events:none;
+              }
+            }
+            .show-grid .logo-grid li { outline:1px dashed var(--color-accent); outline-offset:-1px }
+            a:focus-visible { outline:2px solid white; outline-offset:4px }
+          </style>`;
+        // Keep the same document and interaction state when the viewport changes.
+        const doc = frame.contentDocument;
+        doc.documentElement.lang = languageCode;
+        doc.head.innerHTML = head;
+        doc.body.append(copy);
+        if (!isWall) {
+          const aura = doc.createElement('script');
+          aura.src = 'brand-aura.js';
+          doc.head.append(aura);
+        }
+        let pending;
+        function scheduleUpdate() {
+          if (!pending) pending = requestAnimationFrame(() => { pending = null; update(); });
+        }
+        doc.querySelectorAll('link, img').forEach(node => node.addEventListener('load', scheduleUpdate, {once:true}));
+        scheduleUpdate();
+      }
+      document.addEventListener('DOMContentLoaded', openSample, { once: true });
+      return openSample;
+    }
+    const openLogoWall = setupSiteSample('logo-wall', document.getElementById('logo-wall-sample').content.firstElementChild);
+    const openContact = setupSiteSample('footer', document.querySelector('body > .portfolio-footer'));
     const orderedTopics = [...document.querySelectorAll('.docs-sidebar a')].map(link => document.getElementById(link.hash.slice(1)));
     document.querySelectorAll('.color-select').forEach(button => {
       button.querySelector('.value').textContent = getComputedStyle(button).getPropertyValue(button.dataset.copy).trim().toUpperCase();
@@ -1295,12 +2486,16 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
       syncDocRules();
       if (!stage.hidden && selectedButton?.dataset.copy?.startsWith('--docs-')) renderToken(selectedButton);
     });
-    buildFoundations(english, renderToken);
+    buildFoundations(english);
+    const showMotion = setupMotion(english);
+    const effectsPreview = setupEffectsPreview(english);
     const layoutPreview = setupCasePreview(english);
     const comparison = setupLayout(english, layoutPreview);
     const spacingPreview = setupSpacing(panel, english);
     const palettePreview = setupPalette(panel, english, renderToken);
     function renderToken(button) {
+      if (button.closest('#motion, #buttons')) return;
+      if (button.closest('#effects')) return effectsPreview.select(button);
       if (button.closest('#spacing')) return spacingPreview.token(button);
       if (button.closest('#layout')) return layoutPreview.token(button);
       if (button.matches('.color-select') && !palettePreview.select(button)) return;
@@ -1348,33 +2543,6 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
         sample.style.letterSpacing = tracking;
         sample.textContent = english ? en : zh;
         panel.querySelector('.preview-name').textContent = button.querySelector('th').textContent;
-      } else if (key.startsWith('--accordion-')) {
-        const preview = document.createElement('div');
-        preview.className = 'accordion-mini';
-        preview.setAttribute('data-accordion', '');
-        preview.innerHTML = '<details><summary><span class="role"><span></span></span><img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt=""></summary><div class="detail"><p></p><p></p><p></p></div></details>';
-        const summary = preview.querySelector('summary');
-        summary.querySelector('.role span').textContent = english ? 'Details' : '查看详情';
-        stage.replaceChildren(preview);
-        if (key === '--accordion-close') preview.querySelector('details').open = true;
-      } else if (key === '--motion-header') {
-        const demo = document.createElement('button');
-        demo.type = 'button';
-        demo.className = 'motion-demo';
-        demo.textContent = english ? 'Replay' : '重播';
-        const dot = document.createElement('span');
-        dot.textContent = '→';
-        dot.setAttribute('aria-hidden', 'true');
-        demo.append(dot);
-        stage.replaceChildren(demo);
-        let timer;
-        function replay() {
-          clearTimeout(timer);
-          demo.classList.add('playing');
-          timer = setTimeout(() => demo.classList.remove('playing'), parseFloat(resolved) + 180);
-        }
-        demo.addEventListener('click', replay);
-        requestAnimationFrame(() => requestAnimationFrame(replay));
       } else if (key.startsWith('--docs-')) {
         if (key.startsWith('--docs-tracking-') || key === '--docs-code') {
           sample.classList.add('preview-text');
@@ -1432,41 +2600,6 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
           if (key === '--font-hero') sample.style.fontWeight = '450';
           sample.style.fontSize = key === '--font-brand' ? '48px' : key === '--font-code' ? '18px' : '28px';
         }
-      } else if (key.startsWith('--blur-')) {
-        sample.classList.add('preview-blur');
-        sample.textContent = 'Zhenli.';
-        sample.style.setProperty('--preview-blur', value);
-      } else if (key.startsWith('--radius-')) {
-        sample.style.borderRadius = value;
-        sample.style.background = 'var(--color-accent)';
-        sample.style.color = 'white';
-        if (key === '--radius-media') {
-          const image = new Image();
-          image.src = 'assets/figma/e3462.webp';
-          image.alt = 'Tate Date';
-          sample.style.padding = '0';
-          sample.replaceChildren(image);
-        }
-      } else if (key === '--focus-width') {
-        sample.style.outline = value + ' solid var(--color-accent)';
-        sample.style.outlineOffset = '4px';
-      } else if (key === '--control-min') {
-        sample.style.minHeight = value;
-        sample.style.paddingBlock = '0';
-      } else {
-        const replay = document.createElement('button');
-        replay.type = 'button';
-        replay.textContent = english ? 'Replay →' : '重播 →';
-        stage.replaceChildren(replay);
-        const play = () => {
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          replay.animate([{transform:'translateX(-24px)'}, {transform:'translateX(0)'}], {
-            duration: key.startsWith('--duration-') ? parseFloat(resolved) : 600,
-            easing: key === '--ease-out' ? resolved : 'ease-out'
-          });
-        };
-        replay.addEventListener('click', play);
-        play();
       }
     }
     tokens.forEach(button => {
@@ -1480,6 +2613,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
     });
 
     const layoutAnchors = {
+      'effects-in-use':'progressive-blur', 'motion-source-preview':'gallery-motion',
       'spacing-guidance':'spacing-usage', 'spacing-source-preview':'spacing-anatomy', 'spacing-source-prompt':'spacing-resources',
       'source-preview':'layout-sizes', 'source-prompt':'layout-resources',
       'source-json':'layout-resources', 'source-css':'layout-resources',
@@ -1510,7 +2644,13 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
       const demo = panel.querySelector('[data-demo="' + active.id + '"]');
       panel.querySelectorAll('[data-demo]').forEach(item => item.hidden = item !== demo);
       panel.querySelectorAll('.preview-stage, .preview-name, .preview-value').forEach(item => item.hidden = !!demo);
-      panel.hidden = !selected && !demo;
+      panel.hidden = active.matches('#motion, #buttons') || (!selected && !demo);
+      if (active.id === 'motion') showMotion();
+      activateHeader(active.id === 'site-header');
+      activateNavigation(active.id === 'site-navigation');
+      if (active.id === 'logo-wall') openLogoWall();
+      if (active.id === 'footer') openContact();
+      if (active.id === 'components') openCardPreview();
       if (active.id === 'layout') layoutPreview.open(target);
       comparison.activate(active.id === 'layout', target?.id === 'layout-sizes');
       if (hash === 'source-json' || hash === 'source-css') {
@@ -1518,7 +2658,8 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
       }
       palettePreview.activate(active.id === 'colors');
       spacingPreview.activate(active.id === 'spacing', target);
-      if (selected && active.id !== 'layout' && active.id !== 'spacing') renderToken(selected);
+      effectsPreview.activate(active.id === 'effects', target);
+      if (selected && !['effects','layout','spacing'].includes(active.id)) renderToken(selected);
       if (target && active.contains(target) && target !== active) {
         if (target.id === 'halo-playground') {
           target.dataset.jumpToHalo = ''
@@ -1526,7 +2667,10 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
         } else {
           (target.closest('.space-rules') ? document.getElementById('spacing-variants') : target).scrollIntoView();
         }
-        if (target.matches('button,[data-role-font]')) target.focus({ preventScroll: true });
+        if (target.matches('button,select,[data-role-font]')) target.focus({ preventScroll: true });
+      } else if (active.matches('#overview, #principles, #adoption, #component-index, .pattern, .brand-topic, #changelog') && matchMedia('(max-width: 680px)').matches) {
+        // The mobile chapter menu is in the document flow above the article.
+        active.scrollIntoView({block:'start', behavior:'instant'});
       } else {
         window.scrollTo(0, 0);
       }
@@ -1567,7 +2711,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
     });
     // Copy the two translated examples before the deferred slider script upgrades them.
     const sliderExample = document.getElementById('slider-example');
-    for (const control of document.querySelectorAll('[data-demo="slider"] ds-slider')) {
+    for (const control of document.querySelectorAll('#slider-demo ds-slider')) {
       const example = control.cloneNode(true);
       example.querySelector('label').removeAttribute('data-en');
       example.querySelector('output').textContent = '';

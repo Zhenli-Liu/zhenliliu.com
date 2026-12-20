@@ -52,14 +52,14 @@
       animation-timing-function: ease-out;
       animation-range-end: entry-crossing calc(min(440px, 56svh) + var(--lag, 0px));
     }
-    .home-page .footer-brands { view-timeline-name: --logos-scroll; }
-    .home-page .footer-logos li {
+    .home-page .logo-wall { view-timeline-name: --logos-scroll; }
+    .home-page .logo-grid li {
       animation: page-rise ease-out both;
       animation-timeline: --logos-scroll;
       animation-range: entry-crossing 0% entry-crossing 105px;
     }
-    .home-page .footer-logos li:nth-child(n+4) { animation-range-end: entry-crossing 130px; }
-    .home-page .footer-logos li:nth-child(n+7) { animation-range-end: entry-crossing 155px; }
+    .home-page .logo-grid li:nth-child(n+4) { animation-range-end: entry-crossing 130px; }
+    .home-page .logo-grid li:nth-child(n+7) { animation-range-end: entry-crossing 155px; }
     .home-page .footer-contact-surface { view-timeline-name: --contact-scroll; }
     .home-page .footer-intro {
       animation: page-rise ease-out both;

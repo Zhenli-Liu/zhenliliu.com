@@ -1,6 +1,7 @@
 // Shared pitches and bell partials from the brand film. All times are in seconds.
 window.homeSound = (() => {
   if (window.silkPreview || !window.AudioContext) return
+  const preview = document.currentScript?.hasAttribute('data-sound-preview')
   let context, pending, lastNote, lastTime = -Infinity
   const voices = new Set()
   const quiet = () => document.hidden ||
@@ -19,18 +20,60 @@ window.homeSound = (() => {
       context.resume().catch(() => {})
     }
   }
-  for (const event of ['pointerdown','touchend','keydown','click']) {
-    window.addEventListener(event, ready, {capture:true, passive:true})
+  if (!preview) {
+    // In the journal the reader chooses whether to wake the audio device.
+    const trigger = document.currentScript?.dataset.soundTrigger
+    const activation = trigger ? document.querySelector(trigger) : window
+    for (const event of ['pointerdown','touchend','keydown','click']) {
+      activation?.addEventListener(event, ready, {capture:true, passive:true})
+    }
+    function silence() {
+      pending = null
+      for (const cancel of voices) cancel()
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) silence() })
+    window.addEventListener('pagehide', silence)
+    document.addEventListener('playing', () => { if (quiet()) silence() }, true)
   }
-  function silence() {
-    pending = null
-    for (const cancel of voices) cancel()
+
+  // The guide renders the same score offline for both its waveform and its play button.
+  function schedule(score, context, bus) {
+    const now = context.currentTime
+    let end = 0
+    function tone(at, midi, volume, decay, ratio = 1, attack = .004, rise = 0) {
+      const osc = context.createOscillator()
+      const gain = context.createGain()
+      const t = now + at, length = attack + decay * 6
+      const pitch = 440 * 2 ** ((midi - 69) / 12) * ratio
+      osc.frequency.setValueAtTime(pitch, t)
+      if (rise) osc.frequency.exponentialRampToValueAtTime(pitch * 2 ** (rise / 12), t + decay)
+      gain.gain.setValueAtTime(0, t)
+      gain.gain.linearRampToValueAtTime(volume, t + attack)
+      gain.gain.setTargetAtTime(0, t + attack, decay)
+      osc.connect(gain).connect(bus)
+      osc.start(t)
+      osc.stop(t + length)
+      end = Math.max(end, at + length)
+    }
+    function glass(at, midi, level, decay) {
+      tone(at, midi, level, decay)
+      tone(at, midi, level * .2, decay * .68, 2.004)
+      tone(at, midi, level * .075, decay * .42, 4.013)
+      tone(at, midi, level * .09, .035, 6.78, .002)
+    }
+    score(tone, glass)
+    return end
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) silence() })
-  window.addEventListener('pagehide', silence)
-  document.addEventListener('playing', () => { if (quiet()) silence() }, true)
+
+  async function renderPreview(score) {
+    const rate = 44100
+    const offline = new OfflineAudioContext(1, rate * 4, rate)
+    const duration = schedule(score, offline, offline.destination)
+    return {buffer: await offline.startRendering(), duration}
+  }
 
   function play(score, intro = false) {
+    if (preview) return renderPreview(score)
     if (quiet()) return
     const requested = performance.now()
     if (intro) ready()
@@ -47,32 +90,9 @@ window.homeSound = (() => {
       pending = null
       // A cold audio device can take longer to wake on the first tap.
       if (performance.now() - requested > (intro ? 150 : 450) || quiet()) return
-      const now = context.currentTime
       bus = context.createGain()
       bus.connect(context.destination)
-      let end = 0
-      function tone(at, midi, volume, decay, ratio = 1, attack = .004, rise = 0) {
-        const osc = context.createOscillator()
-        const gain = context.createGain()
-        const t = now + at, length = attack + decay * 6
-        const pitch = 440 * 2 ** ((midi - 69) / 12) * ratio
-        osc.frequency.setValueAtTime(pitch, t)
-        if (rise) osc.frequency.exponentialRampToValueAtTime(pitch * 2 ** (rise / 12), t + decay)
-        gain.gain.setValueAtTime(0, t)
-        gain.gain.linearRampToValueAtTime(volume, t + attack)
-        gain.gain.setTargetAtTime(0, t + attack, decay)
-        osc.connect(gain).connect(bus)
-        osc.start(t)
-        osc.stop(t + length)
-        end = Math.max(end, at + length)
-      }
-      function glass(at, midi, level, decay) {
-        tone(at, midi, level, decay)
-        tone(at, midi, level * .2, decay * .68, 2.004)
-        tone(at, midi, level * .075, decay * .42, 4.013)
-        tone(at, midi, level * .09, .035, 6.78, .002)
-      }
-      score(tone, glass)
+      const end = schedule(score, context, bus)
       voices.add(cancel)
       timer = setTimeout(cancel, end * 1000 + 60)
     }

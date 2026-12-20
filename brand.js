@@ -1,7 +1,6 @@
 (()=>{
  const $=s=>document.querySelector(s)
  const lang=document.documentElement.lang.startsWith('zh')?'zh':'en'
- if(lang==='en')$('.b-sequence img').src='assets/brand-sequence-en.gif'
  const strip=$('.b-symbols')
  const demo=strip.closest('.vl-demo')
  const layouts=document.querySelectorAll('.vl-controls button')
@@ -11,6 +10,10 @@
  const glint=orbitSurface.querySelector('.orbit-glint')
  const followLight=portfolioOrbit.followLight(glint)
  const still=matchMedia('(prefers-reduced-motion: reduce)')
+ for(const film of document.querySelectorAll('.b-sequence video')){
+   if(lang==='en')film.src='assets/video/brand-personality-en.mp4'
+   if(!still.matches && !navigator.connection?.saveData)film.dataset.poster='assets/video/brand-opening.png'
+ }
  let selected=0, rotation=0, detailTimer
  strip.addEventListener('pointermove',event=>{
    if(!strip.classList.contains('orbit')||still.matches||event.pointerType!=='mouse')return
@@ -130,3 +133,139 @@
  load()
 })()
 
+
+// Use the homepage score for both the samples and their amplitude plots.
+;(() => {
+  const page = document.getElementById('brand-sound')
+  const status = page.querySelector('#cue-status')
+  const en = document.documentElement.lang === 'en'
+  const rows = page.querySelectorAll('[data-cue]')
+  const notes = page.querySelectorAll('[data-note]')
+  const modes = page.querySelectorAll('[data-accent]')
+  const sounds = window.homeSound
+  const samples = new Map()
+  let context, current, accent = false
+
+  function symbolFor(card, id) {
+    const symbol = card.querySelector('svg').cloneNode(true)
+    const axis = symbol.querySelector('[id]')
+    if (axis) {
+      axis.id = id
+      symbol.querySelectorAll('use').forEach(use => use.setAttribute('href', '#' + id))
+    }
+    return symbol
+  }
+  const strip = document.querySelector('.start-notes')
+  notes.forEach((button, i) => {
+    const card = document.getElementById('principle-' + i).parentElement
+    const tile = document.createElement('span')
+    tile.append(symbolFor(card, 'start-axis'))
+    strip.append(tile)
+    button.prepend(symbolFor(card, 'sound-axis'))
+    button.querySelector('.note-name').textContent = card.querySelector('strong').textContent
+  })
+
+  function plot(svg, {buffer, duration}) {
+    const samples = buffer.getChannelData(0)
+    const stride = duration * buffer.sampleRate / 100
+    const peaks = Array.from({length: 100}, (_, i) => {
+      let peak = 0
+      for (let j = Math.floor(i * stride); j < (i + 1) * stride; j++) {
+        peak = Math.max(peak, Math.abs(samples[j]))
+      }
+      return peak
+    })
+    const max = Math.max(...peaks)
+    const path = document.createElementNS(svg.namespaceURI, 'path')
+    path.setAttribute('d', peaks.map((peak, i) => {
+      const h = 1 + 21 * Math.sqrt(peak / max)
+      return 'M' + (i * 4 + 2) + ' ' + (24 - h) + 'v' + (h * 2)
+    }).join(' '))
+    svg.replaceChildren(path, path.cloneNode())
+  }
+
+  function sample(button) {
+    const {cue, note} = button.dataset
+    const key = cue || note + ':' + accent
+    if (!samples.has(key)) {
+      samples.set(key, cue ? sounds[cue]() : sounds.note(Number(note), accent))
+    }
+    return samples.get(key)
+  }
+
+  function stop() {
+    if (!current) return
+    const {source, button, animation} = current
+    current = null
+    if (source) {
+      source.onended = null
+      source.stop()
+      source.disconnect()
+    }
+    animation?.cancel()
+    button.setAttribute('aria-pressed', 'false')
+    status.textContent = ''
+  }
+
+  function unavailable() {
+    status.textContent = en ? 'Audio unavailable. Check your browser’s audio settings.' : '暂时无法播放，请检查浏览器的声音设置。'
+  }
+
+  async function listen(button) {
+    const repeat = current?.button === button
+    stop()
+    if (repeat) return
+    const request = {button}
+    current = request
+    try {
+      context ||= new AudioContext({latencyHint:'interactive'})
+      const [{buffer, duration}] = await Promise.all([sample(button), context.resume()])
+      if (current !== request) return
+      const source = context.createBufferSource()
+      source.buffer = buffer
+      source.connect(context.destination)
+      source.onended = stop
+      source.start(0, 0, duration)
+      request.source = source
+      button.setAttribute('aria-pressed', 'true')
+      const name = button.querySelector('.cue-label > span, .note-name').textContent
+      status.textContent = (en ? 'Playing · ' : '正在播放 · ') + name
+      const progress = button.querySelector('.cue-wave path:last-child')
+      if (progress && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        request.animation = progress.animate({clipPath:['inset(0 100% 0 0)', 'inset(0)']}, duration * 1000)
+      }
+    } catch {
+      if (request !== current) return
+      stop()
+      unavailable()
+    }
+  }
+
+  if (!sounds || !window.OfflineAudioContext) {
+    page.querySelectorAll('button').forEach(button => button.disabled = true)
+    unavailable()
+    return
+  }
+  for (const button of [...rows, ...notes]) button.onclick = () => listen(button)
+  for (const mode of modes) mode.onclick = () => {
+    stop()
+    accent = mode.dataset.accent === 'strong'
+    modes.forEach(item => item.setAttribute('aria-pressed', item === mode))
+  }
+  function update() {
+    if (page.hidden) return stop()
+    for (const button of rows) {
+      const svg = button.querySelector('svg')
+      if (svg.firstChild) continue
+      sample(button).then(clip => {
+        plot(svg, clip)
+        button.querySelector('.cue-length').textContent = clip.duration.toFixed(2) + ' s'
+      }).catch(unavailable)
+    }
+  }
+  update()
+  new MutationObserver(update).observe(page, {attributeFilter:['hidden']})
+  window.addEventListener('pagehide', stop)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') stop() })
+})()

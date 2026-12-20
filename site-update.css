@@ -99,6 +99,10 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 .interest-entry figcaption{margin-top:32px}
 .interest-entry h2{font-family:"Albert Sans",MiSans,sans-serif;font-size:24px;font-weight:500;line-height:1.45;letter-spacing:-.02em}
 .interest-entry p{font-size:17px;line-height:1.45;color:#737373;margin-top:8px;white-space:pre-line}
+.interest-essay .film-player:not(:fullscreen){background-color:#000}
+.interest-essay .film-player:not(:fullscreen) video{max-height:max(300px,calc(100svh - 155px))}
+.interest-essay h2{text-wrap:balance}
+.interest-essay a{color:var(--color-accent)}
 .ascii-entry{padding:47px 116px 77px}
 .media-note{font-size:14px!important}.media-note a{color:var(--blue);text-decoration:none}
 @media(min-width:541px) and (max-width:1000px){

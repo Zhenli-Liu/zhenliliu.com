@@ -37,7 +37,6 @@ body[data-case] .case-grid-pilot {
   color: var(--color-ink);
   text-wrap: balance;
 }
-.case-grid-pilot .case-introduction h1 span:first-child { color: var(--color-nav-interests); }
 @media screen {
   .case-grid-pilot { --case-prose-width: 100%; }
 }
@@ -151,6 +150,17 @@ body[data-case] .case-grid-pilot > .full-bleed-art:not(.publication-gallery) img
 
 .case-grid-pilot :is(.case-introduction-copy, .read-next, .case-chapter-title) { overflow-wrap: anywhere; }
 .case-grid-pilot .case-introduction h1:lang(zh) { letter-spacing: -.025em; }
+/* Keep each Chinese phrase together. Only the English label contains a space. */
+body[data-case="iasdr"] .case-introduction-copy:lang(zh) { container-type: inline-size; }
+body[data-case="iasdr"] .case-introduction h1:lang(zh) span {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: min(1em, 14cqi);
+}
+/* Keep the two six-character phrases together when the title needs two lines. */
+body[data-case="isdin"] .case-introduction-copy:lang(zh) { container-type: inline-size; }
+body[data-case="isdin"] .case-introduction h1:lang(zh) { font-size: clamp(38px, 8.35cqi, 86px); }
+body[data-case="isdin"] .case-introduction h1:lang(zh) span { display: inline-block; }
 body[data-case] .case-grid-pilot .chapter h2.case-chapter-title {
   font: var(--case-type-chapter);
   letter-spacing: -.035em;

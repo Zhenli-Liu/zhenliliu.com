@@ -44,6 +44,7 @@
   --font-heading: var(--font-body);
   --font-hero: "Albert Sans", MiSans, var(--font-body);
   --font-brand: "Albert Sans", var(--font-body);
+  --type-project-card: 500 clamp(17px, 1.65vw, 26px)/1.16 var(--font-brand);
   /* Linear interpolation between 390px and 1440px. */
   --type-display: 600 clamp(44px, calc(44px + (100vw - 390px) * 36 / 1050), 80px)/1.1 var(--font-heading);
   --type-title: 600 clamp(36px, calc(36px + (100vw - 390px) * 20 / 1050), 56px)/1.2 var(--font-heading);

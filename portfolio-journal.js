@@ -29,7 +29,6 @@
   const canvas = stage.querySelector('.layout-canvas')
   const lines = canvas.querySelector('.layout-lines')
   const grid = preview.querySelector('.example-grid')
-  const controls = journal.querySelector('.map-controls')
   const widths = preview.querySelectorAll('[data-width]')
   let page, frame, width
 
@@ -147,14 +146,6 @@
     width ??= stage.clientWidth < 500 ? 390 : 768
     showExample(true)
   })
-  for (const button of journal.querySelectorAll('[data-example]')) {
-    button.onclick = () => {
-      const tab = controls.querySelector('[data-page="' + button.dataset.example + '"]')
-      tab.focus({preventScroll: true})
-      tab.click()
-      if (controls.getBoundingClientRect().top < 72) tab.scrollIntoView({block: 'start'})
-    }
-  }
   choose('.example-widths', button => {
     width = Number(button.dataset.width)
     showExample(true)
@@ -164,27 +155,60 @@
     grid.setAttribute('aria-pressed', !lines.hidden)
     drawGrid()
   }
-  choose('.study-controls')
-  choose('.symbol-controls')
-  choose('.version-controls')
-
-  const lab = journal.querySelector('.spacing-lab')
-  function measure() {
-    for (const output of journal.querySelectorAll('[data-measure]')) {
-      const element = journal.querySelector(output.dataset.measure)
-      output.value = parseFloat(getComputedStyle(element).fontSize).toFixed(1).replace(/\.0$/, '') + ' px'
-    }
-    for (const bar of lab.querySelectorAll('.gap-mark')) {
-      bar.firstElementChild.textContent = bar.offsetHeight + ' px'
-    }
-  }
-  choose('.spacing-controls', button => {
-    lab.dataset.spacing = button.dataset.spacing
-    lab.querySelector('.spacing-vars code:last-child').textContent =
-      lab.dataset.spacing === 'even' ? '--space-4' : '--space-6'
-    measure()
+  choose('.study-controls', button => {
+    button.closest('.entry-studies').dataset.device = button.dataset.device
   })
-  window.addEventListener('resize', measure)
+  function initSymbols() {
+    const lab = journal.querySelector('.symbol-lab')
+    const demo = lab.querySelector('.vl-demo')
+    const strip = lab.querySelector('.symbol-controls')
+    const keys = [...strip.querySelectorAll('button')]
+    const speaker = lab.querySelector('.symbol-sound')
+    const sounds = window.homeSound
+    let selected = 0, rotation = 0, enabled = false
+    function align() {
+      const angle = parseFloat(keys[selected].style.getPropertyValue('--angle'))
+      rotation = window.portfolioOrbit.turnToRight(angle, rotation)
+      strip.style.setProperty('--vl-turn', rotation + 'deg')
+    }
+    if (sounds) {
+      speaker.hidden = false
+      speaker.onclick = () => {
+        enabled = !enabled
+        speaker.setAttribute('aria-pressed', String(enabled))
+        if (enabled) sounds.note(selected, true)
+      }
+    }
+    choose('.symbol-layout', button => {
+      const round = button === button.parentElement.lastElementChild
+      strip.classList.add('vl-ready')
+      strip.classList.remove('vl-spinning')
+      strip.classList.toggle('orbit', round)
+      demo.classList.toggle('vl-round', round)
+      if (round) align()
+      if (enabled) round ? sounds.open() : sounds.close()
+    })
+    keys.forEach((key, index) => {
+      key.onpointerenter = event => {
+        if (enabled && event.pointerType === 'mouse' && !strip.getAnimations().some(a => a.transitionProperty === '--vl-turn')) sounds.note(index)
+      }
+      key.onfocus = () => {
+        if (enabled && key.matches(':focus-visible')) sounds.note(index)
+      }
+    })
+    choose('.symbol-controls', (button, buttons) => {
+      selected = keys.indexOf(button)
+      showPanel(button, buttons)
+      if (strip.classList.contains('orbit')) {
+        strip.classList.add('vl-spinning')
+        align()
+      }
+      if (enabled) sounds.note(selected, true)
+    })
+  }
+  initSymbols()
+  choose('.outline-controls')
+  choose('.lockup-controls')
 
   const cover = journal.querySelector('.entry-cover')
   const coverObserver = new IntersectionObserver(([entry]) => {
@@ -203,17 +227,7 @@
     for (const button of journal.querySelectorAll('.b-poster button')) {
       button.setAttribute('aria-label', zh ? '深色模式' : button.dataset.enLabel)
     }
-    if (zh) document.title = '和 AI 一起搭建设计系统 | Zhenli Liu'
-    const layout = journal.querySelector('.guide-shot img')
-    layout.src = 'assets/portfolio-journal/layout-' + (zh ? 'zh' : 'en') + '.webp'
-    layout.alt = zh ? '设计系统中的案例页布局' : 'Case layout in the design system'
-    for (const link of journal.querySelectorAll('.version-shot')) {
-      const file = 'assets/portfolio-journal/' + link.dataset.version + (zh ? '-zh' : '-en') + '.webp'
-      link.href = file
-      link.firstElementChild.src = file
-      link.firstElementChild.alt = (zh ? '查看字体文档原图 · ' : 'Open typography preview · ') + link.dataset.version
-    }
-    measure()
+    document.title = headline.textContent.trim() + ' | Zhenli Liu'
     for (const image of journal.querySelectorAll('.entry-home')) {
       const file = 'assets/portfolio-journal/home-' + (zh ? 'zh' : 'en')
       image.srcset = file + '-560.webp 560w, ' + file + '.webp 1280w'
@@ -222,19 +236,4 @@
   }
   localize()
   new MutationObserver(localize).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
-
-  const gridButton = journal.querySelector('#journal-grid')
-  gridButton.addEventListener('click', () => {
-    const visible = journal.classList.toggle('show-grid')
-    gridButton.setAttribute('aria-pressed', String(visible))
-    gridButton.firstElementChild.hidden = visible
-    gridButton.lastElementChild.hidden = !visible
-  })
-
-  journal.querySelector('#journal-search').addEventListener('click', () => {
-    document.getElementById('open-search').click()
-    const input = document.querySelector('#site-search input')
-    input.value = '人机协作'
-    input.dispatchEvent(new Event('input'))
-  })
 })()

@@ -47,10 +47,10 @@ update();
 const languageSwitch = header.querySelector('.language-toggle');
 const caseTitle=document.body.dataset.caseTitle||'Segway-Ninebot | Zhenli Liu';
 const titles={en:caseTitle,zh:caseTitle};
-function setLanguage(language,persist=true){
+function setLanguage(language,keepPosition=true){
  const lang=language==='zh'?'zh':'en';
  const localCase = document.querySelector('.case-page');
- const readingChapter = localCase && persist && window.scrollY > 0
+ const readingChapter = localCase && keepPosition && window.scrollY > 0
    ? chapters.filter(chapter => chapter.getBoundingClientRect().top <= innerHeight * .35).pop()
    : null;
  const anchor = readingChapter || (location.hash && document.getElementById(location.hash.slice(1)));
@@ -73,13 +73,11 @@ function setLanguage(language,persist=true){
  header.querySelector('#open-search').setAttribute('aria-label', lang === 'zh' ? '搜索全站' : 'Search portfolio');
  syncPortfolioLinks(lang);
  closeMenu();
- if(persist){try{localStorage.setItem('segway-language',lang)}catch{}}
  if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView({behavior:'instant',block:'start'}));
  requestAnimationFrame(update);
 }
 languageSwitch.addEventListener('click', () => setLanguage(document.documentElement.lang === 'zh-CN' ? 'en' : 'zh'));
-let preferredLanguage='en';try{preferredLanguage=new URLSearchParams(location.search).get('lang')||localStorage.getItem('segway-language')||'en'}catch{}
-setLanguage(preferredLanguage,false);
+setLanguage(new URLSearchParams(location.search).get('lang'),false);
 
 // Preserve the proportions of the Figma collaboration diagram on narrow screens.
 for(const figure of document.querySelectorAll('.scaled-figure')){new ResizeObserver(()=>{figure.style.setProperty('--figure-scale',Math.min(1,figure.clientWidth/432));}).observe(figure);}
