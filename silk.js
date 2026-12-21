@@ -530,7 +530,7 @@ function wireIdentity(reset){
    deleting=true
    letters[0].classList.remove('cursor')
    letters.forEach(el=>el.classList.add('typed'))
-   timer=setTimeout(tick,1400)
+   if(!lab.stacked)timer=setTimeout(tick,1400)
   }else timer=setTimeout(tick,hero.querySelector(".origin")?3400:450)
   ctl.signal.addEventListener('abort',()=>clearTimeout(timer))
  }
@@ -650,10 +650,10 @@ function wireIdentity(reset){
    ])
   }else if(silk){
    const word=trigger.getBoundingClientRect()
-   const mobile=matchMedia('(max-width:820px)').matches
+   const mobile=lab?.stacked || matchMedia('(max-width:820px)').matches
    const left=2*cx-label.getBoundingClientRect().left-word.width
    const x=mobile?cx-word.width/2:left
-   const y=mobile?r.top-word.height-36:cy-word.height/2
+   const y=lab?.stacked?Math.max(layerBox.top+4,r.top-word.height-12):mobile?r.top-word.height-36:cy-word.height/2
    tween(title,[{transform:'translate(0,0)'},{transform:`translate(${x-word.left}px,${y-word.top}px)`}])
 
   }
@@ -697,6 +697,14 @@ function wireIdentity(reset){
   })
   if(e?.pointerType==='mouse')track(e)
   if(fromHeadline && !e.detail)orbitButtons[0].focus({preventScroll:true})
+ }
+ // The playground can scrub the same regrouping animation without a pointer.
+ if(lab?.demo){
+  if(lab.demo==='duration'||lab.demo==='turn'){
+   open()
+   lab.capture(animations,layer)
+  }
+  return ()=>{ctl.abort();clean()}
  }
  if(silk){
   const row=trigger.closest('.byline')

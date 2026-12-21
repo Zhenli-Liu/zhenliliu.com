@@ -4,7 +4,14 @@
  const $=q=>document.querySelector(q)
  const play=$('#play'),seek=$('#seek'),form=$('form')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const lab=window.silkPreview={}
+ const lab=window.silkPreview={stacked:true}
+ const scenes={
+   flow:['字标','Flow','观察亮色扫过字标的速度。周期越短，扫过越快。','A shorter cycle moves the highlight across the wordmark faster.'],
+   grow:['色块','Strip','对比绿色色块与相邻色块的宽度。比例为 1 时，五块等宽。','Compare the green tile with its neighbours. At 1, all five have equal width.'],
+   turn:['旋转','Turn','观察中心标识转向的速度。设为 0 时，标识会立即转向。','Watch the centre mark turn. At 0 ms it turns instantly.'],
+   duration:['聚合','Regroup','观察五个色块从横排聚成圆环的过程。','Watch the five tiles move from a row into a ring.'],
+   typing:['输入','Type','两行文字共用这段输入时间，换行另停顿 170 毫秒。','Both lines share this typing time. The line break adds a 170 ms pause.']
+ }
  const options=[
  ['expansion','扩张倍率','Halo scale',1,1.3,.01,1.13,''],
  ['period','呼吸周期','Breathing',2,10,.5,5.5,'s'],
@@ -13,9 +20,9 @@
  ['spin','旋转周期','Color rotation',3,24,.5,12.5,'s'],
  ['flow','字标渐变周期','Wordmark flow',2,24,1,10,'s'],
  ['grow','色块展开比例','Strip growth',1,2.5,.05,1.65,''],
- ['turn','标识旋转','Logo rotation',0,900,10,340,'ms'],
- ['duration','重新聚合','Regroup',400,1800,20,960,'ms'],
- ['typing','输入时长（不含换行）','Typing budget',500,3500,10,1660,'ms']
+ ['turn','标识旋转时长','Rotation time',0,900,10,340,'ms'],
+ ['duration','重新聚合时长','Regroup time',400,1800,20,960,'ms'],
+ ['typing','文字输入时长','Typing time',500,3500,10,1660,'ms']
  ]
  const sync=options.map(([key,zh,name,min,max,step,value,unit])=>{
    const slider=document.createElement('ds-slider')
@@ -23,14 +30,28 @@
    slider.dataset.suffix=unit
    slider.innerHTML='<label for="'+id+'">'+(en?name:zh)+'</label><output for="'+id+'"></output>'+
      '<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">'
-   const halo=['expansion','period','soft','intensity','spin'].includes(key)
+   const halo=!scenes[key]
    const group=halo?$('#halo-controls'):$('fieldset')
    group.append(slider)
    const input=slider.querySelector('input')
-   function update(){
+   if(!halo){
+     const tab=document.createElement('button')
+     tab.type='button'
+     tab.dataset.key=slider.dataset.key=key
+     tab.textContent=scenes[key][en?1:0]
+     tab.setAttribute('aria-controls',id)
+     tab.onclick=()=>replay(key)
+     $('#scene-tabs').append(tab)
+     input.setAttribute('aria-controls','hero')
+     input.setAttribute('aria-describedby','scene-hint')
+     input.onchange=()=>replay(key)
+     input.onpointerdown=()=>{if(scene!==key)restart(key)}
+   }
+   function update(event){
      lab[key]=input.valueAsNumber
-     document.body.style.setProperty('--'+key,input.value+unit)
+     document.body.style.setProperty(key==='turn'?'--turn-time':'--'+key,input.value+unit)
      if(halo)updateHalo()
+     else if(event)previewParameter(key)
    }
    input.addEventListener('input',update)
    return update
@@ -162,63 +183,136 @@ ${colors}
  }
  sync.forEach(fn=>fn())
  setView('preview')
- $('#restore').textContent=en?'Reset defaults':'恢复默认参数'
+ text('#restore','Reset defaults','恢复默认参数')
+ text('#halo-reset','Reset halo','恢复光环默认参数')
+ $('#scene-tabs').setAttribute('aria-label',en?'Motion parameter':'动效参数')
+ $('#halo-reset').onclick=()=>{
+   for(const input of document.querySelectorAll('#halo-controls input')){
+     input.value=input.defaultValue
+     input.dispatchEvent(new Event('input'))
+   }
+ }
  form.onreset=()=>requestAnimationFrame(()=>{
    sync.forEach(fn=>fn())
-   seek.value=position
+   replay(scene)
  })
- const ticks=$('.ticks')
- const time=$('#time')
- const duration=Number(seek.max)
- const tickInterval=50
- const marks=Array.from({length:duration/tickInterval+1},()=>ticks.appendChild(document.createElement('i')))
- let position=0, lastMark=-1
+
+ const hero=$('#hero'),ticks=$('.ticks'),time=$('#time')
+ const marks=Array.from({length:101},()=>ticks.appendChild(document.createElement('i')))
+ const typeStart=3400,linePause=170
+ let render,scene='intro',selected='flow',duration=0,position=0,lastMark=-1,frame,playing=false
+ let animations=[],regroup=[],effect,breakAt
  seek.setAttribute('aria-label',en?'Animation timeline':'动画时间轴')
  function showPosition(ms){
    position=ms
    seek.value=ms
    const seconds=(ms/1000).toFixed(2)
-   time.textContent=seconds+'s'
+   time.textContent=seconds+' / '+(duration/1000).toFixed(2)+'s'
    seek.setAttribute('aria-valuetext',seconds+(en?' seconds':' 秒'))
-   ticks.style.setProperty('--position',ms/duration*100+'%')
-   const current=Math.floor(ms/tickInterval)
+   const percent=duration?ms/duration*100:100
+   ticks.style.setProperty('--position',percent+'%')
+   const current=Math.min(100,Math.floor(percent))
    while(lastMark<current)marks[++lastMark].classList.add('past')
    while(lastMark>current)marks[lastMark--].classList.remove('past')
  }
- let render,animations=[],frame,playing=false
  lab.capture=(actors,layer)=>{
+   if(scene==='duration')regroup=actors
    animations=[...new Set([...actors,...layer.getAnimations({subtree:true})])]
    animations.forEach(a=>a.pause())
  }
  function state(active){
    playing=active
    cancelAnimationFrame(frame)
-   play.dataset.state=active?'pause':lab.scrubbing?'play':'replay'
-   play.title=active?(en?'Pause':'暂停'):(lab.scrubbing?(en?'Play':'播放'):(en?'Replay':'重播'))
+   play.dataset.state=active?'pause':position>=duration?'replay':'play'
+   play.title=active?(en?'Pause':'暂停'):position>=duration?(en?'Replay':'重播'):(en?'Play':'播放')
    play.setAttribute('aria-label',play.title)
  }
- function draw(ms){
-   if(!lab.scrubbing){
-     lab.scrubbing=true
-     render(true)
+ function setLength(){
+   duration={
+     intro:typeStart+lab.typing+linePause+70,flow:lab.flow*1000,grow:780,
+     turn:lab.turn,duration:lab.duration,typing:lab.typing+linePause
+   }[scene]
+   seek.max=duration
+   seek.disabled=play.disabled=!duration
+   if(scene==='grow')effect.setKeyframes([{flexGrow:1},{flexGrow:lab.grow}])
+   if(scene==='turn')effect.updateTiming({duration})
+   if(scene==='duration')regroup.forEach(a=>a.effect.updateTiming({duration}))
+ }
+ function prepare(key){
+   state(false)
+   scene=key
+   const intro=key==='intro'
+   if(!intro)selected=key
+   for(const node of form.querySelectorAll('[data-key]')){
+     const chosen=node.dataset.key===selected
+     if(node.tagName==='BUTTON')node.setAttribute('aria-pressed',chosen)
+     else{
+       node.toggleAttribute('data-selected',chosen)
+       node.toggleAttribute('data-active',chosen&&!intro)
+     }
    }
+   $('#scene-title').textContent=intro?(en?'Opening preview':'开场预览'):$('#motion-'+key).labels[0].textContent
+   $('#scene-hint').textContent=intro?
+     (en?'Adjust a slider to preview one effect. Release to replay.':'拖动滑杆预览，松手后重播。'):scenes[key][en?3:2]
+   if(reduced.matches)text('#scene-hint','Reduced motion is on. The preview shows the final frame.','已开启减少动态效果，预览仅显示最后一帧。')
+   hero.dataset.scene=key
+   hero.inert=true
+   lab.demo=intro?null:key
+   lab.scrubbing=true
+   lab.letters=[]
+   animations=[]
+   regroup=[]
+   effect=null
+   render(intro&&!reduced.matches)
+   const letters=lab.letters
+   breakAt=letters.findIndex(el=>el.parentNode!==letters[0].parentNode)
+   if(key==='grow'||key==='turn'){
+     const grow=key==='grow'
+     const target=grow?$('#hero .strip .n1'):$('#hero .interactive .mark')
+     if(grow)target.classList.add('lit')
+     const clip=target.animate(grow?[]:[{rotate:'0deg'},{rotate:'135deg'}],{
+       duration:grow?780:lab.turn,fill:'both',
+       easing:grow?'cubic-bezier(.24,.68,.16,1)':'cubic-bezier(.2,.72,.21,1)'
+     })
+     clip.pause()
+     effect=clip.effect
+     animations.forEach(a=>a.currentTime=Math.max(lab.duration,1000))
+     animations=[clip]
+   }
+   const flow=$('#hero .identity-trigger').getAnimations().find(a=>a.animationName==='wordmark-flow')
+   if(flow){
+     flow.pause()
+     if(key==='flow'||intro)animations.push(flow)
+   }
+   setLength()
+ }
+ function draw(ms){
    showPosition(ms)
    animations.forEach(a=>a.currentTime=ms)
-   const letters=lab.letters||[]
-   const count=Math.floor(letters.length*Math.max(0,ms-3400)/1800)
+   const letters=lab.letters
+   let count=letters.length
+   if((scene==='intro'||scene==='typing')&&letters.length){
+     const elapsed=Math.max(0,ms-(scene==='intro'?typeStart:0))
+     const pause=Math.min(linePause,Math.max(0,elapsed-lab.typing*breakAt/letters.length))
+     count=Math.min(letters.length,Math.floor((elapsed-pause)*letters.length/lab.typing))
+   }
    letters.forEach((el,i)=>{
      el.classList.toggle('typed',i<count)
      el.classList.toggle('cursor',i===count)
    })
    if(ms>=duration){
-     lab.scrubbing=false
      state(false)
-     animations=[]
-     render(false)
+     if(scene==='intro'){
+       lab.scrubbing=false
+       animations=[]
+       hero.inert=false
+       render(false)
+     }
    }
  }
- function start(){
-   const from=performance.now()-(lab.scrubbing?seek.valueAsNumber:0)
+ function start(offset){
+   if(reduced.matches||!duration){draw(duration);return}
+   const from=performance.now()-offset
    state(true)
    function tick(){
      draw(Math.min(duration,performance.now()-from))
@@ -226,34 +320,64 @@ ${colors}
    }
    tick()
  }
- seek.oninput=()=>{draw(seek.valueAsNumber);state(false)}
- play.onclick=()=>playing?state(false):start()
- function init(){
+ function restart(key){
+   prepare(key)
+   start(0)
+ }
+ // Keep the preview in view without moving the slider under a dragging finger.
+ function reveal(){
+   parent.postMessage({type:'portfolio-motion-reveal',bottom:form.querySelector('fieldset').getBoundingClientRect().bottom+scrollY},'*')
+ }
+ function replay(key){
+   restart(key)
+   reveal()
+ }
+ function previewParameter(key){
    state(false)
-   play.parentNode.hidden=reduced.matches
+   if(scene!==key)prepare(key)
+   else setLength()
+   // Compare at a fixed elapsed time during a drag, then replay on release.
+   const sample={flow:1700,grow:duration,turn:140,duration:340,typing:920}
+   draw(reduced.matches?duration:Math.min(duration,sample[key]))
+   state(false)
+ }
+ seek.oninput=()=>{
+   const ms=seek.valueAsNumber
+   if(!lab.scrubbing)prepare(scene)
+   draw(ms)
+   state(false)
+ }
+ play.onclick=()=>{
+   if(playing)state(false)
+   else if(position>=duration)replay(scene)
+   else {start(position);reveal()}
+ }
+ function init(){
    play.parentNode.style.display=reduced.matches?'none':'flex'
-   lab.scrubbing=false
-   if(reduced.matches)render(false)
-   else start()
+   restart('intro')
  }
  lab.start=fn=>{render=fn;init()}
  reduced.onchange=init
  let previousWidth=innerWidth
  function reportHeight(){
-   const height=Math.ceil(form.getBoundingClientRect().bottom+window.scrollY+16)
-   const haloTop=$('#halo-lab').getBoundingClientRect().top+scrollY
-   parent.postMessage({type:'portfolio-motion-height',height,haloTop},'*')
+   const box=$('#halo-lab').getBoundingClientRect()
+   const height=Math.ceil(box.bottom+window.scrollY+16)
+   parent.postMessage({type:'portfolio-motion-height',height,haloTop:box.top+scrollY},'*')
  }
  window.addEventListener('resize',()=>{
    if(previousWidth!==innerWidth){
      previousWidth=innerWidth
-     if(lab.scrubbing){lab.scrubbing=false;draw(seek.valueAsNumber)}
+     if(lab.scrubbing){
+       const resume=playing
+       prepare(scene)
+       if(resume)start(position)
+       else {draw(position);state(false)}
+     }
    }
    reportHeight()
  })
  const layoutObserver=new ResizeObserver(reportHeight)
- layoutObserver.observe(form)
- layoutObserver.observe($('#hero'))
+ for(const node of [form,hero,$('#halo-lab')])layoutObserver.observe(node)
  document.fonts.ready.then(reportHeight)
  requestAnimationFrame(reportHeight)
 })()

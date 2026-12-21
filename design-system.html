@@ -12,14 +12,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zhenli Liu 个人网站的设计规范与 Design Token Library">
   <title>Design System | Zhenli Liu</title>
-  <link rel="stylesheet" href="design-tokens.css?v=card-type">
+  <link rel="stylesheet" href="design-tokens.css?v=zh-wrap">
   <link rel="stylesheet" href="shared-header.css">
   <link rel="stylesheet" href="header-glass.css?v=tate">
   <link rel="stylesheet" href="design-system.css?v=volume-panel">
   <link rel="stylesheet" href="slider.css">
   <script defer src="slider.js"></script>
   <link rel="stylesheet" href="layout-preview.css?v=scroll-preview">
-  <link rel="stylesheet" href="typography-preview.css?v=single-ink">
+  <link rel="stylesheet" href="typography-preview.css?v=zh-wrap-2">
   <link rel="stylesheet" href="spacing.css">
 <link rel="stylesheet" href="main-header.css?v=wide-layout">
   <link rel="stylesheet" href="principles.css">
@@ -36,9 +36,9 @@
 <link rel="stylesheet" href="method-card.css">
 <script defer src="method-card.js"></script>
 <script defer src="ninebot-methods.js"></script>
-  <script defer src="brand.js?v=sound-guide"></script>
+  <script defer src="brand.js?v=motion-controls"></script>
 <script src="site-navigation.js?v=scroll-top-2"></script><link rel="stylesheet" href="section-navigation.css"><link rel="stylesheet" href="site-footer.css?v=logo-sizing">
-<link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js?v=volume-panel"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="video-player.css?v=shared-volume"><script defer src="video-player.js?v=shared-volume"></script></head>
+<link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js?v=zh-wrap"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="video-player.css?v=shared-volume"><script defer src="video-player.js?v=shared-volume"></script></head>
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
   <header class="home-header glass-header"><script defer src="nav-contrast.js?v=shared-header"></script><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button><button id="open-search" type="button" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k"><img src="assets/search.svg" width="22" height="22" alt=""></button></div><a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a></div></div></header>
@@ -252,7 +252,7 @@
 </div><a href="#colors"><span data-en="Color guidelines">查看色彩规范</span> ↗</a>
 <footer><a href="#brand-mark">← <span data-en="Brand Mark">品牌标识</span></a><a href="#brand-motion"><span data-en="Motion & Interaction">动效与交互</span> →</a></footer></section>
 <section class="brand-topic" id="brand-motion" data-keywords="Brand Identity 品牌识别 Quiet Radicalism Halo Silk Zhenli"><h1><span data-en="Motion & Interaction">动效与交互</span></h1>
-<p><span data-en="The opening gathers five design principles into an orbit, then unfolds them into a row for reading. Scrub through the sequence or try the halo effect below.">开场时，五条设计原则先聚成圆盘，再展开为便于阅读的横排。拖动时间轴拆解过程，或在下方试调光环效果。</span></p>
+<p><span data-en="The opening gathers five design principles into an orbit, then unfolds them into a row for reading. Adjust a slider to preview its effect, then drag the timeline to inspect individual frames.">开场时，五条设计原则先聚成圆盘，再展开为便于阅读的横排。拖动滑杆预览对应动效，拖动时间轴逐帧查看。</span></p>
 <iframe id="halo-playground" data-lab title="品牌动画与光环实验区" data-en-label="Brand motion and halo playground" height="980"></iframe><h2><span data-en="Interaction rules">交互规则</span></h2><p><span data-en="The wordmark leads into the logo and halo. Five symbols unfold into the strip. After playback, hover or tap the wordmark to regroup them. Leave or press Esc to return.">开场先显示字标，再出现标识与光环。五个符号从圆盘展开为色块。播放结束后，悬停或点击字标重新聚合，移出或按 Esc 返回。</span></p><p><span data-en="A 680ms hover opens the orbit. On a principle, the headline shows its slogan. Reduced motion skips the opening.">指针停留 680ms 后展开圆盘。触及原则时，标题切换为对应宣言。开启减少动态效果时直接显示首页。</span></p>
 <footer><a href="#brand-language">← <span data-en="Visual Language">视觉语言</span></a><a href="#brand-sound"><span data-en="Sound Design">音效设计</span> →</a></footer></section>
 <section class="brand-topic" id="brand-sound" data-keywords="品牌识别 音效设计 声音 试听 圆盘 音符 提示音 音高 Brand identity sound design audio Web Audio cues notes">
@@ -506,6 +506,45 @@
   </div>
   <div class="type-hint" data-en="English and Mixed use the original Tate Date summaries. The Chinese sample rephrases the summary without Latin text.">英文与混排使用 Tate Date 原文，中文模式展示改写后的纯中文段落。</div>
 </article>
+
+<h2 id="chinese-wrapping"><span data-en="Chinese line breaks">中文换行</span></h2>
+<p data-en="Set Chinese body text flush left with natural character spacing. Fill each line up to the column edge, leaving the last line as short as needed. Reserve balanced lines for short headings.">中文正文左对齐，保留自然字距。每行尽量排到栏边，末行可以短一些。短标题可以均衡行长。</p>
+<figure class="wrap-study" aria-labelledby="chinese-wrapping">
+  <figcaption data-en="Adjust the column width to compare the same passage from the Ninebot journal. Each cell marks one full-width character.">拖动滑杆，对照九号手记的同一段正文。每格代表一个全角字的位置。</figcaption>
+  <ds-slider data-suffix=" px">
+    <label for="wrap-width" data-en="Column width">正文栏宽</label>
+    <input id="wrap-width" type="range" min="192" max="336" step="16" value="320" aria-controls="wrap-comparison">
+    <output for="wrap-width">320 px</output>
+  </ds-slider>
+  <div id="wrap-comparison">
+    <div class="wrap-sample">
+      <div class="wrap-label"><strong data-en="Natural lines">自然换行</strong><code>wrap</code></div>
+      <p lang="zh-CN"><span>审美研究的成果进入了第二版型谱。四项研究做下来，我发现自己渐渐不用四处问能不能加几道题了。设计师和业务同事开始带着自己的问题来找我。</span></p>
+    </div>
+    <div class="wrap-sample wrap-balanced">
+      <div class="wrap-label"><strong data-en="Balanced lines">均衡换行</strong><code>balance</code></div>
+    </div>
+  </div>
+</figure>
+<dl class="wrap-rules">
+  <div>
+    <dt data-en="Punctuation">行首行尾禁则</dt>
+    <dd data-en="Keep commas, full stops and closing quotes with the preceding character. Keep opening quotes and brackets with the next character.">逗号、句号和右引号等不放在行首。左引号、左括号等与后面的文字排在同一行。</dd>
+  </div>
+  <div>
+    <dt data-en="Headings">标题按意群断行</dt>
+    <dd><span data-en="Keep key phrases together when space allows. Check the break at narrow widths.">栏宽允许时，让关键词组保持完整。窄屏下再核对一次断行位置。</span>
+      <div class="wrap-title-pair">
+        <div><small data-en="Split word">拆开词语</small><span lang="zh-CN">从零建立<em>设</em><br><em>计</em>研究体系</span></div>
+        <div><small data-en="Intact phrase">保留意群</small><span lang="zh-CN">从零建立<br><em>设计</em>研究体系</span></div>
+      </div>
+    </dd>
+  </div>
+  <div>
+    <dt data-en="Mixed text">中英混排</dt>
+    <dd data-en="Let Chinese paragraphs wrap naturally around names and numbers such as Tate Date and 2025. Keep the existing wrapping style for English paragraphs.">含有 Tate Date、2025 等名称或数字的中文段落仍按中文规则换行。独立的英文段落沿用英文排版。</dd>
+  </div>
+</dl>
 
 <h2 id="type-practice"><span data-en="In Practice">实际应用</span></h2>
 <h3 data-en="From project card to case study">从项目卡片到案例页</h3>
@@ -1896,7 +1935,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 <!-- spacing-samples:end -->
   <script src="featured-works.js"></script>
   <script src="spacing.js?v=inline-samples"></script>
-  <script src="foundations.js?v=tate-sample"></script>
+  <script src="foundations.js?v=zh-wrap-2"></script>
   <script src="layout.js?v=scroll-preview"></script>
   <script src="case-preview.js?v=compact-tabs"></script>
   <script>

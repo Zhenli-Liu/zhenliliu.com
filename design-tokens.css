@@ -63,6 +63,8 @@
   --type-heading-s: 600 clamp(20px, calc(20px + (100vw - 390px) * 4 / 1050), 24px)/1.35 var(--font-heading);
   --type-body-l: 400 clamp(18px, calc(18px + (100vw - 390px) * 2 / 1050), 20px)/1.6 var(--font-body);
   --type-body: 400 16px/1.65 var(--font-body);
+  --type-zh-wrap: wrap;
+  --type-zh-line-break: strict;
   --type-caption: 400 clamp(12px, calc(12px + (100vw - 390px) * 1 / 1050), 13px)/1.5 var(--font-body);
   --space-1: 4px;
   --space-2: 8px;
@@ -152,6 +154,16 @@
   --type-meta: 350 14px/1.65 var(--font-body);
   --type-nav: 380 16px/1.5 var(--font-body);
   --type-button: 400 14px/1.5 var(--font-body);
+}
+
+/* Use the paragraph's language so bilingual examples work in either interface. */
+:where(.case-page .chapter, .case-introduction, .site-journal #opening, .type-excerpt, .wrap-sample)
+  p:lang(zh):not(:where([role="heading"], [style*="--type-heading"])) {
+  text-wrap: var(--type-zh-wrap);
+  line-break: var(--type-zh-line-break);
+  word-break: normal;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Documentation columns sit inside the shared page width. */
