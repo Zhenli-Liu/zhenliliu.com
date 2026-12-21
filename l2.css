@@ -8,7 +8,6 @@
 .l2 img {display:block;width:100%;max-width:100%;height:auto}
 .l2 .chapter {padding:0 0 64px;margin:0;border:0;scroll-margin-top:100px}
 .l2 .toc a {display:block}
-.l2 .toc {position:relative}
 .l2 .reading-layout {align-items:start}
 @media(max-width:850px){.l2 .l2-row{flex-direction:column}.l2 .l2-row>*{flex:auto;width:100%}.l2 .chapter{padding-bottom:40px}}
 body[data-case] .case-page.l2 {padding-top:134px}
