@@ -8,7 +8,8 @@
 .journal #journey { scroll-margin-top:var(--space-3) }
 .journal .case-introduction h1:lang(zh) span span { display:inline-block }
 .journal .chapter:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
-.journal .chapter > p { font:var(--type-body); max-width:var(--case-prose-width,var(--layout-reading)); margin:var(--space-4) 0 0; text-wrap:pretty }
+.journal .chapter > p { font:var(--type-body); max-width:var(--case-prose-width,var(--layout-reading)); margin:var(--space-4) 0 0 }
+.journal .chapter > p:lang(en) { text-wrap:pretty }
 .journal .chapter h3 { font:var(--type-heading-s); margin:var(--space-8) 0 var(--space-3) }
 .journal .chapter > .j-outcome { border-left:2px solid var(--accent); padding-left:var(--space-4); margin-top:var(--space-6) }
 .journal .j-notice { font:var(--type-caption); color:var(--color-secondary); margin:var(--space-4) 0 0 }
@@ -292,7 +293,7 @@ body[data-case] .journal .j-garage figcaption {
   .j-vehicles span { grid-area:2 / 1 / auto / -1 }
 }
 .journal #ai-findings { margin-bottom:var(--space-3) }
-body[data-case] .journal .chapter > .j-report-note { font:var(--type-meta); color:var(--color-secondary); margin-top:0; text-wrap:pretty }
+body[data-case] .journal .chapter > .j-report-note { font:var(--type-meta); color:var(--color-secondary); margin-top:0 }
 .j-research { margin:var(--space-8) 0; container-type:inline-size; scroll-margin-top:var(--header-height,64px) }
 .j-research > .layout-tabs { border-bottom:1px solid var(--color-line); margin-bottom:var(--space-4) }
 .journal .j-research > .process-board { margin:0 }

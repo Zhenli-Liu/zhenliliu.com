@@ -103,6 +103,7 @@ const portfolioSearchIndex = [
   ["docs", "design-system#logo-wall", "Logo Wall", "品牌与机构展示", "品牌与机构展示 标识墙 品牌墙 标志墙 标识尺寸 栅格 排列 响应式 首页 logo wall brands institutions grid responsive Segway Ninebot Volvo IASDR Central Saint Martins Boeing Tate Bosch ISDIN", ""],
   ["docs", "design-system#footer", "Footer", "页脚", "联系 邮箱 页脚 版权 光晕 署名 触控 跟随 响应式 反白 减少动态效果 contact footer email mailto copyright glow aura pointer responsive reduced motion", ""],
   ["docs", "design-system#changelog", "Changelog", "更新记录", "更新记录 更新日志 版本 变更 changelog release notes", ""],
+  ["docs", "design-system#chinese-wrapping", "Chinese line breaks", "中文换行", "Typography 字体 排版 标点 断行 行首 行尾 中文正文 栏宽 text-wrap line-break punctuation", ""],
   ["docs", "design-system#case-page-layout", "Case study layout", "案例页布局", "Tate Date", ""],
   ["docs", "design-system#halo-playground", "Halo playground", "光环实验区", "motion animation silk 动效 动画", ""],
   ["docs", "design-system#gallery-motion", "The homepage gallery", "首页画廊", "motion 动效 scroll zoom hover 入场 悬停 放大", ""],

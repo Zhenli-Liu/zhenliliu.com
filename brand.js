@@ -92,7 +92,20 @@
  }
  lab.addEventListener('showhalo',jumpToHalo)
  window.addEventListener('message',event=>{
-   if(event.source!==lab.contentWindow||event.data?.type!=='portfolio-motion-height')return
+   if(event.source!==lab.contentWindow)return
+   if(event.data?.type==='portfolio-motion-reveal'){
+     const box=lab.getBoundingClientRect()
+     const top=$('.home-header').getBoundingClientRect().bottom+12
+     const bottom=event.data.bottom
+     if(box.height && Number.isFinite(bottom) && bottom>0 && bottom<=box.height){
+       const target=Math.min(top,innerHeight-bottom-12)
+       if(box.top<target-8 || box.top+bottom>innerHeight){
+         window.scrollBy({top:box.top-target,behavior:'instant'})
+       }
+     }
+     return
+   }
+   if(event.data?.type!=='portfolio-motion-height')return
    const height=event.data.height
    if(Number.isFinite(height)&&height>=300&&height<=3000){
      lab.style.height=Math.ceil(height)+'px'
@@ -126,7 +139,7 @@
    if(lab.closest('section').hidden)haloTop=undefined
    for(const frame of [home,lab]){
      if(frame.closest('section').hidden)frame.removeAttribute('src')
-     else if(!frame.hasAttribute('src'))frame.src=(frame===home?'index.html':'brand-motion.html')+'?lang='+lang+(frame===lab?'&v=halo-lab':'')
+     else if(!frame.hasAttribute('src'))frame.src=(frame===home?'index.html':'brand-motion.html')+'?lang='+lang+(frame===lab?'&v=motion-controls':'')
    }
  }
  window.addEventListener('hashchange',load)

@@ -119,6 +119,7 @@ for key, en, zh in re.findall(r'<a href="#([^"]+)"><span data-en="([^"]+)">([^<]
     if key != 'overview':
         add('docs', 'design-system#' + key, en, zh, tags)
 for key, en, zh, tags in [
+    ('chinese-wrapping', 'Chinese line breaks', '中文换行', 'Typography 字体 排版 标点 断行 行首 行尾 中文正文 栏宽 text-wrap line-break punctuation'),
     ('case-page-layout', 'Case study layout', '案例页布局', 'Tate Date'),
     ('halo-playground', 'Halo playground', '光环实验区', 'motion animation silk 动效 动画'),
     ('gallery-motion', 'The homepage gallery', '首页画廊', 'motion 动效 scroll zoom hover 入场 悬停 放大'),

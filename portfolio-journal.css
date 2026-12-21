@@ -61,8 +61,8 @@ body[data-case="portfolio-journal"].over-cover:has(.entry-cover.dark) .home-head
   font: var(--type-body);
   margin: var(--space-4) 0 0;
   max-width: var(--case-prose-width, var(--layout-reading));
-  text-wrap: pretty;
 }
+.site-journal :is(.chapter, #opening) p:lang(en) { text-wrap: pretty; }
 .site-journal :is(.chapter, #opening) p:lang(zh) { max-width: var(--case-prose-width, 39em); line-height: 1.85; }
 .site-journal #opening p.case-summary { margin: 0; font: var(--case-type-summary); max-width: var(--case-prose-width, 52ch); }
 .site-journal .chapter h2.case-chapter-title:lang(zh) { line-height: 1.3; letter-spacing: -.02em; }

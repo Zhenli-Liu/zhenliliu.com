@@ -25,11 +25,12 @@ function buildFoundations(english) {
   // Typography follows the portfolio examples in the HTML, with the same exports as other foundations.
   const type = document.getElementById('type')
   const typeTokens = [...type.querySelectorAll('[data-copy]')]
-  const keys = [...typeTokens.map(button => button.dataset.copy),
+  const keys = ['--type-zh-wrap', '--type-zh-line-break', ...typeTokens.map(button => button.dataset.copy),
     ...[...type.querySelectorAll('[data-role-font]')].map(row => row.dataset.roleFont)]
   const styles = getComputedStyle(type)
   const typeValues = Object.fromEntries(keys.map(key => [key, styles.getPropertyValue(key).trim()]))
   addSource(type,typeTokens,typeValues)
+  setupChineseWrapping(type)
 
   const spacing = document.getElementById('spacing')
   const gaps = [...spacing.querySelectorAll('[data-copy]')]
@@ -113,6 +114,39 @@ function buildFoundations(english) {
     section.append(source)
     return source
   }
+}
+
+function setupChineseWrapping(type) {
+  const width = type.querySelector('#wrap-width')
+  const comparison = type.querySelector('#wrap-comparison')
+  const sample = comparison.querySelector('p')
+  comparison.querySelector('.wrap-balanced').append(sample.cloneNode(true))
+
+  // Clamp both columns to whole characters, even when the preview rail changes width.
+  const min = Number(width.min), max = Number(width.max)
+  let preferred
+  function resize() {
+    const available = sample.parentElement.getBoundingClientRect().width
+    if (!available) return
+    const step = Number(width.step)
+    const limit = Math.floor(available / step) * step
+    width.max = Math.min(max, Math.max(step, limit))
+    width.min = Math.min(min, Number(width.max))
+    // At 17 characters both settings produce almost identical lines for this passage.
+    width.value = preferred ?? (limit === 17 * step ? 16 * step : width.defaultValue)
+    width.closest('ds-slider').refresh?.()
+    comparison.style.setProperty('--wrap-width', width.value + 'px')
+  }
+  width.addEventListener('input', () => {
+    preferred = width.valueAsNumber
+    comparison.style.setProperty('--wrap-width', width.value + 'px')
+  })
+  new ResizeObserver(resize).observe(sample.parentElement)
+  // The comparison supplies its own preview where the token panel normally floats.
+  new IntersectionObserver(([entry]) => {
+    type.toggleAttribute('data-reading-wrap', entry.isIntersecting)
+  }).observe(type.querySelector('.wrap-study'))
+  resize()
 }
 
 // Use the portfolio artwork and components for both the reading rail and the resource preview.
