@@ -993,7 +993,7 @@
     </li>
     <li data-kind="content">
       <a href="#components"><span class="catalog-art ci-project" aria-hidden="true">
-        <span><span data-en="Tate Date - UX for Museum">Tate Date — 博物馆用户体验</span><small>2024</small></span>
+        <span><span data-project-label="tate" data-en="Tate Date - UX for Museum">Tate Date — 博物馆用户体验</span><small>2024</small></span>
       </span></a>
       <a href="index.html#additional-gallery" data-en="Home · More Projects">首页 · 更多项目</a>
     </li>
@@ -1244,7 +1244,7 @@
   <p data-en="The header link opens the design system. The corner arrow on a project cover belongs to the whole card. Both take you to another page, while gallery arrows change the project in place.">页头的「设计系统」会打开设计规范。项目封面右下角的箭头属于整张卡片，点任何位置都会打开案例。画廊箭头则让你留在原处切换项目。</p>
   <div class="button-links">
     <div class="button-stage home-header"><a href="#overview" class="design-system-link" data-en="Design System">设计系统</a></div>
-    <div class="button-stage"><a class="button-project" href="tate.html"><span data-en="Tate Date - UX for Museum">Tate Date — 博物馆用户体验</span><small>2024</small><span aria-hidden="true">↗</span></a></div>
+    <div class="button-stage"><a class="button-project" href="tate.html"><span data-project-label="tate" data-en="Tate Date - UX for Museum">Tate Date — 博物馆用户体验</span><small>2024</small><span aria-hidden="true">↗</span></a></div>
   </div>
   <h2 id="button-contexts" data-en="Other controls in use">更多实页用法</h2>
   <dl class="accordion-spec button-contexts">
@@ -1913,7 +1913,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 </section>
 </template>
 <template id="type-card-tate">
-<a class="project-card" href="tate.html"><img src="assets/tate-date.webp?v=5cfdb80" srcset="assets/tate-date-600w.webp?v=5cfdb80 600w, assets/tate-date-900w.webp?v=5cfdb80 900w, assets/tate-date.webp?v=5cfdb80 1086w" sizes="(max-width: 520px) 68.4vw, (max-width: 800px) 45vw, 23vw" alt="Tate Date - UX for Museum" loading="lazy" width="1086" height="1448"><div class="project-caption"><h3 data-en="Tate Date - UX for Museum" data-zh="Tate Date — 博物馆用户体验">Tate Date - UX for Museum</h3><time>2024</time></div><span class="project-open" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+<a class="project-card" href="tate.html"><img src="assets/tate-date.webp?v=5cfdb80" srcset="assets/tate-date-600w.webp?v=5cfdb80 600w, assets/tate-date-900w.webp?v=5cfdb80 900w, assets/tate-date.webp?v=5cfdb80 1086w" sizes="(max-width: 520px) 68.4vw, (max-width: 800px) 45vw, 23vw" alt="Tate Date - UX for Museum" loading="lazy" width="1086" height="1448"><div class="project-caption" data-project="tate"><h3 data-en="Tate Date - UX for Museum" data-zh="Tate Date — 博物馆用户体验">Tate Date - UX for Museum</h3><time>2024</time></div><span class="project-open" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
 </template>
 <template id="spacing-sample-tate">
 <section class="case-introduction" aria-label="Project overview">
@@ -1922,7 +1922,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
     <h1><span data-en="Connecting" data-zh="以艺术">Connecting</span><span data-en=" people through art" data-zh="连接人与人"> people through art</span></h1>
     <p class="case-summary" data-en="Tate Date explores how art can help young museum visitors start conversations. We researched what visitors seek beyond the art, proposed a Hinge × Tate partnership, and designed a visitor journey, interface concepts and conversation scenarios for the gallery." data-zh="Tate Date 探索艺术如何帮助年轻的博物馆访客开启对话。我们研究访客在艺术之外的需求，提出 Hinge × Tate 合作概念，并设计了访客旅程、界面概念以及美术馆内的对话场景。">Tate Date explores how art can help young museum visitors start conversations. We researched what visitors seek beyond the art, proposed a Hinge × Tate partnership, and designed a visitor journey, interface concepts and conversation scenarios for the gallery.</p>
     <div class="case-credits">
-      <p><strong data-en="My role:" data-zh="我的角色：">My role:</strong> <span data-en="User Research &amp; UX Strategy Design" data-zh="用户研究与 UX 策略设计">User Research &amp; UX Strategy Design</span></p>
+      <p><strong data-en="My role:" data-zh="我的角色：">My role:</strong> <span data-project-role="tate" data-en="User Research &amp; UX Strategy Design" data-zh="用户研究与 UX 策略设计">User Research &amp; UX Strategy Design</span></p>
       <p><strong data-en="Team:" data-zh="团队：">Team:</strong> Zhenli, Kenji, Jwoi, Angela, Rhea</p>
       <p>© Tate Enterprises Ltd × Central Saint Martins</p>
     </div>
@@ -1934,7 +1934,7 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 </template>
 <!-- spacing-samples:end -->
   <script src="featured-works.js"></script>
-  <script src="spacing.js?v=inline-samples"></script>
+  <script src="spacing.js?v=project-fields"></script>
   <script src="foundations.js?v=zh-wrap-2"></script>
   <script src="layout.js?v=scroll-preview"></script>
   <script src="case-preview.js?v=compact-tabs"></script>

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # The documentation embeds page samples. Search reads the finished pages.
 STEPS = (
     "sync-site-header.py",
+    "sync-projects.py",
     "sync-case-study-spec.py",
     "sync-spacing-samples.py",
     "sync-search.py",

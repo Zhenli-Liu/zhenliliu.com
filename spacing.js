@@ -6,6 +6,11 @@ function setupSpacing(panel, english) {
   const scale = [...section.querySelectorAll('.space-scale button')]
   const t = (zh,en) => english ? en : zh
   const text = selector => document.querySelector(selector).textContent
+  // The typography examples have already been localised using the embedded samples.
+  const field = selector => document.querySelector('.type-practice ' + selector).innerHTML
+  const cardTitle = field('[data-project="tate"] h3')
+  const year = field('[data-project="tate"] time')
+  const role = field('[data-project-role="tate"]')
   const brand = text('.type-role')
   const title = text('.type-intro h3')
   const summary = text('.type-summary').split(/(?<=[。.!])/)[0]
@@ -20,9 +25,9 @@ function setupSpacing(panel, english) {
   const footer = '<div class="space-footer">'+t('联系','Contact')+'</div>'
   const examples = {
     brand: '<div class="type-wordmark">Zhenli.</div>'+gap('space-1')+'<div class="type-role">'+brand+'</div>',
-    card: '<b>'+t('Tate Date — 博物馆用户体验','Tate Date - UX for Museum')+'</b>'+gap('space-2')+'<small>2024</small>',
+    card: '<b>'+cardTitle+'</b>'+gap('space-2')+'<small>'+year+'</small>',
     intro: '<img src="assets/figma/1ff85-640w.webp" alt=""><b>'+title+'</b>'+gap('space-4')+
-      '<span>'+summary+'</span>'+gap('space-6')+'<small>'+t('用户研究与 UX 策略设计','User Research &amp; UX Strategy Design')+'</small>',
+      '<span>'+summary+'</span>'+gap('space-6')+'<small>'+role+'</small>',
     career: current+gap('space-8')+prior,
     heading: '<small>'+t('字体选择','Typefaces')+'</small>'+gap('docs-section-gap')+
       '<b>'+t('品牌排版','Brand typography')+'</b>'+gap('docs-title-gap')+

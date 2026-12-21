@@ -33,6 +33,7 @@ python3 -m http.server 4321 --bind 127.0.0.1
 
 | 修改目标 | 编辑入口 | 同步范围 |
 | --- | --- | --- |
+| Tate Date 项目信息 | [content/projects/tate.json](content/projects/tate.json) | 首页卡片、案例角色、设计系统示例和搜索 |
 | 页头与导航对比度 | `templates/site-header*.html`、`nav-contrast.js` | 共享页头和脚本缓存版本 |
 | 章节目录与文档侧栏 | `design-tokens.css`、`section-navigation.css` | 案例与设计系统共用的间距 |
 | 案例布局规范 | `patterns/case-study-layout.json`、`templates/case-layout-map.html`、`design-tokens.css` | 设计系统的布局说明和变量表 |
@@ -41,3 +42,24 @@ python3 -m http.server 4321 --bind 127.0.0.1
 
 从仓库根目录运行 `python3 scripts/sync-site.py`，检查改动后将源文件和生成文件一起提交。
 运行 `python3 scripts/sync-site.py --check` 只检查，不改写文件。发布前会运行同一检查，发现差异时会停止构建。
+
+## 内容管理试点
+
+先用 Tate Date 验证重复信息的维护方式。编辑 [tate.json](content/projects/tate.json) 后运行
+`python3 scripts/sync-site.py`，再用 `git diff` 检查实际变化。
+
+| 字段 | 使用位置 |
+| --- | --- |
+| `card_title.en`、`card_title.zh` | 首页卡片、设计系统组件和排版示例、搜索结果。图片沿用英文替代文字 |
+| `year` | 首页卡片和设计系统中的年份 |
+| `role.en`、`role.zh` | 案例署名、排版和间距示例 |
+| `search_terms` | 现有双语关键词搜索，不改变排序算法 |
+
+只填写可公开的纯文本。四位年份用数字，双语字段需同时提供英文和中文。
+案例正文、标题断行、图片裁切继续在相应 HTML 中维护。
+试点只处理 Tate Date，其他项目仍沿用原有方式。
+新字段需要在 `scripts/sync-projects.py` 中明确指定目标。范围由页面上的
+`data-project`、`data-project-role`、`data-project-label` 标记和卡片链接确定。
+
+浏览器读取生成好的 HTML 和搜索索引。构建不会把 `content/` 复制到 `dist/`，
+但提交到仓库的源文件和输出到页面的文字都可能公开。
