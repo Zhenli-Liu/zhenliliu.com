@@ -928,7 +928,7 @@ main > section:has(.foundation-mini) > h3 { margin:28px 0 12px; font:var(--type-
   width: 48%;
   aspect-ratio: 3 / 4;
   border-radius: 3cqi;
-  background: linear-gradient(#09090be8,#09090b96 26%,transparent 61%,#09090b88),url('assets/tate-date-600w.webp') center / cover;
+  background: linear-gradient(#09090be8,#09090b96 26%,transparent 61%,#09090b88),url('assets/tate-date-600w.webp?v=5cfdb80') center / cover;
   color: white;
   padding: 4cqi;
   font: 500 5cqi/1.15 var(--font-brand);

@@ -450,15 +450,17 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 .home-page .featured-project [data-cover="light"]::after { content: none; }
 .home-page .featured-project [data-cover="light"] .project-caption { color: var(--color-brand-charcoal); }
 .home-page .featured-project [data-cover="light"] .project-caption time { color: inherit; opacity: .76; }
-@container (max-width: 550px) {
-  .home-page .featured-project [data-cover="light"] .project-caption {
-    right: 62%;
-    padding-right: 0;
-    text-wrap: balance;
-  }
-  .home-page .featured-project [data-cover="light"] .project-caption h3 {
-    font-size: clamp(14px, 5cqw, 17px);
-    word-break: keep-all;
+/* Only the landscape crop needs room for the runner beside the caption. */
+@media (width > 640px) {
+  @container (max-width: 550px) {
+    .home-page .featured-project [data-cover="light"] .project-caption {
+      right: 62%;
+      padding-right: 0;
+      text-wrap: balance;
+    }
+    .home-page .featured-project [data-cover="light"] .project-caption h3 {
+      word-break: keep-all;
+    }
   }
 }
 /* Anchor both roles inside the dark faces of the cliffs. */
@@ -487,12 +489,6 @@ html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
     aspect-ratio: 16 / 9;
     mask-image: linear-gradient(transparent, black 6%);
   }
-  .home-page [data-volvo] .project-card .project-caption {
-    right: 0;
-    padding: 3.6cqw;
-    gap: 1cqw;
-  }
-  .home-page [data-volvo] .project-caption time { font-size: 12px; }
   .volvo-roles { font-size: 3.85cqw; bottom: 3.8%; }
   .volvo-roles span { transform: scaleX(.78); }
 }
