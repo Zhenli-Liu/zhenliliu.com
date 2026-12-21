@@ -510,15 +510,36 @@ main .pattern h2[id] { font: var(--type-heading-s); margin: 28px 0 8px; }
 .token-links a:hover, .reading-switch button[aria-pressed=true] { background: var(--color-accent); color: white; }
 .reading-switch { gap: 4px; margin-bottom: 20px; font: var(--type-meta); }
 .type-case p:lang(zh) { margin-top: 0; }
-#changelog h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; font: var(--type-heading-s); margin: 32px 0 8px; font-variant-numeric: tabular-nums; }
+#changelog details { border-top: 1px solid var(--color-line); }
+#changelog summary { cursor: pointer; list-style: none; padding-block: var(--space-4); }
+#changelog summary:focus-visible { outline-offset: -2px; }
+#changelog summary:is(:hover, :focus-visible) time { color: var(--color-accent); }
+#changelog h2 {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  font: var(--type-heading-s);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+#changelog .expand-icon { align-self: center; filter: brightness(.55); }
 #changelog h2 code, #changelog .release-model { color: var(--color-muted); }
 #changelog .release-model { font: var(--type-meta); white-space: nowrap; }
+#changelog .detail { padding-bottom: var(--space-6); }
+#changelog .detail > :first-child { margin-top: 0; }
+#changelog .accordion-spec > div:last-child { border-bottom: 0; }
 #changelog h3 { margin: 28px 0 4px; font: var(--type-body); font-weight: 600; }
 #changelog dt a:hover { color: var(--color-accent); }
 #changelog p { margin: 0; color: var(--color-secondary); }
 #changelog dt { font-weight: 500; }
 @container (max-width: 570px) {
   #changelog .accordion-spec > div { grid-template-columns: 1fr; gap: 4px; }
+}
+@container (max-width: 390px) {
+  #changelog h2 { grid-template-columns: auto 1fr auto; column-gap: var(--space-3); }
+  #changelog .release-model { grid-area: 2 / 1 / 3 / 3; }
+  #changelog .expand-icon { grid-area: 1 / 3 / 3 / 4; }
 }
 .pattern-demo {
   background: var(--color-surface);

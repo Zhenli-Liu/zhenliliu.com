@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="design-tokens.css?v=zh-wrap">
   <link rel="stylesheet" href="shared-header.css">
   <link rel="stylesheet" href="header-glass.css?v=tate">
-  <link rel="stylesheet" href="design-system.css?v=5cfdb80">
+  <link rel="stylesheet" href="design-system.css?v=release-fold">
   <link rel="stylesheet" href="slider.css">
   <script defer src="slider.js"></script>
   <link rel="stylesheet" href="layout-preview.css?v=scroll-preview">
@@ -1730,111 +1730,174 @@ gallery.render(figure, Array.from(figure.querySelectorAll('img'), image =&gt; ({
 }</code></pre>
   </div>
 </section>
-<section id="changelog" data-keywords="更新记录 更新日志 版本 变更 changelog release notes">
+<section id="changelog" data-accordion data-keywords="更新记录 更新日志 版本 变更 changelog release notes">
   <h1><span data-en="Changelog">更新记录</span></h1>
-  <!-- For each release, record the model used alongside the date and commit. -->
-  <h2><time datetime="2026-12-20">2026-12-20</time> <code>6a7cc2f</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span></h2>
-  <h3 data-en="Design system">设计系统</h3>
-  <dl class="accordion-spec">
-    <div>
-      <dt><a href="#overview" data-en="Getting Started →">入门 →</a></dt>
-      <dd data-en="The interactive Quiet Radicalism poster opens the overview, with shortcuts to sound, colour and components.">概览以「克制的先锋性」互动海报开场，可直接进入音效、色彩和组件。</dd>
+  <!-- Keep only the newest release open. Record its date, commit and model. -->
+  <details open>
+    <summary>
+      <h2><time datetime="2026-12-21">2026-12-21</time> <code>85d882b</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span>
+        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
+      </h2>
+    </summary>
+    <div class="detail">
+      <h3 data-en="Design system">设计系统</h3>
+      <dl class="accordion-spec">
+        <div>
+          <dt><a href="#chinese-wrapping" data-en="Chinese line breaks →">中文排版 →</a></dt>
+          <dd data-en="Adjust the column width to compare natural and balanced line breaks. New examples cover punctuation, phrase breaks in headings and mixed Chinese and English text.">拖动滑杆调整栏宽，对比自然换行与均衡换行。新增示例说明行首行尾标点、标题按意群断行和中英混排的处理方式。</dd>
+        </div>
+        <div>
+          <dt><a href="#brand-motion" data-en="Brand motion →">品牌动效 →</a></dt>
+          <dd data-en="Preview changes to the wordmark shimmer, logo rotation and how the five symbols spread out and regroup. Drag the timeline to inspect the opening frame by frame.">实时调整字标流光、标识旋转，以及五个符号展开与重新聚合的节奏。拖动时间轴可逐帧查看开场动画。</dd>
+        </div>
+        <div>
+          <dt><a href="#halo-playground" data-en="Halo playground →">光环实验区 →</a></dt>
+          <dd data-en="Adjust the scale and timing of the halo’s pulse, then fine-tune the blur and glow in the live preview.">调整光环的缩放幅度与呼吸节奏，实时预览模糊和发光效果。</dd>
+        </div>
+      </dl>
+      <h3 data-en="Across the site">全站体验</h3>
+      <dl class="accordion-spec">
+        <div>
+          <dt><a href="segway.html#finding-place" data-en="Body text →">正文排版 →</a></dt>
+          <dd data-en="Chinese paragraphs in case studies now wrap naturally to make better use of the column width. English paragraphs keep their existing line break rules.">案例页中文正文按栏宽自然换行，减少行尾不必要的留白。英文段落沿用原有换行规则。</dd>
+        </div>
+        <div>
+          <dt><a href="#case-variants" data-en="Mobile navigation →">移动端导航 →</a></dt>
+          <dd data-en="Fixed an overlap between the chapter menu and the first heading on mobile case study pages.">修复手机上案例页章节目录遮挡首个章节标题的问题。</dd>
+        </div>
+        <div>
+          <dt><a href="#components" data-en="Project cards →">项目卡片 →</a></dt>
+          <dd data-en="Adjusted the Volvo Cars caption for different screen widths and corrected the phone grip in the Tate Date cover. The design system examples now match the homepage.">调整 Volvo Cars 卡片在不同屏宽下的标题布局，修正 Tate Date 封面人物的持机手势，同步更新设计系统示例。</dd>
+        </div>
+      </dl>
     </div>
-    <div>
-      <dt><a href="#adoption" data-en="Design Tokens →">认识设计变量 →</a></dt>
-      <dd data-en="Change one colour to see two pages update together. The site diagram and code examples show how pages share design tokens.">改一个颜色，两张页面同步变化。配合网站架构图和代码示例，展示不同页面如何共用设计变量。</dd>
+  </details>
+  <details>
+    <summary>
+      <h2><time datetime="2026-12-20">2026-12-20</time> <code>6a7cc2f</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span>
+        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
+      </h2>
+    </summary>
+    <div class="detail">
+      <h3 data-en="Design system">设计系统</h3>
+      <dl class="accordion-spec">
+        <div>
+          <dt><a href="#overview" data-en="Getting Started →">入门 →</a></dt>
+          <dd data-en="The interactive Quiet Radicalism poster opens the overview, with shortcuts to sound, colour and components.">概览以「克制的先锋性」互动海报开场，可直接进入音效、色彩和组件。</dd>
+        </div>
+        <div>
+          <dt><a href="#adoption" data-en="Design Tokens →">认识设计变量 →</a></dt>
+          <dd data-en="Change one colour to see two pages update together. The site diagram and code examples show how pages share design tokens.">改一个颜色，两张页面同步变化。配合网站架构图和代码示例，展示不同页面如何共用设计变量。</dd>
+        </div>
+        <div>
+          <dt><a href="#brand-concept" data-en="Brand Identity →">品牌识别 →</a></dt>
+          <dd data-en="A bilingual film introduces the five design principles through the wordmark, halo and symbols. The guide shows how the identity adapts to three screen widths.">新增中英文品牌短片，用字标、光环和五个符号讲述设计原则。品牌应用可对照三个屏宽下的首页。</dd>
+        </div>
+        <div>
+          <dt><a href="#brand-sound" data-en="Sound Design →">音效设计 →</a></dt>
+          <dd data-en="Play the opening sound and compare the hover and selection notes for all five symbols. Each sample shows its waveform and duration.">可试听首页开场音，对比五个符号在悬停和选中时的音符。每段声音都附有波形和时长。</dd>
+        </div>
+        <div>
+          <dt><a href="#type-practice" data-en="Typography →">双语排版 →</a></dt>
+          <dd data-en="Case titles now use a single colour in both the examples and the live pages. Chinese headings in IASDR and YourServe wrap at phrase boundaries.">案例页与「实际应用」示例的标题统一为单色。IASDR 和 YourServe 的中文标题按短语换行。</dd>
+        </div>
+        <div>
+          <dt><a href="#layout" data-en="Layout →">布局与间距 →</a></dt>
+          <dd data-en="Compare live pages with their grids at different widths. Spacing examples show how margins, columns and gaps adapt to the screen.">可在不同屏宽下对照实页与栅格。间距示例展示页边距、分栏和栏间距如何随屏宽变化。</dd>
+        </div>
+        <div>
+          <dt><a href="#effects" data-en="Effects →">视觉效果 →</a></dt>
+          <dd data-en="Switch cover images to test the eight layers of progressive header blur and compare them with the solid background used when blur is unavailable.">切换封面即可检查页头的八层渐进模糊，并对比浏览器不支持模糊时的纯色背景。</dd>
+        </div>
+        <div>
+          <dt><a href="#motion" data-en="Motion →">动效 →</a></dt>
+          <dd data-en="Replay gallery entrances, header transitions and accordion animations, then compare them with reduced motion enabled.">可重播画廊入场、导航过渡和面板展开动效，并对比开启「减少动态效果」后的表现。</dd>
+        </div>
+        <div>
+          <dt><a href="#component-index" data-en="Components →">组件总览 →</a></dt>
+          <dd data-en="Filter components in a grid or list and open each example on the site. The previews now share a toolbar and cover buttons, sliders, project cards and accordions.">组件支持筛选、网格与列表切换，并可跳转到实页。按钮、滑杆、项目卡片和折叠面板等示例统一了预览工具栏。</dd>
+        </div>
+      </dl>
+      <h3 data-en="Across the site">全站体验</h3>
+      <dl class="accordion-spec">
+        <div>
+          <dt><a href="index.html#hero" data-en="Homepage →">首页交互 →</a></dt>
+          <dd data-en="Light follows the pointer across the typed headline. Select the headline to open the dial, then explore the five principles through movement and sound.">首页标题逐字出现，光晕跟随指针移动。点击标题打开自适应圆盘，通过动效和声音探索五条设计原则。</dd>
+        </div>
+        <div>
+          <dt><a href="#site-navigation" data-en="Navigation →">导航与搜索 →</a></dt>
+          <dd data-en="The site opens in English by default. Switch to Chinese in the header and keep that language as you follow links. Search in either language for projects, chapters and design tokens.">网站默认显示英文，可在右上角切换中文，站内跳转沿用所选语言。用中英文都能搜索项目、章节和设计变量。</dd>
+        </div>
+        <div>
+          <dt><a href="#components" data-en="Project Cards →">项目卡片 →</a></dt>
+          <dd data-en="Segway-Ninebot has an ASCII cover and Volvo pairs the designer and researcher roles. New covers for ÆFFECT, Tate Date, YourServe and Pet Air Transport adapt to screen width.">九号换上 ASCII 封面，Volvo 并列呈现设计师与研究者两种角色。ÆFFECT、Tate Date、YourServe 和宠物航空运输项目更新了响应式封面。</dd>
+        </div>
+        <div>
+          <dt><a href="#video-player" data-en="Video Player →">视频播放器 →</a></dt>
+          <dd data-en="A floating volume slider keeps the full timeline visible. Playback controls support touch and keyboard input across the brand film, case studies and Interests.">悬浮音量滑杆保留完整时间轴。品牌短片、案例和兴趣页共用播放器，支持触屏与键盘操作。</dd>
+        </div>
+        <div>
+          <dt><a href="#logo-wall" data-en="Logos and Footer →">标识与页脚 →</a></dt>
+          <dd data-en="Brand and institution logos now sit above the contact section in their own grid. The contact area responds to the pointer and switches to one column on narrow screens.">品牌与机构标识独立成组，在联系区上方按栅格对齐。页脚光晕跟随指针，窄屏时联系区改为单栏。</dd>
+        </div>
+        <div>
+          <dt><a href="#type" data-en="Loading →">资源加载 →</a></dt>
+          <dd data-en="The Chinese homepage preloads MiSans and caches it for 30 days. Case studies share a versioned stylesheet for design tokens. The site build includes only public assets and streams ASCII Art from R2.">中文首页预加载 MiSans，字体缓存 30 天。案例页共用带版本号的设计变量样式表。网站构建只打包公开资源，ASCII Art 视频从 R2 加载。</dd>
+        </div>
+      </dl>
+      <h3 data-en="Projects and writing">项目与文章</h3>
+      <dl class="accordion-spec">
+        <div>
+          <dt><a href="segway.html#project-index" data-en="Ninebot →">九号 →</a></dt>
+          <dd data-en="Seven research projects now share an index, method cards, tabbed copy panels and galleries. Restored 18 reviewed research images.">补齐七个研究项目，整合项目索引、方法卡片、分栏复制面板与画廊，恢复 18 张已审核的研究配图。</dd>
+        </div>
+        <div>
+          <dt><a href="iasdr.html" data-en="IASDR 2025 →">IASDR 2025 →</a></dt>
+          <dd data-en="The light homepage card and dark case cover share an animated ASCII matrix. The article traces the evidence behind HMI decisions from fieldwork through the Triple Diamond to a dashboard prototype.">首页浅色卡片与案例深色头图共用 ASCII 矩阵动效。正文从研究现场、三钻石框架到仪表盘原型，串起车载交互设计的决策依据。</dd>
+        </div>
+        <div>
+          <dt><a href="aeffect.html#ae-reader" data-en="ÆFFECT →">ÆFFECT →</a></dt>
+          <dd data-en="Read the journal in spreads on desktop or one page at a time on mobile. Switch covers, jump to a page or enlarge a detail.">新增在线阅读器，桌面端跨页阅读，手机端逐页浏览。可切换封面、跳页和放大查看细节。</dd>
+        </div>
+        <div>
+          <dt><a href="portfolio-journal.html" data-en="Design Journal →">设计手记 →</a></dt>
+          <dd data-en="Designing a Living Archive revisits the site rebuild, from building a design system with AI to deciding when the dial should give way to the headline.">《设计一个持续生长的个人档案》回顾网站重建过程，从与 AI 共建设计系统，到决定何时让圆盘退场、让标题成为焦点。</dd>
+        </div>
+        <div>
+          <dt><a href="isdin.html" data-en="YourServe →">YourServe →</a></dt>
+          <dd data-en="The court illustration now uses different crops for desktop and mobile screens.">球场配图分别适配桌面和手机，在窄屏上使用独立构图。</dd>
+        </div>
+        <div>
+          <dt><a href="bosch.html#career-film" data-en="Case Films →">案例视频 →</a></dt>
+          <dd data-en="Added the Bosch Career+ concept film and a video showing a pet carrier sensor connected to a phone.">新增 Bosch Career+ 概念短片，以及宠物航空箱传感器与手机联动的实测视频。</dd>
+        </div>
+        <div>
+          <dt><a href="interest.html#why-we-design" data-en="Interests →">兴趣 →</a></dt>
+          <dd data-en="The IXDC 2026 video replaces three stills in As AI Gets Faster, Let’s Remember Why We Design.">《当 AI 越来越快，别忘了我们为什么做设计》用 IXDC 2026 视频替换了三张静态图片。</dd>
+        </div>
+      </dl>
     </div>
-    <div>
-      <dt><a href="#brand-concept" data-en="Brand Identity →">品牌识别 →</a></dt>
-      <dd data-en="A bilingual film introduces the five design principles through the wordmark, halo and symbols. The guide shows how the identity adapts to three screen widths.">新增中英文品牌短片，用字标、光环和五个符号讲述设计原则。品牌应用可对照三个屏宽下的首页。</dd>
+  </details>
+  <details>
+    <summary>
+      <h2><time datetime="2026-12-16">2026-12-16</time> <code>05dc422</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span>
+        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
+      </h2>
+    </summary>
+    <div class="detail">
+      <p data-en="Added five design principles and aligned header transitions.">加入五条设计原则，统一顶部导航动效。</p>
     </div>
-    <div>
-      <dt><a href="#brand-sound" data-en="Sound Design →">音效设计 →</a></dt>
-      <dd data-en="Play the opening sound and compare the hover and selection notes for all five symbols. Each sample shows its waveform and duration.">可试听首页开场音，对比五个符号在悬停和选中时的音符。每段声音都附有波形和时长。</dd>
+  </details>
+  <details>
+    <summary>
+      <h2><time datetime="2026-12-15">2026-12-15</time> <code>d526720</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span>
+        <img class="expand-icon" src="assets/figma/f7c7c.svg" width="13" height="13" alt="">
+      </h2>
+    </summary>
+    <div class="detail">
+      <p data-en="Added bilingual documentation and shared progressive blur.">引入双语设计文档和共用的渐进模糊导航。</p>
     </div>
-    <div>
-      <dt><a href="#type-practice" data-en="Typography →">双语排版 →</a></dt>
-      <dd data-en="Case titles now use a single colour in both the examples and the live pages. Chinese headings in IASDR and YourServe wrap at phrase boundaries.">案例页与「实际应用」示例的标题统一为单色。IASDR 和 YourServe 的中文标题按短语换行。</dd>
-    </div>
-    <div>
-      <dt><a href="#layout" data-en="Layout →">布局与间距 →</a></dt>
-      <dd data-en="Compare live pages with their grids at different widths. Spacing examples show how margins, columns and gaps adapt to the screen.">可在不同屏宽下对照实页与栅格。间距示例展示页边距、分栏和栏间距如何随屏宽变化。</dd>
-    </div>
-    <div>
-      <dt><a href="#effects" data-en="Effects →">视觉效果 →</a></dt>
-      <dd data-en="Switch cover images to test the eight layers of progressive header blur and compare them with the solid background used when blur is unavailable.">切换封面即可检查页头的八层渐进模糊，并对比浏览器不支持模糊时的纯色背景。</dd>
-    </div>
-    <div>
-      <dt><a href="#motion" data-en="Motion →">动效 →</a></dt>
-      <dd data-en="Replay gallery entrances, header transitions and accordion animations, then compare them with reduced motion enabled.">可重播画廊入场、导航过渡和面板展开动效，并对比开启「减少动态效果」后的表现。</dd>
-    </div>
-    <div>
-      <dt><a href="#component-index" data-en="Components →">组件总览 →</a></dt>
-      <dd data-en="Filter components in a grid or list and open each example on the site. The previews now share a toolbar and cover buttons, sliders, project cards and accordions.">组件支持筛选、网格与列表切换，并可跳转到实页。按钮、滑杆、项目卡片和折叠面板等示例统一了预览工具栏。</dd>
-    </div>
-  </dl>
-  <h3 data-en="Across the site">全站体验</h3>
-  <dl class="accordion-spec">
-    <div>
-      <dt><a href="index.html#hero" data-en="Homepage →">首页交互 →</a></dt>
-      <dd data-en="Light follows the pointer across the typed headline. Select the headline to open the dial, then explore the five principles through movement and sound.">首页标题逐字出现，光晕跟随指针移动。点击标题打开自适应圆盘，通过动效和声音探索五条设计原则。</dd>
-    </div>
-    <div>
-      <dt><a href="#site-navigation" data-en="Navigation →">导航与搜索 →</a></dt>
-      <dd data-en="The site opens in English by default. Switch to Chinese in the header and keep that language as you follow links. Search in either language for projects, chapters and design tokens.">网站默认显示英文，可在右上角切换中文，站内跳转沿用所选语言。用中英文都能搜索项目、章节和设计变量。</dd>
-    </div>
-    <div>
-      <dt><a href="#components" data-en="Project Cards →">项目卡片 →</a></dt>
-      <dd data-en="Segway-Ninebot has an ASCII cover and Volvo pairs the designer and researcher roles. New covers for ÆFFECT, Tate Date, YourServe and Pet Air Transport adapt to screen width.">九号换上 ASCII 封面，Volvo 并列呈现设计师与研究者两种角色。ÆFFECT、Tate Date、YourServe 和宠物航空运输项目更新了响应式封面。</dd>
-    </div>
-    <div>
-      <dt><a href="#video-player" data-en="Video Player →">视频播放器 →</a></dt>
-      <dd data-en="A floating volume slider keeps the full timeline visible. Playback controls support touch and keyboard input across the brand film, case studies and Interests.">悬浮音量滑杆保留完整时间轴。品牌短片、案例和兴趣页共用播放器，支持触屏与键盘操作。</dd>
-    </div>
-    <div>
-      <dt><a href="#logo-wall" data-en="Logos and Footer →">标识与页脚 →</a></dt>
-      <dd data-en="Brand and institution logos now sit above the contact section in their own grid. The contact area responds to the pointer and switches to one column on narrow screens.">品牌与机构标识独立成组，在联系区上方按栅格对齐。页脚光晕跟随指针，窄屏时联系区改为单栏。</dd>
-    </div>
-    <div>
-      <dt><a href="#type" data-en="Loading →">资源加载 →</a></dt>
-      <dd data-en="The Chinese homepage preloads MiSans and caches it for 30 days. Case studies share a versioned stylesheet for design tokens. The site build includes only public assets and streams ASCII Art from R2.">中文首页预加载 MiSans，字体缓存 30 天。案例页共用带版本号的设计变量样式表。网站构建只打包公开资源，ASCII Art 视频从 R2 加载。</dd>
-    </div>
-  </dl>
-  <h3 data-en="Projects and writing">项目与文章</h3>
-  <dl class="accordion-spec">
-    <div>
-      <dt><a href="segway.html#project-index" data-en="Ninebot →">九号 →</a></dt>
-      <dd data-en="Seven research projects now share an index, method cards, tabbed copy panels and galleries. Restored 18 reviewed research images.">补齐七个研究项目，整合项目索引、方法卡片、分栏复制面板与画廊，恢复 18 张已审核的研究配图。</dd>
-    </div>
-    <div>
-      <dt><a href="iasdr.html" data-en="IASDR 2025 →">IASDR 2025 →</a></dt>
-      <dd data-en="The light homepage card and dark case cover share an animated ASCII matrix. The article traces the evidence behind HMI decisions from fieldwork through the Triple Diamond to a dashboard prototype.">首页浅色卡片与案例深色头图共用 ASCII 矩阵动效。正文从研究现场、三钻石框架到仪表盘原型，串起车载交互设计的决策依据。</dd>
-    </div>
-    <div>
-      <dt><a href="aeffect.html#ae-reader" data-en="ÆFFECT →">ÆFFECT →</a></dt>
-      <dd data-en="Read the journal in spreads on desktop or one page at a time on mobile. Switch covers, jump to a page or enlarge a detail.">新增在线阅读器，桌面端跨页阅读，手机端逐页浏览。可切换封面、跳页和放大查看细节。</dd>
-    </div>
-    <div>
-      <dt><a href="portfolio-journal.html" data-en="Design Journal →">设计手记 →</a></dt>
-      <dd data-en="Designing a Living Archive revisits the site rebuild, from building a design system with AI to deciding when the dial should give way to the headline.">《设计一个持续生长的个人档案》回顾网站重建过程，从与 AI 共建设计系统，到决定何时让圆盘退场、让标题成为焦点。</dd>
-    </div>
-    <div>
-      <dt><a href="isdin.html" data-en="YourServe →">YourServe →</a></dt>
-      <dd data-en="The court illustration now uses different crops for desktop and mobile screens.">球场配图分别适配桌面和手机，在窄屏上使用独立构图。</dd>
-    </div>
-    <div>
-      <dt><a href="bosch.html#career-film" data-en="Case Films →">案例视频 →</a></dt>
-      <dd data-en="Added the Bosch Career+ concept film and a video showing a pet carrier sensor connected to a phone.">新增 Bosch Career+ 概念短片，以及宠物航空箱传感器与手机联动的实测视频。</dd>
-    </div>
-    <div>
-      <dt><a href="interest.html#why-we-design" data-en="Interests →">兴趣 →</a></dt>
-      <dd data-en="The IXDC 2026 video replaces three stills in As AI Gets Faster, Let’s Remember Why We Design.">《当 AI 越来越快，别忘了我们为什么做设计》用 IXDC 2026 视频替换了三张静态图片。</dd>
-    </div>
-  </dl>
-  <h2><time datetime="2026-12-16">2026-12-16</time> <code>05dc422</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span></h2>
-  <p data-en="Added five design principles and aligned header transitions.">加入五条设计原则，统一顶部导航动效。</p>
-  <h2><time datetime="2026-12-15">2026-12-15</time> <code>d526720</code> <span class="release-model"><span data-en="Model">模型</span> 6.3 Astra</span></h2>
-  <p data-en="Added bilingual documentation and shared progressive blur.">引入双语设计文档和共用的渐进模糊导航。</p>
+  </details>
 </section>
     </main>
     <aside class="token-preview" hidden>
