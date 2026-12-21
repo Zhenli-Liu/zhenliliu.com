@@ -1,9 +1,11 @@
 """Regenerate the static site headers, or verify them with --check."""
+from hashlib import sha256
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+CONTRAST_VERSION = sha256((ROOT / "nav-contrast.js").read_bytes()).hexdigest()[:12]
 PAGES = (
     "index", "palette-header", "about", "interest", "design-system", "segway", "volvo",
     "iasdr", "portfolio-journal", "aeffect", "tate", "boeing", "bosch", "isdin",
@@ -27,6 +29,7 @@ def make_header(page):
             f'{SEARCH_ICON}</button>'
         )
     return (template.replace("{{theme}}", theme).replace("{{search}}", search)
+            .replace("{{contrast_version}}", CONTRAST_VERSION)
             .replace("{{design_target}}", "#overview" if page == "design-system" else "design-system.html")
             .replace("{{design_label}}", "设计系统" if page == "design-system" else "Design System"))
 

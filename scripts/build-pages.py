@@ -66,7 +66,7 @@ def main():
     files = {p for p in files if public_file(p)}
     if Path('index.html') not in files:
         sys.exit('Missing index.html')
-    subprocess.run([sys.executable, 'scripts/sync-search.py', '--check'], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, 'scripts/sync-site.py', '--check'], cwd=ROOT, check=True)
     if OUT.is_symlink() or (OUT.exists() and any(OUT.iterdir())):
         sys.exit('Use a fresh checkout or move the existing dist/ aside before building.')
     for path in sorted(files):
