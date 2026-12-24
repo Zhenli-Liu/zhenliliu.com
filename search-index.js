@@ -32,7 +32,7 @@ const portfolioSearchIndex = [
   ["chapter", "portfolio-journal#motion", "Experiencing the principles", "让设计哲学被感知", "五个符号 设计哲学 设计原则 声音 音效 音符 横排 圆盘 动效 品牌 克制 系统 思考 共情 意图 sound design notes five symbols dial design philosophy Silk orbit branding", "Design journal"],
   ["chapter", "portfolio-journal#directions", "The homepage", "首页取舍", "首页取舍 四版 原型 圆盘 设计宣言 动效 时间轴 homepage prototypes dial statement timing", "Design journal"],
   ["chapter", "portfolio-journal#type-check", "Reading on mobile", "手机阅读", "手机阅读 共情 读者 换行 断行 设计研究体系 九号 字号 排版 人机协作 mobile reading empathy typography line breaks Segway", "Design journal"],
-  ["project", "aeffect", "Emergence: ÆFFECT, the Stories", "Emergence: ÆFFECT, the Stories", "ÆFFECT aeffect 书籍 出版 平面设计 editorial publishing print book graphic design CSM", "ÆFFECT"],
+  ["project", "aeffect", "Emergence: ÆFFECT, the Stories", "Emergence: ÆFFECT, the Stories", "ÆFFECT aeffect 杂志 期刊 书籍 出版 平面设计 magazine journal of innovation management editorial publishing print book graphic design CSM", "ÆFFECT"],
   ["chapter", "aeffect#chapter-1", "Background", "项目背景", "", "ÆFFECT"],
   ["chapter", "aeffect#chapter-2", "Showcase", "展示与传播", "", "ÆFFECT"],
   ["project", "tate", "Tate Date - UX for Museum", "Tate Date — 博物馆用户体验", "Tate Date 泰特 美术馆 艺术 art museum culture dating Hinge UX service design 服务设计 用户研究 user research", "Tate Date"],

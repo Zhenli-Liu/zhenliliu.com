@@ -41,7 +41,7 @@ projects = {
     'volvo': ('Volvo Cars', '沃尔沃 汽车 出行 mobility HMI user research 用户研究 UX 设计研究 design research'),
     'iasdr': ('IASDR', 'HMI 车机 汽车 出行 mobility paper 论文 academic design research 设计研究'),
     'portfolio-journal': ('Design journal', '个人档案 设计系统 双语 personal design system AI 人机协作 设计手记 个人网站 作品集 升级 改版 方法论 品牌 human AI collaboration portfolio redesign website branding'),
-    'aeffect': ('ÆFFECT', 'aeffect 书籍 出版 平面设计 editorial publishing print book graphic design CSM'),
+    'aeffect': ('ÆFFECT', 'aeffect 杂志 期刊 书籍 出版 平面设计 magazine journal of innovation management editorial publishing print book graphic design CSM'),
     'tate': ('Tate Date', '泰特 美术馆 艺术 art museum culture dating Hinge UX service design 服务设计 用户研究 user research'),
     'isdin': ('ISDIN', '怡思丁 防晒 网球 可持续 sunscreen sustainability tennis service design 服务设计'),
     'boeing': ('Boeing', '波音 航空 宠物 托运 aviation pets flight travel service design 服务设计'),
