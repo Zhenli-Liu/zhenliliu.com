@@ -1,6 +1,4 @@
 const header=document.querySelector('.home-header');
-const menu=document.querySelector('.menu-button');
-const nav=document.querySelector('#site-nav');
 const chapters=[...document.querySelectorAll('.chapter')];
 const links=[...document.querySelectorAll('.toc a[href]')];
 const toc=document.querySelector('.toc');
@@ -23,25 +21,7 @@ toc.addEventListener('click', event => {
 let scheduled=false;
 
 function update(){header.classList.toggle('scrolled',scrollY>0);let active=chapters[0];for(const chapter of chapters){if(chapter.getBoundingClientRect().top<=innerHeight*.35)active=chapter}for(const link of links){const selected=link.hash===`#${active.id}`;link.classList.toggle('active',selected);if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}scheduled=false}
-addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',()=>{if(innerWidth>640)closeMenu();update()});
-const headerRight = header.querySelector('.header-right');
-function toggleMenu(open) {
-  nav.classList.toggle('open', open);
-  headerRight.classList.toggle('menu-open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-}
-function closeMenu() { toggleMenu(false); }
-menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
-document.addEventListener('click', event => {
-  if (!headerRight.contains(event.target)) closeMenu();
-});
-addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    closeMenu();
-    menu.focus();
-  }
-});
+addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);
 update();
 
 const languageSwitch = header.querySelector('.language-toggle');
@@ -70,9 +50,7 @@ function setLanguage(language,keepPosition=true){
  languageSwitch.lang = lang === 'zh' ? 'en' : 'zh';
  languageSwitch.setAttribute('aria-label', switchLabel);
  languageSwitch.title = switchLabel;
- header.querySelector('#open-search').setAttribute('aria-label', lang === 'zh' ? '搜索全站' : 'Search portfolio');
  syncPortfolioLinks(lang);
- closeMenu();
  if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView({behavior:'instant',block:'start'}));
  requestAnimationFrame(update);
 }

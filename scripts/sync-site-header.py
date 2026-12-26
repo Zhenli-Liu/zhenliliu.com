@@ -11,12 +11,22 @@ PAGES = (
     "iasdr", "portfolio-journal", "aeffect", "tate", "boeing", "bosch", "isdin",
 )
 HEADER = re.compile(r'<header class="home-header\b.*?</header>', re.S)
+SKIP = re.compile(r'<a class="skip" href="#main">.*?</a>', re.S)
+SKIP_LINK = ('<a class="skip" href="#main"><span data-en="Skip to content" '
+             'data-zh="跳至正文">Skip to content</span></a>')
 SEARCH_ICON = '<img src="assets/search.svg" width="22" height="22" alt="">'
 
 
 def make_header(page):
     template = (ROOT / "templates/site-header.html").read_text().strip()
     theme = (ROOT / "templates/site-header-theme.html").read_text().strip() if page in ("index", "palette-header") else ""
+    # Generate the current page once. Both clean URLs and .html previews use this markup.
+    if page in ("index", "interest", "about"):
+        href = f'href="{page}.html"'
+        before, nav = template.split('<nav ', 1)
+        template = before + '<nav ' + nav.replace(href, href + ' aria-current="page"', 1)
+        if template.count('aria-current="page"') != 1:
+            raise ValueError(f'Missing navigation link for {page}')
     if page == "palette-header":  # Small embedded palette sample opens in the top frame.
         search = (
             '<a id="open-search" href="design-system.html#search" aria-label="Search portfolio">'
@@ -43,6 +53,11 @@ def main():
         revised, count = HEADER.subn(lambda _: make_header(name), source)
         if count != 1:
             raise SystemExit(f"Expected one site header in {path.name}, found {count}.")
+        if name != "palette-header":
+            skip = SKIP_LINK.replace('>Skip to content<', '>跳至正文<') if name == "design-system" else SKIP_LINK
+            revised, count = SKIP.subn(skip, revised)
+            if count != 1:
+                raise SystemExit(f"Expected one skip link in {path.name}.")
         if name != "palette-header" and 'src="site-search.js"' not in revised:
             revised = revised.replace("</head>", '<link rel="stylesheet" href="site-search.css">'
                                       '<script defer src="search-index.js"></script>'

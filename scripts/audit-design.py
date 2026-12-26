@@ -86,11 +86,15 @@ def inventory(details):
     reader_links = [normpath('assets/ninebot/' + path) for path in reader.styles]
     groups = {name: Counter() for name in GROUPS}
     overrides, widths, evidence = Counter(), Counter(), []
+    shadows = []
     for path, source in css.items():
         widths.update(re.findall(r'\b(?:min|max)-width\s*:\s*([\d.]+px)\s*\)', source))
         for line, key, value in declarations(source):
             if re.search(r'!\s*important\b', value, re.I):
                 overrides[path] += 1
+            if (path != TOKEN_FILE and key in tokens
+                    and (key.startswith(('--type-', '--space-')) or key == '--header-height')):
+                shadows.append(f'{path}:{line} {key}')
             if path == TOKEN_FILE or key.startswith('--'):
                 continue
             group = next((g for g, pat in GROUPS.items() if re.fullmatch(pat, key)), None)
@@ -105,7 +109,7 @@ def inventory(details):
         'files': Counter(Path(p).suffix for p in sources),
         'tokens': len(tokens), 'copy_names': len(copies),
         'copies_outside_tokens': sorted(copies - tokens),
-        'roles_outside_tokens': sorted(roles - tokens),
+        'roles_outside_tokens': sorted(roles - tokens), 'shared_token_overrides': shadows,
         'pages': pages, 'reader': dict(reader.counts, styles=reader_links),
         'missing_styles': sorted((set(linked) | set(reader_links)) - set(files)),
         'no_direct_link': sorted(set(css) - set(linked)),
@@ -116,7 +120,54 @@ def inventory(details):
     }
 
 
+def luminance(colour):
+    if not re.fullmatch(r'#[0-9a-fA-F]{6}', colour):
+        raise ValueError(f'Expected a six-digit navigation colour, got {colour}')
+    rgb = [int(colour[i:i+2], 16) / 255 for i in (1, 3, 5)]
+    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
+    return sum(x * weight for x, weight in zip(linear, (.2126, .7152, .0722)))
+
+
+def check(data):
+    """Catch missing roles, local copies of shared typography and unreadable navigation."""
+    for name in ('missing_styles', 'copies_outside_tokens', 'roles_outside_tokens', 'shared_token_overrides'):
+        if data[name]:
+            raise SystemExit(f'{name}: {data[name]}')
+    css = clean((ROOT / TOKEN_FILE).read_text())
+    tokens = {key: value for _, key, value in declarations(css)}
+
+    def colour(key):
+        seen = set()
+        while key not in seen:
+            seen.add(key)
+            value = tokens[key]
+            ref = re.fullmatch(r'var\((--[\w-]+)\)', value)
+            if not ref:
+                return luminance(value)
+            key = ref[1]
+        raise SystemExit(f'Circular reference in {key}')
+
+    ratios = []
+    for background, names in [
+        (colour('--color-surface'), ('works-on-light', 'interests-on-light', 'about')),
+        (luminance('#111115'), ('works', 'interests', 'about-on-dark')),
+    ]:
+        for name in names:
+            ink = colour('--color-nav-' + name)
+            ratio = (max(ink, background) + .05) / (min(ink, background) + .05)
+            if ratio < 4.5:
+                raise SystemExit(f'Low navigation contrast for {name}: {ratio:.2f}')
+            ratios.append(f'{ratio:.2f}')
+    print('Design references verified. Navigation contrast (light / dark):', ', '.join(ratios))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--details', action='store_true', help='Include link order and CSS source locations')
-    print(json.dumps(inventory(parser.parse_args().details), ensure_ascii=False, indent=2))
+    parser.add_argument('--check', action='store_true', help='Validate shared tokens, styles and navigation colours')
+    args = parser.parse_args()
+    data = inventory(args.details)
+    if args.check:
+        check(data)
+    else:
+        print(json.dumps(data, ensure_ascii=False, indent=2))

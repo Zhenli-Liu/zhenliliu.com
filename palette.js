@@ -44,7 +44,7 @@ function setupPalette(panel, en, renderToken) {
     const viewport = Math.max(820,width)
     frame.style.width = viewport+'px'
     frame.style.transform = 'scale('+width/viewport+')'
-    frame.parentElement.style.height = 64*width/viewport+'px'
+    frame.parentElement.style.height = frame.offsetHeight*width/viewport+'px'
   }).observe(frame.parentElement)
 
   function draw(role,stage) {

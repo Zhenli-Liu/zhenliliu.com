@@ -90,7 +90,7 @@
   .about-page .experience .date {grid-column: 2; grid-row: 1; white-space: nowrap;}
   .about-page .experience .role {grid-column: 1; grid-row: 1 / span 2;}
   .about-page .experience .expand-icon {grid-column: 2; grid-row: 2; justify-self: end;}
-  .about-page .case-colophon {padding-top: 64px;}
+  .about-page .case-colophon {padding-top: var(--space-16);}
 }
 
 body.site-page.about-page { --color-canvas: #f7f7f7; }

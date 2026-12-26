@@ -21,17 +21,55 @@ document.addEventListener('click', event => {
   const link = event.target.closest('.home-header :is(.brand,.nav-work)')
   if (!link) return
 
-  const destination = new URL(link.href)
-  const current = new URL(location.href)
-  current.hash = ''
-  if (destination.href !== current.href) return
+  if (!document.querySelector('.home-header .nav-work[aria-current="page"]')) return
 
   event.preventDefault()
-  history.replaceState(history.state, '', destination.href)
+  const current = new URL(location.href)
+  current.hash = ''
+  history.replaceState(history.state, '', current)
   window.scrollTo({ top: 0, behavior: 'instant' })
 })
 
 document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header.home-header')
+  if (header) {
+    const nav = header.querySelector('.site-nav')
+    const button = header.querySelector('.menu-button')
+    const tools = header.querySelector('.header-right')
+    const brand = header.querySelector('.brand')
+    const search = header.querySelector('#open-search')
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true'
+    function showMenu(open) {
+      const zh = document.documentElement.lang.startsWith('zh')
+      nav.classList.toggle('open', open)
+      tools.classList.toggle('menu-open', open)
+      button.setAttribute('aria-expanded', String(open))
+      button.setAttribute('aria-label', zh
+        ? (open ? '关闭导航' : '打开导航')
+        : (open ? 'Close navigation' : 'Open navigation'))
+    }
+    function translateHeader() {
+      const zh = document.documentElement.lang.startsWith('zh')
+      brand.setAttribute('aria-label', zh ? 'Zhenli Liu · 首页' : 'Zhenli Liu · Home')
+      nav.setAttribute('aria-label', zh ? '主导航' : 'Main navigation')
+      search.setAttribute('aria-label', zh ? '搜索全站' : 'Search portfolio')
+      showMenu(false)
+    }
+    translateHeader()
+    new MutationObserver(translateHeader).observe(document.documentElement, { attributeFilter: ['lang'] })
+    button.addEventListener('click', () => showMenu(!isOpen()))
+    document.addEventListener('click', event => {
+      if (isOpen() && !button.contains(event.target)) showMenu(false)
+    })
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && isOpen()) {
+        showMenu(false)
+        button.focus()
+      }
+    })
+    matchMedia('(max-width: 640px)').addEventListener('change', () => showMenu(false))
+  }
+
   if (!document.body.hasAttribute('data-case') && !document.querySelector('.docs-sidebar')) return
 
   const button = document.createElement('button')

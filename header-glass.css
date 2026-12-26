@@ -1,7 +1,7 @@
 .glass-header {
   position: sticky;
   top: 0;
-  height: 64px;
+  height: var(--header-height);
   background: transparent;
   /* Only the eight masked layers should blur the backdrop. */
   -webkit-backdrop-filter: none;
@@ -13,12 +13,12 @@
   position: relative;
   max-width: 1440px;
   margin: auto;
-  padding-inline: 40px;
-  height: 64px;
+  padding-inline: var(--space-10);
+  height: var(--header-height);
 }
 .glass-header .brand img { border-radius: 50%; }
 @media (max-width: 799px) {
-  .glass-header > :last-child { padding-inline: 24px; }
+  .glass-header > :last-child { padding-inline: var(--space-6); }
 }
 /* Overlap adjacent blur bands across the height of the sticky header. */
 .header-blur, .header-blur > span {
@@ -60,9 +60,9 @@
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding-inline: 16px 7px;
+  gap: var(--space-3);
+  min-height: var(--control-min);
+  padding-inline: var(--space-4) 7px;
   white-space: nowrap;
   font: 300 15px/22px var(--font-body);
 }
@@ -88,7 +88,7 @@
 }
 @media (max-width: 700px) {
   .home-page .header-right, .home-page .site-nav { gap: 14px; }
-  .home-header .design-system-link { font-size: 14px; gap: 8px; padding-left: 10px; }
+  .home-header .design-system-link { font-size: 14px; gap: var(--space-2); padding-left: 10px; }
 }
 @media (min-width: 541px) and (max-width: 600px) {
   .home-page .header-right, .home-page .site-nav { gap: 10px; }

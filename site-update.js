@@ -1,66 +1,22 @@
 (() => {
   const $ = selector => document.querySelector(selector);
-  const trigger = $('.language-toggle, .language-trigger'), options = $('.language-options');
-  const menu = $('.menu-button'), nav = $('.site-nav'), header = $('.header-right');
+  const trigger = $('.language-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const preferred = new URLSearchParams(location.search).get('lang');
 
-  function closeLanguage() { if (!options) return; options.hidden = true; trigger.setAttribute('aria-expanded', 'false'); }
-  function closeMenu() {
-    nav.classList.remove('open'); header.classList.remove('menu-open');
-    menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open navigation');
-    closeLanguage();
-  }
   function setLanguage(value) {
     const lang = value === 'zh' ? 'zh' : 'en';
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('[data-en][data-zh]').forEach(node => { node.textContent = node.dataset[lang]; });
-    $('#open-search')?.setAttribute('aria-label', lang === 'zh' ? '搜索全站' : 'Search portfolio');
-    if (options) {
-      $('#current-language').textContent = lang === 'zh' ? '中' : 'EN';
-    } else {
-      trigger.textContent = lang === 'zh' ? 'EN' : '中';
-      trigger.lang = lang === 'zh' ? 'en' : 'zh';
-      trigger.title = lang === 'zh' ? 'Switch to English' : '切换到中文';
-      trigger.setAttribute('aria-label', trigger.title);
-    }
-    options?.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLang === lang)));
+    trigger.textContent = lang === 'zh' ? 'EN' : '中';
+    trigger.lang = lang === 'zh' ? 'en' : 'zh';
+    trigger.title = lang === 'zh' ? 'Switch to English' : '切换到中文';
+    trigger.setAttribute('aria-label', trigger.title);
     const current = new URL(location.href); current.searchParams.set('lang', lang);
     history.replaceState(null, '', current);
     syncPortfolioLinks(lang);
-    closeLanguage();
   }
-  trigger.addEventListener('click', () => {
-    if (!options) {
-      closeMenu();
-      setLanguage(document.documentElement.lang === 'en' ? 'zh' : 'en');
-      return;
-    }
-    const open = options.hidden; options.hidden = !open; trigger.setAttribute('aria-expanded', String(open));
-  });
-  options?.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { setLanguage(button.dataset.setLang); trigger.focus(); }));
-  menu.addEventListener('click', () => {
-    const open = !nav.classList.contains('open');
-    nav.classList.toggle('open', open); header.classList.toggle('menu-open', open);
-    menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    closeLanguage();
-  });
-  matchMedia('(max-width: 640px)').addEventListener('change', closeMenu);
-  nav.addEventListener('click', closeMenu);
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.language')) closeLanguage();
-    if (!event.target.closest('.header-right')) closeMenu();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (options && !options.hidden) { closeLanguage(); trigger.focus(); }
-    else if (nav.classList.contains('open')) { closeMenu(); menu.focus(); }
-  });
-  matchMedia('(max-width:640px)').addEventListener('change', closeMenu);
-  const currentPage = location.pathname.split('/').pop();
-  nav.querySelectorAll('a').forEach(link => {
-    if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
-  });
+  trigger.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'zh' : 'en'));
   setLanguage(preferred);
 
   // Type the name once; never erase or restart completed text.

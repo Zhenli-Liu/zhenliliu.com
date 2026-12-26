@@ -151,7 +151,6 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 
 /* Extend the hero surface behind the sticky header without moving its content. */
 .home-page .home-header {
-  --header-height: 64px;
   height: var(--header-height);
   background: transparent;
   -webkit-backdrop-filter: none;
@@ -164,7 +163,7 @@ html[lang=zh-CN] .site-page .footer-inner h2{font-weight:400}
 .home-page .identity::before {
   content: "";
   position: absolute;
-  inset: -64px 0 100%;
+  inset: calc(-1 * var(--header-height)) 0 100%;
   background: inherit;
   pointer-events: none;
 }

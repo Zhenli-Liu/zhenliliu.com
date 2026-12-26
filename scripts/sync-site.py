@@ -19,6 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Report stale files without writing")
     check = parser.parse_args().check
+    subprocess.run([sys.executable, str(ROOT / "scripts/audit-design.py"), "--check"], cwd=ROOT, check=True)
     for step in STEPS:
         command = [sys.executable, str(ROOT / "scripts" / step)]
         if check:

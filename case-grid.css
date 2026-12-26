@@ -7,7 +7,7 @@ body[data-case] .case-grid-pilot {
   width: 100%;
   max-width: var(--layout-max);
   margin-inline: auto;
-  padding: var(--space-16) var(--case-gutter) 0;
+  padding: var(--header-height) var(--case-gutter) 0;
   background: var(--color-canvas);
 }
 .case-grid-pilot .full-bleed-art {
@@ -57,7 +57,7 @@ html[lang] body[data-case] .case-grid-pilot > .reading-layout {
   display: grid;
   grid-template-columns: var(--case-grid);
   gap: var(--case-gap);
-  margin: clamp(28px, 3vw, 48px) 0 0;
+  margin: var(--space-case-reading) 0 0;
   align-items: start;
 }
 .case-grid-pilot .reading-layout > aside { grid-column: span var(--case-sidebar-span); min-width: 0; }
@@ -99,7 +99,7 @@ body[data-case] .case-grid-pilot > .full-bleed-art:not(.publication-gallery) img
   body[data-case] .case-grid-pilot > .full-bleed-art {
     /* Keep the original artwork intact on narrow screens pending a portrait crop. */
     height: auto !important;
-    margin-top: 64px;
+    margin-top: var(--header-height);
   }
   body[data-case] .case-grid-pilot > .full-bleed-art:not(.publication-gallery) img {
     height: auto !important;
@@ -196,9 +196,9 @@ body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
   --matrix-accent: #7595ff;
   position: relative;
   background: #0d0e14;
-  padding: 64px 3vw 0;
+  padding: var(--header-height) 3vw 0;
   margin-top: 0;
-  height: calc(64px + clamp(210px, 36vw, 610px)) !important;
+  height: calc(var(--header-height) + clamp(210px, 36vw, 610px)) !important;
 }
 [data-case="iasdr"] .iasdr-print {
   margin: 0;
@@ -217,7 +217,7 @@ body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
 }
 @media (max-width: 699px) {
   body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
-    height: calc(64px + clamp(190px, 50vw, 275px)) !important;
+    height: calc(var(--header-height) + clamp(190px, 50vw, 275px)) !important;
   }
 }
 

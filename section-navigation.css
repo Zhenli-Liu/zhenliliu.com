@@ -8,7 +8,7 @@
   border-left: 1px solid transparent;
   border-radius: 0 8px 8px 0;
   color: var(--color-secondary);
-  font: 400 16px/1.35 var(--font-body);
+  font: var(--type-section-link);
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 :is(.docs-sidebar .nav-group, .case-page .toc) a + a { margin-top: var(--space-1); }
@@ -46,7 +46,8 @@ body[data-case] .chapter-menu summary {
   min-height: var(--control-min);
   margin-bottom: 6px;
   cursor: pointer;
-  font: 600 16px/1.35 var(--font-body);
+  font: var(--type-section-link);
+  font-weight: 600;
   list-style: none;
 }
 .chapter-menu summary::-webkit-details-marker { display: none; }

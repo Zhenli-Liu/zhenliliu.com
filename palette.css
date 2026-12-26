@@ -18,8 +18,8 @@
 
 /* Keep the column width stable while inline demonstrations take over. */
 .token-preview.palette-quiet { visibility:hidden; pointer-events:none }
-.palette-header { position:relative; overflow:hidden; margin:20px 0; border:1px solid var(--color-line); height:64px; box-sizing:content-box }
-.palette-header iframe { display:block; height:64px; border:0; transform-origin:top left }
+.palette-header { position:relative; overflow:hidden; margin:20px 0; border:1px solid var(--color-line); height:var(--header-height); box-sizing:content-box }
+.palette-header iframe { display:block; height:var(--header-height); border:0; transform-origin:top left }
 .inverse-pair { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:18px 0 }
 .inverse-contact,.inverse-sign { display:flex; flex-direction:column; gap:8px; justify-content:center; align-items:center; min-height:138px; padding:14px; text-align:center }
 .inverse-contact { background:var(--color-inverse) url("assets/brand-glow-halo.svg") no-repeat 90% 50% / 64%; background-blend-mode:screen; color:var(--color-on-inverse) }

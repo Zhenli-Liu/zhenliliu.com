@@ -24,6 +24,8 @@ function setupSpacing(panel, english) {
   const projects = '<div class="space-projects"><img src="assets/segway-ascii.webp" alt=""><img src="assets/volvo-journey.webp" alt=""></div>'
   const footer = '<div class="space-footer">'+t('联系','Contact')+'</div>'
   const examples = {
+    header: gap('header-height')+'<b>'+title+'</b>',
+    reading: '<small>'+role+'</small><hr>'+gap('space-case-reading')+'<b>'+t('章节','Chapters')+'</b>',
     brand: '<div class="type-wordmark">Zhenli.</div>'+gap('space-1')+'<div class="type-role">'+brand+'</div>',
     card: '<b>'+cardTitle+'</b>'+gap('space-2')+'<small>'+year+'</small>',
     intro: '<img src="assets/figma/1ff85-640w.webp" alt=""><b>'+title+'</b>'+gap('space-4')+
@@ -42,6 +44,7 @@ function setupSpacing(panel, english) {
     reserve: '<b>'+work+'</b>'+projects+gap('space-24')+'<b>'+t('更多项目','More Projects')+'</b>'
   }
   const tokenExample = {
+    'header-height':'header', 'space-case-reading':'reading',
     'space-1':'brand', 'space-2':'card', 'space-3':'table', 'space-4':'intro', 'space-5':'logos',
     'space-6':'intro', 'space-8':'career', 'space-10':'heading', 'space-12':'top', 'space-16':'list',
     'space-18':'bottom', 'space-24':'reserve', 'docs-top':'top', 'docs-section-gap':'heading',

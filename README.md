@@ -9,7 +9,7 @@
 
 ## 设计系统审计
 
-[2026-12-26 审计基线与复测步骤](docs/design-system-audit.md)记录了双语页面实测、组件差异和修复顺序。在仓库根目录运行 `python3 scripts/audit-design.py` 查看当前清单，添加 `--details` 可定位样式来源。审计只读，生成内容仍由 `python3 scripts/sync-site.py --check` 单独校验。
+[2026-12-26 审计基线与复测步骤](docs/design-system-audit.md)记录了双语页面实测、组件差异和修复顺序。在仓库根目录运行 `python3 scripts/audit-design.py` 查看当前清单，添加 `--details` 可定位样式来源。审计只读。同步和构建时会检查样式链接、文档引用、重复的全局字号与间距定义，以及六组导航文字的明暗对比度。
 
 ## 设计系统更新记录
 

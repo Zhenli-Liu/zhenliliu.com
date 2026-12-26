@@ -159,14 +159,13 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
   body[data-case="portfolio-journal"]:has(.menu-open) .back-to-top { display: none; }
 }
 @media (min-width: 431px) and (max-width: 480px) {
-  body[data-case="portfolio-journal"] .home-header .header-right .design-system-link { font-size: 0; gap: 0; padding-inline: 8px; }
+  body[data-case="portfolio-journal"] .home-header .header-right .design-system-link { font-size: 0; gap: 0; padding-inline: var(--space-2); }
   body[data-case="portfolio-journal"] .home-header .design-system-link::after { font-size: 17px; }
 }
 
 /* Three parts, with shorter chapter links within each. */
 .site-journal .entry-part { padding: 18px 0 6px; font: 600 14px/1.5 var(--font-body); }
-.site-journal .entry-part:first-of-type { padding-top: 4px; }
-.site-journal .chapter-menu a { font-size: 15px; }
+.site-journal .entry-part:first-of-type { padding-top: var(--space-1); }
 .site-journal .chapter-menu a + a { margin-top: 0; }
 .site-journal #handoff { scroll-margin-top: 100px; }
 
@@ -210,7 +209,7 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 .menu-rules .rule-sample {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 44px;
   font: var(--type-meta);
 }
@@ -225,7 +224,7 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
   font-weight: 600;
 }
 .menu-rules .rule-screen { display: grid; justify-items: center; gap: 5px; min-width: 52px; font-size: 12px; }
-.menu-rules .rule-frame { display: grid; height: 46px; gap: 4px; padding: 4px; border: 1px solid var(--color-line); border-radius: 4px; }
+.menu-rules .rule-frame { display: grid; height: 46px; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--color-line); border-radius: 4px; }
 .menu-rules .rule-wide { width: 83px; grid-template-columns: 1fr 3fr; }
 .menu-rules .rule-narrow { width: 30px; grid-template-rows: 7px 1fr; }
 .menu-rules .rule-frame i { background: var(--color-accent); border-radius: 1px; }
@@ -242,7 +241,7 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 .site-journal .chapter .case-reference:is(:hover,:focus-visible)::after { background-color: #ededf1; }
 @container case-body (max-width: 650px) {
   .menu-rules > div { grid-template-columns: minmax(6em, 28%) 1fr; align-items: start; }
-  .menu-rules dd { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .menu-rules dd { grid-template-columns: minmax(0,1fr); gap: var(--space-2); }
   .menu-rules .rule-sample { min-height: 28px; }
 }
 @container case-body (max-width: 380px) {
@@ -250,9 +249,9 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 }
 
 .example-tools, .example-widths { display: flex; align-items: center; }
-.example-tools { flex-wrap: wrap; gap: 12px; margin-top: 16px; font: var(--type-meta); }
+.example-tools { flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); font: var(--type-meta); }
 .example-tools a { margin-right: auto; }
-.example-widths { gap: 4px; }
+.example-widths { gap: var(--space-1); }
 .example-widths button, .example-tools .example-grid {
   padding: 5px 9px;
   min-height: 34px;
@@ -260,7 +259,7 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
   border-radius: 6px;
   font: 500 13px/1.3 var(--font-body);
 }
-.example-tools .example-grid { display: grid; place-items: center; padding: 8px; border-radius: 50%; }
+.example-tools .example-grid { display: grid; place-items: center; padding: var(--space-2); border-radius: 50%; }
 .example-tools button:hover { color: var(--color-accent); }
 .example-tools button[aria-pressed=true] { background: var(--color-accent); color: var(--color-on-accent); }
 #system-preview .layout-stage { align-items: flex-start; }
@@ -269,9 +268,9 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 #system-preview .layout-lines { overflow: hidden; }
 #system-preview .layout-caption { font-variant-numeric: tabular-nums; }
 @container case-body (max-width: 540px) {
-  .map-controls { gap: 16px; }
+  .map-controls { gap: var(--space-4); }
   .map-controls button { font-size: 14px; }
-  .example-tools { flex-wrap: wrap; gap: 8px; }
+  .example-tools { flex-wrap: wrap; gap: var(--space-2); }
   .example-widths button { min-height: 40px; }
   .example-tools .example-grid { padding: 11px; }
 }
@@ -326,14 +325,14 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 .symbol-controls.orbit { height: min(50cqw, 460px); }
 .symbol-lab .vl-reading h3 { font: 600 clamp(20px, 3cqw, 30px)/1.4 var(--font-brand); margin: 0; }
 .symbol-lab .vl-reading small { font: var(--type-meta); margin-inline-start: 5px; }
-.site-journal .symbol-lab .vl-reading p { margin-top: 8px; }
+.site-journal .symbol-lab .vl-reading p { margin-top: var(--space-2); }
 @container (max-width:620px) {
   .symbol-lab .symbol-controls.orbit { height: 85cqw; }
   .symbol-lab .symbol-tools { font-size: 14px; }
   .symbol-controls:not(.orbit) button span:lang(zh) { position: static; width: auto; clip-path: none; font-size: 12px; }
 }
 @media(max-width: 540px) {
-  .brand-study { grid-template-columns: 1fr; padding-bottom: 32px; gap: 16px; }
+  .brand-study { grid-template-columns: 1fr; padding-bottom: var(--space-8); gap: var(--space-4); }
 }
 
 /* Archived site and design system examples. */
@@ -368,7 +367,7 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
   align-items: baseline;
   grid-template-columns: minmax(9em, 26%) 1fr;
   padding-block: var(--space-4);
-  gap: 4px var(--space-4);
+  gap: var(--space-1) var(--space-4);
   border-bottom: 1px solid var(--color-line);
 }
 .archive-outline dt { font-weight: 600; }
@@ -446,7 +445,7 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 .lockup-statement span { display: block; }
 @container (max-width: 520px) {
   .lockup-pair { grid-template-columns: 1fr; }
-  .lockup-controls { gap: 0 16px; }
+  .lockup-controls { gap: 0 var(--space-4); }
   .lockup-controls button { font-size: 14px; }
 }
 @media (forced-colors: active) {
@@ -468,9 +467,9 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 .study-pair, .entry-motion { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2.25cqw,32px); }
 .study-pair { margin-block: var(--space-5); }
 .site-journal :is(.study-pair,.entry-motion) figure { min-width: 0; margin: 0; }
-.site-journal :is(.study-pair,.entry-motion) figcaption { font: 600 clamp(16px,2.1cqw,21px)/1.4 var(--font-brand); margin-bottom: 12px; color: var(--color-ink); }
+.site-journal :is(.study-pair,.entry-motion) figcaption { font: 600 clamp(16px,2.1cqw,21px)/1.4 var(--font-brand); margin-bottom: var(--space-3); color: var(--color-ink); }
 .site-journal :is(.study-pair,.entry-motion) img { width: 100%; display: block; height: auto; border: 1px solid var(--color-line); }
-.site-journal .study-pair p { font: var(--type-body); margin-top: 12px; }
+.site-journal .study-pair p { font: var(--type-body); margin-top: var(--space-3); }
 .entry-studies[data-device="desktop"] .study-pair img[width="390"],
 .entry-studies[data-device="mobile"] .study-pair img[width="1280"] { display: none; }
 .entry-studies[data-device="mobile"] .study-pair img[width="390"] { width: min(100%,254px); margin-inline: auto; }

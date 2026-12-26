@@ -3,19 +3,19 @@
 #type .value { display: block; font: var(--type-caption); }
 #type .copy { border-radius: 8px; }
 @media(max-width: 600px) {
-  #type .row { grid-template-columns: 1fr; gap: 4px; }
-  #type .copy { padding: 8px; }
+  #type .row { grid-template-columns: 1fr; gap: var(--space-1); }
+  #type .copy { padding: var(--space-2); }
 }
 
 #type .sample:lang(en) { letter-spacing: -.015em; }
-#type .row { padding-block: 16px; }
-#type .value { font-variant-numeric: tabular-nums; margin-top: 4px; }
+#type .row { padding-block: var(--space-4); }
+#type .value { font-variant-numeric: tabular-nums; margin-top: var(--space-1); }
 #type .copy:hover { background: var(--color-surface); }
 
 /* Keep the full-size specimens in Live preview. */
 #type .row:has(> .sample) {
   padding-block: 3px;
-  gap: 12px;
+  gap: var(--space-3);
 }
 #type .row:has(> .sample) { grid-template-columns: minmax(0,1fr) minmax(190px,56%); }
 #type .sample + .copy {
@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 4px 6px;
+  padding: var(--space-1) 6px;
   border-radius: 6px;
 }
 #type .sample + .copy .value { margin: 0; text-align: right; }
@@ -47,15 +47,15 @@
 }
 
 /* Typeface specimens double as the existing copy and preview controls. */
-#type h3 { margin: 28px 0 12px; }
-#type p + p { margin-top: 12px; }
+#type h3 { margin: 28px 0 var(--space-3); }
+#type p + p { margin-top: var(--space-3); }
 #type .type-hint { color: var(--color-secondary); font: var(--type-meta); margin-top: 14px; }
 .type-face {
   display: grid;
   grid-template-columns: minmax(0, 40%) 1fr;
-  gap: 20px;
+  gap: var(--space-5);
   align-items: center;
-  padding-block: 16px;
+  padding-block: var(--space-4);
   border-bottom: 1px solid var(--color-line);
 }
 .type-face:first-child { border-top: 1px solid var(--color-line); }
@@ -67,7 +67,7 @@
 .type-home {
   padding: clamp(24px,5cqw,40px) 0;
   border-block: 1px solid var(--color-line);
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
   font-family: var(--font-hero);
 }
 .type-wordmark {
@@ -79,7 +79,7 @@
   background: linear-gradient(96deg,#181b20 8%,#30353f 38%,#565e6c 66%,#8791a0 90%,#707987 100%) text;
 }
 @media (forced-colors: active) { .type-wordmark { color: CanvasText; } }
-.type-role { font-size: 14px; line-height: 1.6; letter-spacing: -.03em; margin-top: 4px; color: #454b55; }
+.type-role { font-size: 14px; line-height: 1.6; letter-spacing: -.03em; margin-top: var(--space-1); color: #454b55; }
 .type-statement { font-size: 7.9cqw; font-weight: 450; line-height: 1.16; letter-spacing: -.052em; margin: 4cqw 0; }
 .type-statement:lang(zh) { font-size: 10cqw; line-height: 1.18; letter-spacing: normal; }
 .type-statement span { display: block; }
@@ -92,9 +92,6 @@
 .type-strip svg:nth-child(5) { background: #eeeef0; color: var(--color-accent); }
 .type-strip text { font-family: Inter, sans-serif; font-weight: 300; text-anchor: middle; fill: currentColor; stroke: none; }
 
-#type {
-  --type-project-group: 400 clamp(28px,3.5vw,48px)/1.12 var(--font-brand);
-}
 .type-roles tbody tr:is(:hover,:focus-visible) { color: var(--color-accent); }
 .preview-stage .role-specimen { display: block; text-align: center; text-wrap: balance; }
 @media (max-width:920px) {
@@ -104,7 +101,7 @@
 .type-roles :is(th,td) { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-line); text-align: left; }
 .type-roles :is(td,th:last-child) { text-align: right; }
 .type-roles tbody th { font-weight: 400; }
-.type-case { margin-top: 24px; border-block: 1px solid var(--color-line); padding: 20px 0; }
+.type-case { margin-top: var(--space-6); border-block: 1px solid var(--color-line); padding: var(--space-5) 0; }
 .type-case .reading-switch { display: flex; flex-wrap: wrap; }
 .type-case .reading-switch button { min-height: 44px; }
 .type-excerpt p { font: var(--type-body-l); max-width: var(--docs-reading-en); }
@@ -225,7 +222,7 @@
   .type-face .copy { grid-template-columns: 1fr auto; align-items: center; padding: 6px; }
   .type-face code { font-size: 12px; }
   .type-roles { font-size: 14px; }
-  #type .row:has(> .sample) { grid-template-columns: minmax(0,1fr) minmax(0,57%); gap: 4px; }
+  #type .row:has(> .sample) { grid-template-columns: minmax(0,1fr) minmax(0,57%); gap: var(--space-1); }
   #type .sample + .copy code { white-space: normal; }
 }
 
