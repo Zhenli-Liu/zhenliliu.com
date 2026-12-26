@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist'
 PUBLIC = (
-    '_headers', 'assets/MiSans-license.pdf', 'assets/MiSans-notice.txt',
+    '_headers', 'assets/review-24.enc', 'assets/MiSans-license.pdf', 'assets/MiSans-notice.txt',
     '*.html', '*.css', '*.js', 'patterns/case-study-layout.json',
     'assets/*.ttf', 'assets/*.svg', 'assets/*.png', 'assets/*.webp',
     'assets/*.gif', 'assets/*OFL.txt', 'assets/figma/*',

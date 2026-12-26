@@ -57,6 +57,15 @@
 }
 .about-page .experience-topics li + li { margin-top: .55em; }
 .about-page .experience-topics strong { font-weight: 550; }
+.about-page .education .detail p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+.about-page .education .detail p a:is(:hover, :focus-visible) {
+  color: var(--experience-accent);
+}
 .about-page .experience .detail > a {
   display: inline-block;
   margin-top: .6em;

@@ -63,3 +63,7 @@ python3 -m http.server 4321 --bind 127.0.0.1
 
 浏览器读取生成好的 HTML 和搜索索引。构建不会把 `content/` 复制到 `dist/`，
 但提交到仓库的源文件和输出到页面的文字都可能公开。
+
+## Interests 年度回顾
+
+原件保存在网站目录之外。网页版本保存在 `assets/review-24.enc`，包含原件之外的补充内容。更换密码时，在装有 pdfplumber 和 cryptography 的本地 Python 环境中运行 `python3 scripts/lock-review.py`，按提示输入当前密码和新密码，保留完整网页版本。发布构建只复制密文，不需要密码或上述依赖。已分发的旧副本仍可用旧密码打开。
