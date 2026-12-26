@@ -233,3 +233,76 @@ body[data-case="iasdr"] .case-grid-pilot > .full-bleed-art {
 body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-art {
   background: #000;
 }
+
+/* Semantic case studies opt in as their exported chapters are retired. */
+.case-study {
+  --chapter-space: var(--space-16);
+}
+.case-study > .full-bleed-art img { display: block; }
+.case-study .toc { position: static; }
+@media (min-width: 700px) {
+  .case-study > .reading-layout > aside {
+    --toc-top: calc(var(--header-height) + var(--space-12));
+    position: sticky;
+    top: var(--toc-top);
+    align-self: start;
+  }
+  .case-study .toc {
+    max-height: calc(100vh - var(--toc-top) - var(--space-6));
+    overflow-y: auto;
+  }
+}
+@media (max-width: 699px) {
+  .case-study { --chapter-space: var(--space-10); }
+  .case-study > .reading-layout > aside { margin-bottom: 0; }
+}
+.case-study .chapter {
+  padding-bottom: var(--chapter-space);
+  margin-bottom: var(--chapter-space);
+  border-bottom: 1px solid var(--color-line);
+}
+.case-study .chapter:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.case-study .chapter > .language-panel:not([hidden]),
+.case-study .case-topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+.case-study .case-topic { gap: var(--space-4); }
+.case-study .chapter h3 {
+  margin: 0;
+  font: var(--type-heading-s);
+  color: var(--color-ink);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+body[data-case] .case-study .chapter h2.case-chapter-title:lang(zh),
+.case-study .chapter h3:lang(zh) {
+  letter-spacing: normal;
+  line-break: var(--type-zh-line-break);
+}
+.case-study .chapter p {
+  margin: 0;
+  font: var(--type-body);
+  color: var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+.case-study .chapter figure { margin: 0; min-width: 0; }
+.case-study .chapter figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.case-study > .read-next {
+  margin-top: var(--chapter-space);
+  padding-block: var(--space-6) var(--chapter-space);
+}
+.case-study .read-next :is(.small-label, h2) { letter-spacing: normal; }
+.case-study .read-next :is(.next-case-link, p) { margin-top: var(--space-4); }
+.case-study .next-case-link:focus-visible h2 { color: var(--color-accent); }

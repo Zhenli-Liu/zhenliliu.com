@@ -40,6 +40,7 @@ python3 -m http.server 4321 --bind 127.0.0.1
 | Tate Date 项目信息 | [content/projects/tate.json](content/projects/tate.json) | 首页卡片、案例角色、设计系统示例和搜索 |
 | 页头与导航对比度 | `templates/site-header*.html`、`nav-contrast.js` | 共享页头和脚本缓存版本 |
 | 章节目录与文档侧栏 | `design-tokens.css`、`section-navigation.css` | 案例与设计系统共用的间距 |
+| Tate Date 章节 | `tate.html`、`case-grid.css` | 正文仍在 HTML 中维护。同步时核对目录锚点、双语标题层级、图版顺序、尺寸与图注结构 |
 | 案例布局规范 | `patterns/case-study-layout.json`、`templates/case-layout-map.html`、`design-tokens.css` | 设计系统的布局说明和变量表 |
 | 首页画廊与按钮示例 | `project-gallery.css`、`featured-works.js` | 精选作品、更多项目、设计系统的按钮与间距示例 |
 | 卡片与间距示例 | `index.html`、`tate.html` | 设计系统内嵌的真实页面片段 |

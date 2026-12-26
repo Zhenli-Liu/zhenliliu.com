@@ -1,5 +1,6 @@
 """Sync the Layout token rows and Tate Date navigator with the portfolio sources."""
 from html import escape
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -60,6 +61,75 @@ def option(item):
             f'<span><strong>{bilingual(item)}{limit}</strong>{bilingual(item["description"])}</span></button></li>')
 
 
+class CaseStudy(HTMLParser):
+    """Compare the chapter menu and the structure of both translations."""
+
+    def __init__(self):
+        super().__init__()
+        self.menu = []
+        self.chapters = []
+        self.panels = None
+        self.in_menu = self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        classes = a.get("class", "").split()
+        if tag == "main" and "case-study" not in classes:
+            raise ValueError("Reference case must use the shared case-study layout")
+        if tag == "details" and "chapter-menu" in classes:
+            self.in_menu = True
+        if self.in_menu and tag == "a":
+            self.menu.append(a["href"])
+        if tag == "section" and "chapter" in classes:
+            self.chapters.append("#" + a["id"])
+            self.panels = {}
+            self.panel = None
+        if self.panels is None:
+            return
+        if "style" in a or "synced-chapter" in classes or (self.in_title and tag == "br"):
+            raise ValueError(f"{self.chapters[-1]}: use shared styles and natural title wrapping")
+        if "language-panel" in classes:
+            lang = a["data-language"]
+            if lang not in ("en", "zh") or lang in self.panels or a.get("lang", "").split("-")[0] != lang:
+                raise ValueError(f"{self.chapters[-1]}: invalid language panel {lang}")
+            self.panel = self.panels[lang] = []
+        if tag != "section" and self.panel is None:
+            raise ValueError(f"{self.chapters[-1]}: missing language panel")
+        if tag == "h2":
+            self.in_title = True
+            if "case-chapter-title" not in classes:
+                raise ValueError("Use the shared chapter title style")
+        if tag in ("h2", "h3", "figure", "figcaption"):
+            self.panel.append(tag)
+        if tag == "img":
+            if not a.get("alt", "").strip() or a["alt"].startswith("Evidence /"):
+                raise ValueError(f"{a['src']}: describe the diagram in its panel language")
+            self.panel.append((a["src"], a["width"], a["height"]))
+
+    def handle_endtag(self, tag):
+        if tag == "details":
+            self.in_menu = False
+        if tag == "h2":
+            self.in_title = False
+        if tag == "section" and self.panels is not None:
+            en = self.panels.get("en", [])
+            if (en.count("h2") != 1 or en[0] != "h2" or en != self.panels.get("zh")
+                    or en.count("figure") != sum(isinstance(item, tuple) for item in en)):
+                raise ValueError(f"{self.chapters[-1]}: check bilingual headings, figures and captions")
+            self.panels = None
+
+
+def check_reference(spec):
+    page = CaseStudy()
+    page.feed((ROOT / spec["reference"]).read_text())
+    page.close()
+    if not page.menu or page.menu != page.chapters or len(set(page.menu)) != len(page.menu):
+        raise ValueError("The chapter menu must match the article in reading order")
+    for role in spec["typography"]:
+        if role["token"] not in spec["tokens"]:
+            raise ValueError(f"Unknown case typography token {role['token']}")
+
+
 def render(source, spec):
     css = (ROOT / spec["tokenStylesheet"]).read_text()
     for key in spec["tokens"]:
@@ -118,7 +188,9 @@ def render(source, spec):
 
 if __name__ == "__main__":
     original = PAGE.read_text()
-    updated = render(original, json.loads(SOURCE.read_text()))
+    spec = json.loads(SOURCE.read_text())
+    check_reference(spec)
+    updated = render(original, spec)
     if "--check" in sys.argv:
         if updated != original:
             raise SystemExit("Layout is out of sync")
