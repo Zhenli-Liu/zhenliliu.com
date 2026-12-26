@@ -26,9 +26,7 @@ const coverLuminance = {
   }
 
   function colorLayer(color) {
-    const channels = /^#[\da-f]{6}$/i.test(color)
-      ? color.slice(1).match(/../g).map(hex => parseInt(hex, 16))
-      : color.match(/[\d.]+/g)?.map(Number)
+    const channels = color.match(/[\d.]+/g)?.map(Number)
     if (!channels || channels.length < 3) return [0, 0]
     const [red, green, blue, alpha = 1] = channels
     return [.2126 * srgb(red) + .7152 * srgb(green) + .0722 * srgb(blue), alpha]
@@ -105,14 +103,11 @@ const coverLuminance = {
     }
 
     let darkest = Infinity
-    const samples = new Map()
     for (const link of links) {
       const box = link.getBoundingClientRect()
       if (!box.width) continue
       const y = box.top + box.height / 2
-      const values = [.24, .5, .76].map(offset => sample(box.left + box.width * offset, y))
-      samples.set(link, values)
-      const light = values.reduce((sum, value) => sum + value, 0) / values.length
+      const light = [.24, .5, .76].reduce((sum, offset) => sum + sample(box.left + box.width * offset, y), 0) / 3
       darkest = Math.min(darkest, light)
     }
 
@@ -122,19 +117,7 @@ const coverLuminance = {
     }
 
     const threshold = navigation.dataset.adaptiveInk === 'light' ? .185 : .175
-    const onDark = darkest < threshold
-    const mode = onDark ? 'light' : 'dark'
-    if (mode !== navigation.dataset.adaptiveInk) navigation.dataset.adaptiveInk = mode
-    // Compare each link against all three samples before painting the hover state.
-    const plates = new Map()
-    for (const [link, values] of samples) {
-      const colour = getComputedStyle(link).getPropertyValue('--nav-highlight').trim()
-      const [ink, alpha] = colorLayer(colour)
-      plates.set(link, !alpha || values.some(bg => onDark
-        ? (ink + .05) / (bg + .05) < 4.5
-        : (bg + .05) / (ink + .05) < 4.5))
-    }
-    for (const [link, required] of plates) link.toggleAttribute('data-needs-plate', required)
+    navigation.dataset.adaptiveInk = darkest < threshold ? 'light' : 'dark'
   }
 
   function schedule() {

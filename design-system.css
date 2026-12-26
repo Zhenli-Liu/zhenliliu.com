@@ -1104,41 +1104,17 @@ main > section:has(.foundation-mini) > h3 { margin:28px 0 var(--space-3); font:v
 .nav-readout > span, .nav-readout strong { display: inline-flex; align-items: center; gap: var(--space-2); }
 .nav-readout strong { color: var(--color-ink); font-weight: 550; }
 .nav-readout i { width: 12px; height: 12px; border-radius: 50%; }
-.nav-destinations > div {
-  display: grid;
-  grid-template-columns: 1fr repeat(2, minmax(132px, .5fr));
-  align-items: center;
-  gap: var(--space-2);
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--color-line);
-}
-.nav-destinations a {
-  display: flex;
-  min-height: var(--control-min);
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--color-secondary);
-  font: var(--type-meta);
-}
-.nav-destinations strong { color: var(--color-ink); font: var(--type-nav); }
-.nav-destinations .nav-ink {
-  justify-content: space-between;
-  gap: var(--space-1);
-  padding-inline: var(--space-3);
-  background: var(--color-surface);
-  border-radius: var(--radius-control);
-}
-.nav-destinations .on-dark { color: #fff; background: #111115; }
-.nav-destinations .nav-ink strong { color: var(--ink-sample); }
-.nav-destinations .nav-ink:is(:hover,:focus-visible) { outline: var(--focus-width) solid var(--color-accent); }
-.nav-destinations a:first-child:is(:hover,:focus-visible) strong { color: var(--color-accent); }
+.nav-destinations > div { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--color-line); }
+.nav-destinations a { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-min); color: var(--color-secondary); font: var(--type-meta); }
+.nav-destinations strong { min-width: 7em; color: var(--color-ink); font: var(--type-nav); }
+.nav-destinations a:last-child::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--nav-sample); }
+.nav-destinations code { min-width: 21ch; font-size: 13px; }
+.nav-destinations a:is(:hover,:focus-visible), .nav-destinations a:is(:hover,:focus-visible) strong { color: var(--color-accent); }
 @container (max-width: 580px) {
   .nav-readout { width: 100%; justify-content: space-between; }
-  .nav-destinations > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .nav-destinations a:first-child { grid-column: 1 / -1; justify-content: space-between; }
-}
-@container (max-width: 310px) {
-  .nav-destinations .nav-ink { flex-direction: column; padding: var(--space-2); }
+  .nav-destinations > div { grid-template-columns: 1fr; gap: 0; }
+  .nav-destinations a { min-height: 38px; }
+  .nav-destinations a:first-child { justify-content: space-between; }
 }
 
 /* Button inventory. Specimens retain their own control dimensions. */

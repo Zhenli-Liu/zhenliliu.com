@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="orbit-motion.css"><link rel="stylesheet" href="code-box.css?v=diff"><link rel="stylesheet" href="home-theme.css?v=palette"><link rel="stylesheet" href="palette.css?v=focus-opacity"><link rel="stylesheet" href="site-search.css"><script defer src="search-index.js?v=zh-wrap"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="video-player.css?v=shared-volume"><script defer src="video-player.js?v=shared-volume"></script></head>
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content" data-zh="跳至正文">跳至正文</span></a>
-  <header class="home-header glass-header"><script defer src="nav-contrast.js?v=3369c052bff1"></script><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button><button id="open-search" type="button" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k"><img src="assets/search.svg" width="22" height="22" alt=""></button></div><a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a></div></div></header>
+  <header class="home-header glass-header"><script defer src="nav-contrast.js?v=a332883edb83"></script><div class="header-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="header-inner"><a class="brand" href="index.html" aria-label="Zhenli Liu · Home"><img src="assets/figma/5a36f.png" width="26" height="26" alt=""></a><div class="header-right"><button class="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><img src="assets/figma/685d4.svg" alt="" width="16" height="11"></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-work" href="index.html">Works</a><a class="nav-interest" href="interest.html">Interests</a><a class="nav-about" href="about.html">About</a></nav><div class="doc-tools"><button class="language-toggle" type="button" aria-label="切换到中文">中</button><button id="open-search" type="button" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k"><img src="assets/search.svg" width="22" height="22" alt=""></button></div><a class="design-system-link" href="#overview" data-en="Design System" data-zh="设计系统">设计系统</a></div></div></header>
   <div class="wrap docs-layout">
     <aside class="docs-sidebar">
       <nav aria-label="文档导航" data-en-label="Documentation">
@@ -371,7 +371,7 @@
 </div>
 
 <h2 id="color-roles" data-en="Color Roles">色彩角色</h2>
-<p data-en="On light surfaces, Works uses deep green and Interests uses magenta. On dark surfaces, the two links use mint and pink, and About switches to lavender. Change the theme below to compare them.">浅底上，Works 用深绿，Interests 用深品红。深底上，两者使用品牌薄荷绿和品红，About 改用浅紫。切换下方主题即可对比。</p>
+<p data-en="Blue marks the current section and keyboard focus. The three navigation items each have a distinct hover color. Mint and pink are hard to read on white, so keep labels visible and use a second cue for selection.">蓝色标记当前章节和键盘焦点。三个导航项各有悬停色。薄荷绿和品红在白底上对比较低，选中状态应同时保留文字和边线等提示。</p>
 <p data-en="Keep portfolio links free of underlines in every state. Use a distinct color or an arrow to identify a link and retain a visible focus outline for keyboard navigation.">作品集中的链接在常态、悬停、聚焦和访问后都不加下划线。用颜色或箭头标明跳转入口，键盘操作时保留清晰的焦点框。</p>
 <div class="palette-header"><iframe title="首页导航，点击月亮或太阳切换模式" data-en-label="Homepage navigation, toggle the moon or sun to change theme" loading="lazy"></iframe></div>
 <h3 id="navigation"><span data-en="Interaction &amp; navigation">交互与导航</span></h3><div class="color-list">
@@ -380,28 +380,16 @@
     <button type="button" class="copy-token" aria-label="复制 --color-accent" data-en-label="Copy --color-accent"></button>
   </div>
   <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-works-on-light" style="--sample:var(--color-nav-works-on-light)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Works on light">Works 浅底</span></strong><code>--color-nav-works-on-light</code><span class="value">#006448</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-nav-works-on-light" data-en-label="Copy --color-nav-works-on-light"></button>
-  </div>
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-works" style="--sample:var(--color-nav-works)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Works on dark">Works 深底</span></strong><code>--color-nav-works</code><span class="value">#02feb3</span></button>
+    <button type="button" class="color-select" data-copy="--color-nav-works" style="--sample:var(--color-nav-works)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Works hover">Works 悬停</span></strong><code>--color-nav-works</code><span class="value">#02feb3</span></button>
     <button type="button" class="copy-token" aria-label="复制 --color-nav-works" data-en-label="Copy --color-nav-works"></button>
   </div>
   <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-interests-on-light" style="--sample:var(--color-nav-interests-on-light)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Interests on light">Interests 浅底</span></strong><code>--color-nav-interests-on-light</code><span class="value">#a00088</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-nav-interests-on-light" data-en-label="Copy --color-nav-interests-on-light"></button>
-  </div>
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-interests" style="--sample:var(--color-nav-interests)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Interests on dark">Interests 深底</span></strong><code>--color-nav-interests</code><span class="value">#fe01f0</span></button>
+    <button type="button" class="color-select" data-copy="--color-nav-interests" style="--sample:var(--color-nav-interests)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="Interests hover">Interests 悬停</span></strong><code>--color-nav-interests</code><span class="value">#fe01f0</span></button>
     <button type="button" class="copy-token" aria-label="复制 --color-nav-interests" data-en-label="Copy --color-nav-interests"></button>
   </div>
   <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-about" style="--sample:var(--color-nav-about)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="About on light">About 浅底</span></strong><code>--color-nav-about</code><span class="value">var(--color-brand-blue)</span></button>
+    <button type="button" class="color-select" data-copy="--color-nav-about" style="--sample:var(--color-nav-about)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="About hover">About 悬停</span></strong><code>--color-nav-about</code><span class="value">var(--color-accent)</span></button>
     <button type="button" class="copy-token" aria-label="复制 --color-nav-about" data-en-label="Copy --color-nav-about"></button>
-  </div>
-  <div class="color-row">
-    <button type="button" class="color-select" data-copy="--color-nav-about-on-dark" style="--sample:var(--color-nav-about-on-dark)"><span class="swatch" aria-hidden="true"></span><strong><span data-en="About on dark">About 深底</span></strong><code>--color-nav-about-on-dark</code><span class="value">#ad9aff</span></button>
-    <button type="button" class="copy-token" aria-label="复制 --color-nav-about-on-dark" data-en-label="Copy --color-nav-about-on-dark"></button>
   </div>
 </div>
 <h3 id="contrast"><span data-en="Inverted colors">反色组合</span></h3>
@@ -1128,26 +1116,23 @@
   </div>
   <h2 id="navigation-2" data-en="Destinations and accents">入口与强调色</h2>
   <div class="nav-destinations">
-    <div>
+    <div style="--nav-sample:var(--color-nav-works)">
       <a href="index.html"><strong>Works</strong><span data-en="Home and projects ↗">首页与作品 ↗</span></a>
-      <a class="nav-ink" href="#color-nav-works-on-light" style="--ink-sample:var(--color-nav-works-on-light)"><span data-en="Light">浅底</span><strong>Works</strong></a>
-      <a class="nav-ink on-dark" href="#color-nav-works" style="--ink-sample:var(--color-nav-works)"><span data-en="Dark">深底</span><strong>Works</strong></a>
+      <a href="#color-nav-works"><code>--color-nav-works</code></a>
     </div>
-    <div>
+    <div style="--nav-sample:var(--color-nav-interests)">
       <a href="interest.html"><strong>Interests</strong><span data-en="Interests ↗">兴趣探索 ↗</span></a>
-      <a class="nav-ink" href="#color-nav-interests-on-light" style="--ink-sample:var(--color-nav-interests-on-light)"><span data-en="Light">浅底</span><strong>Interests</strong></a>
-      <a class="nav-ink on-dark" href="#color-nav-interests" style="--ink-sample:var(--color-nav-interests)"><span data-en="Dark">深底</span><strong>Interests</strong></a>
+      <a href="#color-nav-interests"><code>--color-nav-interests</code></a>
     </div>
-    <div>
+    <div style="--nav-sample:var(--color-nav-about)">
       <a href="about.html"><strong>About</strong><span data-en="Profile and experience ↗">个人介绍与经历 ↗</span></a>
-      <a class="nav-ink" href="#color-nav-about" style="--ink-sample:var(--color-nav-about)"><span data-en="Light">浅底</span><strong>About</strong></a>
-      <a class="nav-ink on-dark" href="#color-nav-about-on-dark" style="--ink-sample:var(--color-nav-about-on-dark)"><span data-en="Dark">深底</span><strong>About</strong></a>
+      <a href="#color-nav-about"><code>--color-nav-about</code></a>
     </div>
   </div>
   <h2 id="navigation-3" data-en="Current page and interaction">当前位置与交互反馈</h2>
   <dl class="accordion-spec">
     <div><dt data-en="Current page">当前页</dt><dd><span data-en="Each of the three pages marks its own link with">三个页面各自用</span> <code>aria-current="page"</code> <span data-en="so screen readers can announce it. The links share the same resting colour. Case studies use a separate chapter menu.">标记对应入口，供读屏软件识别。三个入口在常态下保持同色。进入案例后，由章节目录标记阅读位置。</span></dd></div>
-    <div><dt data-en="Hover and focus">悬停与聚焦</dt><dd><span data-en="The link takes 400ms to reach its accent colour. Keyboard focus adds an outline. If an image gives too little contrast, a solid background appears behind the label.">导航文字在 400ms 内过渡到强调色，键盘聚焦时显示轮廓。图片背景对比度不足时，文字下方会出现纯色底。</span> <a class="experience-reference" href="#header-motion" data-en="Header motion →">查看导航动效 →</a></dd></div>
+    <div><dt data-en="Hover and focus">悬停与聚焦</dt><dd><span data-en="On desktop the link changes to its accent over 400ms. Keyboard focus also adds an outline. The resting colour returns when the pointer and focus leave.">桌面端的文字在 400ms 内过渡到强调色，键盘聚焦时还会出现轮廓。指针和焦点移开后，文字恢复原色。</span> <a class="experience-reference" href="#header-motion" data-en="Header motion →">查看导航动效 →</a></dd></div>
     <div><dt data-en="Returning home">回到首页</dt><dd data-en="Works opens the top of the homepage. On the homepage itself, Works and the logo both scroll back to the top.">Works 链接到首页顶部。在首页向下滚动后，再点 Works 或网站标志即可回到页首。</dd></div>
   </dl>
   <h2 id="navigation-5" data-en="Mobile menu">移动端菜单</h2>

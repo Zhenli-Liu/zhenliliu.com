@@ -16,7 +16,7 @@ html[data-home-theme="dark"], #colors .palette-dark {
   --color-secondary: #d0cdd9;
   --color-muted: #b0adbd;
   --color-line: #373542;
-  --color-accent: var(--color-nav-about-on-dark);
+  --color-accent: #ad9aff;
   --color-inverse: #0b0b0f;
   --color-on-inverse: #f5f4fa;
 }

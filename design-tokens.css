@@ -44,11 +44,7 @@
   --color-accent: var(--color-brand-blue);
   --color-nav-works: var(--color-brand-mint);
   --color-nav-interests: var(--color-brand-pink);
-  --color-nav-about: var(--color-brand-blue);
-  /* Text accents are chosen against the surface behind the glass. */
-  --color-nav-works-on-light: #006448;
-  --color-nav-interests-on-light: #a00088;
-  --color-nav-about-on-dark: #ad9aff;
+  --color-nav-about: var(--color-accent);
   --color-experience: var(--color-brand-blue);
   --color-education: var(--color-brand-pink);
   --color-on-accent: var(--color-canvas);
