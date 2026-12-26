@@ -30,6 +30,9 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.styles = []
+        self.scripts = []
+        self.ids = Counter()
+        self.galleries = []
         self.counts = Counter()
         self.copies = set()
         self.roles = set()
@@ -40,6 +43,12 @@ class Page(HTMLParser):
             url = urlsplit(attr['href'])
             if not url.netloc:
                 self.styles.append(url.path)
+        if tag == 'script' and attr.get('src'):
+            self.scripts.append(urlsplit(attr['src']).path)
+        if 'id' in attr:
+            self.ids[attr['id']] += 1
+        if 'data-gallery-for' in attr:
+            self.galleries.append(attr['data-gallery-for'])
         if 'style' in attr:
             self.counts['inline'] += 1
         if 'data-role-font' in attr:
@@ -70,10 +79,20 @@ def inventory(details):
     css = {p: clean(s) for p, s in sources.items() if p.endswith('.css')}
     tokens = {k for _, k, _ in declarations(css[TOKEN_FILE]) if k.startswith('--')}
     pages, linked, copies, roles = {}, Counter(), set(), set()
+    gallery_errors = []
+    # The guide also embeds the homepage section in its spacing template.
+    gallery_hosts = {'index.html': ('featured-gallery', 'additional-gallery'),
+                     'design-system.html': ('button-covers', 'featured-gallery')}
     for path, source in sources.items():
         if path.endswith('.html'):
             page = Page()
             page.feed(source)
+            if path in gallery_hosts or page.galleries:
+                for target in set(gallery_hosts.get(path, ())) | set(page.galleries):
+                    if page.ids[target] != 1 or page.galleries.count(target) != 1:
+                        gallery_errors.append(f'{path}: expected one gallery and control group for {target}')
+                if page.styles.count('project-gallery.css') != 1 or page.scripts.count('featured-works.js') != 1:
+                    gallery_errors.append(f'{path}: load project-gallery.css and featured-works.js once')
             linked.update(set(page.styles))
             copies.update(page.copies)
             roles.update(page.roles)
@@ -88,6 +107,10 @@ def inventory(details):
     overrides, widths, evidence = Counter(), Counter(), []
     shadows = []
     for path, source in css.items():
+        if path != 'project-gallery.css':
+            for selector, _ in BLOCK.findall(source):
+                if re.search(r'\.featured-(?:arrows|controls)\b[^,]*\bbutton\b', selector):
+                    gallery_errors.append(f'{path}: move paging button rule to project-gallery.css')
         widths.update(re.findall(r'\b(?:min|max)-width\s*:\s*([\d.]+px)\s*\)', source))
         for line, key, value in declarations(source):
             if re.search(r'!\s*important\b', value, re.I):
@@ -106,6 +129,7 @@ def inventory(details):
             if details:
                 evidence.append([path, line, group, key, kind])
     return {
+        'gallery_errors': gallery_errors,
         'files': Counter(Path(p).suffix for p in sources),
         'tokens': len(tokens), 'copy_names': len(copies),
         'copies_outside_tokens': sorted(copies - tokens),
@@ -130,7 +154,7 @@ def luminance(colour):
 
 def check(data):
     """Catch missing roles, local copies of shared typography and unreadable navigation."""
-    for name in ('missing_styles', 'copies_outside_tokens', 'roles_outside_tokens', 'shared_token_overrides'):
+    for name in ('gallery_errors', 'missing_styles', 'copies_outside_tokens', 'roles_outside_tokens', 'shared_token_overrides'):
         if data[name]:
             raise SystemExit(f'{name}: {data[name]}')
     css = clean((ROOT / TOKEN_FILE).read_text())
@@ -165,7 +189,7 @@ def check(data):
                 if baseline is None or round(ratio, 2) < baseline:
                     raise SystemExit(message)
                 print(f'Warning: {message}')
-    print('Design references and navigation palette verified.')
+    print('Design references, project galleries and navigation palette verified.')
 
 
 if __name__ == '__main__':

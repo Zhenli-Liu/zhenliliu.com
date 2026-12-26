@@ -7,7 +7,7 @@ html[data-home-theme="dark"] .home-theme-toggle .theme-moon { display: none; }
 html[data-home-theme="dark"] .home-theme-toggle .theme-sun { display: block; }
 .home-header .home-theme-toggle[hidden] { display: none; }
 
-html[data-home-theme="dark"], #colors .palette-dark {
+html[data-home-theme="dark"], #colors .palette-dark, .button-stage[data-home-theme="dark"] {
   color-scheme: dark;
   --color-canvas: #111115;
   --color-surface: #1c1c23;
@@ -57,7 +57,3 @@ html[data-home-theme="dark"], #colors .palette-dark {
 [data-home-theme="dark"] .home-header .design-system-link::after { background-color: #302e39; }
 [data-home-theme="dark"] .home-header .doc-tools > :is(:hover,:focus-visible) { background-color: var(--tool-hover); }
 [data-home-theme="dark"] .home-header :is(#open-search,.menu-button) img { filter: invert(1); }
-
-[data-home-theme="dark"] .home-page .featured-controls {
-  --blue: var(--color-nav-interests);
-}

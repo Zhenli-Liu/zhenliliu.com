@@ -134,13 +134,13 @@ function spacingDocument(page, english) {
   if (!home) main.className = 'case-page case-grid-pilot'
   main.append(fragment)
   const sheets = home
-    ? ['home.css','site-update.css','design-tokens.css','portfolio-tokens.css']
+    ? ['home.css','site-update.css','design-tokens.css','portfolio-tokens.css','project-gallery.css']
     : ['styles.css','design-tokens.css','portfolio-tokens.css','case-grid.css']
   const links = sheets.map(file => '<link rel="stylesheet" href="'+file+'?v=spacing">').join('')
   const body = home ? 'class="site-page home-page"' : 'data-case="tate"'
   return '<!doctype html><html lang="'+(english?'en':'zh-CN')+'"><head>'+links+
     '<style>html{overflow:hidden} main{display:flow-root}</style></head><body '+body+'>'+
-    main.outerHTML+(home ? '<script src="featured-works.js"></script>' : '')+'</body></html>'
+    main.outerHTML+(home ? '<script src="featured-works.js?v=gallery"></script>' : '')+'</body></html>'
 }
 
 // Crop the selected section at its native viewport width, measuring before scaling.

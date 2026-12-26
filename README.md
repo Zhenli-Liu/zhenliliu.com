@@ -41,8 +41,11 @@ python3 -m http.server 4321 --bind 127.0.0.1
 | 页头与导航对比度 | `templates/site-header*.html`、`nav-contrast.js` | 共享页头和脚本缓存版本 |
 | 章节目录与文档侧栏 | `design-tokens.css`、`section-navigation.css` | 案例与设计系统共用的间距 |
 | 案例布局规范 | `patterns/case-study-layout.json`、`templates/case-layout-map.html`、`design-tokens.css` | 设计系统的布局说明和变量表 |
+| 首页画廊与按钮示例 | `project-gallery.css`、`featured-works.js` | 精选作品、更多项目、设计系统的按钮与间距示例 |
 | 卡片与间距示例 | `index.html`、`tate.html` | 设计系统内嵌的真实页面片段 |
 | 搜索 | 公开页面标题、章节和 `scripts/sync-search.py` | `search-index.js` |
+
+画廊翻页容器的 `data-gallery-for` 指向滚动区的唯一 ID。每张卡片用 `h3` 提供圆点的双语名称。共享脚本创建箭头和圆点，页面只负责排布。修改后在 `design-system.html?lang=zh#buttons` 试用翻页、显示尺寸和页头示例的明暗切换，再对照首页两组画廊。
 
 从仓库根目录运行 `python3 scripts/sync-site.py`，检查改动后将源文件和生成文件一起提交。
 运行 `python3 scripts/sync-site.py --check` 只检查，不改写文件。发布前会运行同一检查，发现差异时会停止构建。

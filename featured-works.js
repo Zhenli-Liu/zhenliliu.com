@@ -1,50 +1,66 @@
-function initializeProjectGallery(gallery) {
-  const section = gallery.closest('section')
-  const controls = section.querySelector('.featured-controls')
-  const arrows = section.querySelector('.featured-arrows')
-  if (!gallery || !controls || !arrows) return
+function initializeProjectGallery(paging) {
+  const gallery = document.getElementById(paging.dataset.galleryFor)
+  if (!gallery || !gallery.children.length) return
 
-  const [previous, next] = arrows.querySelectorAll('button')
-  let current = 0
+  const controls = document.createElement('div')
+  controls.className = 'featured-controls'
+  controls.setAttribute('role', 'group')
+  const arrows = document.createElement('div')
+  arrows.className = 'featured-arrows'
 
-  const projects = Array.from(gallery.children)
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const buttons = projects.map((project, index) => {
+  function makeButton(action) {
     const button = document.createElement('button')
     button.type = 'button'
     button.setAttribute('aria-controls', gallery.id)
-    button.addEventListener('click', () => goTo(index))
+    button.addEventListener('click', action)
     return button
-  })
-  controls.replaceChildren(...buttons)
+  }
 
-  function snapPosition(index) {
-    if (index === projects.length - 1) return gallery.scrollWidth - gallery.clientWidth
-    return Math.min(gallery.scrollWidth - gallery.clientWidth, projects[index].offsetLeft - projects[0].offsetLeft)
+  let current = 0
+  const previous = makeButton(() => goTo(current - 1))
+  const next = makeButton(() => goTo(current + 1))
+  for (const button of [previous, next]) {
+    button.innerHTML = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
+    arrows.append(button)
+  }
+
+  const projects = Array.from(gallery.children)
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  const buttons = projects.map((_, index) => makeButton(() => goTo(index)))
+  controls.append(...buttons)
+  paging.replaceChildren(controls, arrows)
+
+  // Several cards can share the final scroll position on wide screens.
+  // Collapse those stops before choosing the current dot, including subpixel rounding.
+  let stops = []
+  function measure() {
+    const end = Math.max(0, gallery.scrollWidth - gallery.clientWidth)
+    const start = projects[0].offsetLeft
+    stops = []
+    projects.forEach((project, index) => {
+      const offset = project.offsetLeft - start
+      const position = index === projects.length - 1 || offset >= end - 1 ? end : offset
+      if (position !== stops[stops.length - 1]) stops.push(position)
+    })
+    buttons.forEach((button, index) => { button.hidden = index >= stops.length })
+    updateCurrent()
   }
 
   function goTo(index) {
-    if (index < 0 || index >= projects.length) return
+    if (index < 0 || index >= stops.length) return
     gallery.scrollTo({
-      left: snapPosition(index),
+      left: stops[index],
       behavior: reducedMotion.matches ? 'instant' : 'smooth'
     })
   }
 
   function updateCurrent() {
-    current = 0
-    let nearest = Infinity
-    projects.forEach((project, index) => {
-      const distance = Math.abs(gallery.scrollLeft - snapPosition(index))
-      if (distance < nearest) {
-        nearest = distance
-        current = index
-      }
-    })
+    const left = gallery.scrollLeft
+    current = stops.reduce((best, stop, index) =>
+      Math.abs(left - stop) < Math.abs(left - stops[best]) ? index : best, 0)
     previous.disabled = current === 0
-    next.disabled = snapPosition(current) >= snapPosition(projects.length - 1) - 1
+    next.disabled = current === stops.length - 1
     buttons.forEach((button, index) => {
-      button.hidden = index > 0 && Math.abs(snapPosition(index) - snapPosition(index - 1)) < 1
       if (index === current) button.setAttribute('aria-current', 'true')
       else button.removeAttribute('aria-current')
     })
@@ -61,18 +77,16 @@ function initializeProjectGallery(gallery) {
     })
   }
 
-  previous.addEventListener('click', () => goTo(current - 1))
-  next.addEventListener('click', () => goTo(current + 1))
   gallery.addEventListener('scroll', updateCurrent, { passive: true })
-  new ResizeObserver(updateCurrent).observe(gallery)
+  const observer = new ResizeObserver(measure)
+  observer.observe(gallery)
+  observer.observe(projects[0])
   new MutationObserver(labelControls).observe(document.documentElement, { attributeFilter: ['lang'] })
   labelControls()
-  updateCurrent()
-  controls.hidden = false
-  arrows.hidden = false
+  measure()
 }
 
-document.querySelectorAll('#featured-gallery, #additional-gallery').forEach(initializeProjectGallery)
+document.querySelectorAll('[data-gallery-for]').forEach(initializeProjectGallery)
 
 function animateArchiveAura(aura) {
   if (!aura.animate || !window.IntersectionObserver) return

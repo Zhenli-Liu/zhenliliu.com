@@ -1,0 +1,57 @@
+/* Project paging. Each host places the dots and arrows in its own layout. */
+.featured-controls,
+.featured-arrows {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.featured-controls { --dot-highlight: var(--color-accent); }
+[data-home-theme="dark"] .featured-controls { --dot-highlight: var(--color-nav-interests); }
+
+:is(.featured-controls, .featured-arrows) button {
+  display: grid;
+  place-items: center;
+  min-height: var(--control-min);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.featured-arrows button {
+  flex: none;
+  width: var(--control-min);
+  height: var(--control-min);
+  border-radius: 50%;
+  background: #d6d7da;
+  color: var(--color-brand-charcoal);
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+.featured-arrows button:first-child svg { transform: rotate(180deg); }
+.featured-arrows button:enabled:is(:hover, :focus-visible) { background: #bcbec3; }
+.featured-arrows button:disabled {
+  cursor: default;
+  background: transparent;
+  color: var(--color-muted);
+  opacity: .42;
+}
+
+.featured-controls button {
+  width: 36px;
+  min-width: 24px;
+  background: transparent;
+  color: var(--color-muted);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+.featured-controls button[hidden] { display: none; }
+.featured-controls button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: width var(--duration-normal) var(--ease-out);
+}
+.featured-controls button:is([aria-current="true"], :hover, :focus-visible) {
+  color: var(--dot-highlight);
+}
+.featured-controls button[aria-current="true"] { width: 48px; }
+.featured-controls button[aria-current="true"]::before { width: var(--active-dot-width, 30px); }
