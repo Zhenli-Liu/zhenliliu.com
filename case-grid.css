@@ -238,6 +238,10 @@ body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-
 .case-study {
   --chapter-space: var(--space-16);
 }
+.case-study > picture.full-bleed-art {
+  display: block;
+  --case-cover-height: auto;
+}
 .case-study > .full-bleed-art img { display: block; }
 .case-study .toc { position: static; }
 @media (min-width: 700px) {
@@ -273,7 +277,9 @@ body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-
   gap: var(--space-6);
 }
 .case-study .case-topic { gap: var(--space-4); }
-.case-study .chapter h3 {
+.case-study .chapter h3,
+.case-study .chapter .case-takeaway {
+  display: block;
   margin: 0;
   font: var(--type-heading-s);
   color: var(--color-ink);
@@ -282,7 +288,7 @@ body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-
   text-wrap: balance;
 }
 body[data-case] .case-study .chapter h2.case-chapter-title:lang(zh),
-.case-study .chapter h3:lang(zh) {
+.case-study .chapter :is(h3, h4, li, figcaption):lang(zh) {
   letter-spacing: normal;
   line-break: var(--type-zh-line-break);
 }
@@ -292,11 +298,24 @@ body[data-case] .case-study .chapter h2.case-chapter-title:lang(zh),
   max-width: 100%;
   vertical-align: top;
 }
-.case-study .chapter p {
+.case-study .chapter :is(p, ul, h4) {
   margin: 0;
   font: var(--type-body);
   color: var(--color-secondary);
   overflow-wrap: anywhere;
+}
+.case-study .chapter h4 {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.case-study .chapter ul {
+  list-style: disc;
+  padding-inline-start: 1.25em;
+}
+.case-study .chapter li + li { margin-top: var(--space-2); }
+.case-study .chapter .resource-link {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 .case-study .chapter figure { margin: 0; min-width: 0; }
 .case-study .chapter figure img {

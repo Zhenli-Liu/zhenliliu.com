@@ -1,4 +1,4 @@
-"""Sync the Layout token rows and Tate Date navigator with the portfolio sources."""
+"""Sync the Layout documentation and validate all cases using the shared pattern."""
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -75,7 +75,7 @@ class CaseStudy(HTMLParser):
         a = dict(attrs)
         classes = a.get("class", "").split()
         if tag == "main" and "case-study" not in classes:
-            raise ValueError("Reference case must use the shared case-study layout")
+            raise ValueError("Case must use the shared case-study layout")
         if tag == "details" and "chapter-menu" in classes:
             self.in_menu = True
         if self.in_menu and tag == "a":
@@ -95,11 +95,12 @@ class CaseStudy(HTMLParser):
             self.panel = self.panels[lang] = []
         if tag != "section" and self.panel is None:
             raise ValueError(f"{self.chapters[-1]}: missing language panel")
-        if tag == "h2":
+        if tag in ("h2", "h3", "h4"):
             self.in_title = True
+        if tag == "h2":
             if "case-chapter-title" not in classes:
                 raise ValueError("Use the shared chapter title style")
-        if tag in ("h2", "h3", "figure", "figcaption"):
+        if tag in ("h2", "h3", "h4", "figure", "figcaption"):
             self.panel.append(tag)
         if tag == "img":
             if not a.get("alt", "").strip() or a["alt"].startswith("Evidence /"):
@@ -109,7 +110,7 @@ class CaseStudy(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "details":
             self.in_menu = False
-        if tag == "h2":
+        if tag in ("h2", "h3", "h4"):
             self.in_title = False
         if tag == "section" and self.panels is not None:
             en = self.panels.get("en", [])
@@ -119,12 +120,16 @@ class CaseStudy(HTMLParser):
             self.panels = None
 
 
-def check_reference(spec):
-    page = CaseStudy()
-    page.feed((ROOT / spec["reference"]).read_text())
-    page.close()
-    if not page.menu or page.menu != page.chapters or len(set(page.menu)) != len(page.menu):
-        raise ValueError("The chapter menu must match the article in reading order")
+def check_cases(spec):
+    for path in [spec["reference"], *spec["adopters"]]:
+        page = CaseStudy()
+        try:
+            page.feed((ROOT / path).read_text())
+            page.close()
+            if not page.menu or page.menu != page.chapters or len(set(page.menu)) != len(page.menu):
+                raise ValueError("The chapter menu must match the article in reading order")
+        except (ValueError, KeyError) as error:
+            raise ValueError(f"{path}: {error}") from error
     for role in spec["typography"]:
         if role["token"] not in spec["tokens"]:
             raise ValueError(f"Unknown case typography token {role['token']}")
@@ -189,11 +194,11 @@ def render(source, spec):
 if __name__ == "__main__":
     original = PAGE.read_text()
     spec = json.loads(SOURCE.read_text())
-    check_reference(spec)
+    check_cases(spec)
     updated = render(original, spec)
     if "--check" in sys.argv:
         if updated != original:
             raise SystemExit("Layout is out of sync")
     else:
         PAGE.write_text(updated)
-    print("Layout matches the case study and CSS tokens.")
+    print("Layout matches the case studies and CSS tokens.")

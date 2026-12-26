@@ -2,6 +2,7 @@
   "id": "case-study-layout",
   "type": "pattern",
   "reference": "tate.html",
+  "adopters": ["boeing.html", "isdin.html", "volvo.html"],
   "stylesheet": "case-grid.css",
   "tokenStylesheet": "design-tokens.css",
   "title": {"en": "Case Study Layout", "zh": "案例页布局"},
@@ -26,7 +27,8 @@
     {"en":"Summary","zh":"摘要","token":"--case-type-summary"},
     {"en":"Chapter title","zh":"章节主标题","token":"--case-type-chapter"},
     {"en":"Section heading","zh":"小节标题","token":"--type-heading-s"},
-    {"en":"Body text","zh":"正文","token":"--type-body"},
+    {"en":"Subheading (bold)","zh":"小节内子标题（加粗）","token":"--type-body"},
+    {"en":"Body text and lists","zh":"正文与列表","token":"--type-body"},
     {"en":"Role and credits","zh":"角色与署名","token":"--type-meta"},
     {"en":"Caption","zh":"图注","token":"--type-caption"}
   ],
