@@ -95,16 +95,14 @@ body header :is(.language-trigger,.language-switch,.language-options button,.men
 
 /* Both bilingual case templates use the same text roles. */
 body[data-case] .case-page { padding-top: var(--space-16); }
-body[data-case] .case-page.l2 { padding-top: calc(2 * var(--space-16)); }
 body[data-case] .refreshed-hero { padding-top: var(--space-16); }
 body[data-case] .case-page .reading-layout { gap: var(--layout-gap); margin-top: var(--space-16); }
 
-body[data-case] .l2-hero h1,
 body[data-case] .refreshed-hero .case-title,
 body[data-case] .refreshed-hero .case-title :is(div,p,span) { font: var(--type-title) !important; }
 body[data-case] .case-page .read-next h2 { font: var(--type-heading-l) !important; }
 body[data-case] .case-page :is(.read-next p,.role-evolution,.role-note) { font: var(--type-body); }
-body[data-case] .case-page :is(.toc p,.small-label,.l2-field p:first-child) { font: var(--type-meta); }
+body[data-case] .case-page :is(.toc p,.small-label) { font: var(--type-meta); }
 body[data-case] .case-page figcaption { font: var(--type-caption); color: var(--muted); margin-top: var(--space-2); }
 body[data-case] .case-page .toc a { min-height: var(--control-min); }
 body[data-case] .case-page .read-next p { max-width: var(--case-prose-width, var(--layout-reading)); }
@@ -148,12 +146,12 @@ body[data-case] .language-options, .home-page .language-options { border-radius:
   body[data-case] :is(.editorial-header,.home-header).glass-header, .site-page .home-header { background: var(--paper); }
 }
 
-:lang(zh):is(.statement h2, .work-group h2, .project-caption h3, .case-title, .case-title *, .l2-hero h1, .footer-inner h2, .case-colophon h2, .chapter p) { letter-spacing: normal; }
+:lang(zh):is(.statement h2, .work-group h2, .project-caption h3, .case-title, .case-title *, .footer-inner h2, .case-colophon h2, .chapter p) { letter-spacing: normal; }
 
 html:lang(zh) body[data-case] .case-page .language-panel p:not([style*="--type-"]) { font-weight: inherit; }
 
 body[data-case] .case-page [role="heading"][aria-level="2"] { font: var(--type-heading-l) !important; }
-body[data-case] .case-page :is(.case-title,.l2-hero h1,[role="heading"],.chapter p):lang(zh),
+body[data-case] .case-page :is(.case-title,[role="heading"],.chapter p):lang(zh),
 .home-page :is(.statement h2,.work-group h2,.project-caption h3):lang(zh) {
   letter-spacing: normal;
   white-space: normal;
@@ -168,12 +166,10 @@ html:lang(zh) body[data-case], html:lang(zh) .home-page { letter-spacing: normal
 html:lang(zh) .home-page .work-group > p,
 html:lang(zh) .home-page .footer-inner p { font-weight: 400; }
 /* Balance short final lines without inserting language-specific breaks. */
-.case-page :is(.case-title, .case-title p, .l2-hero h1, [role="heading"], [style*="--type-heading"]):lang(zh),
+.case-page :is(.case-title, .case-title p, [role="heading"], [style*="--type-heading"]):lang(zh),
 .home-page :is(.hero-note p, .work-group h2) {
   text-wrap: balance;
 }
-
-.l2-hero .title-phrase { display: inline-block; max-width: 100%; }
 
 /* Lead with two research tracks and keep the rest of the directory compact. */
 .site-page.home-page main { max-width: var(--project-max); }

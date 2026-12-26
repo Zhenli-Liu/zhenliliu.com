@@ -53,12 +53,6 @@ html[lang=zh-CN] .refreshed-hero .hero-overview{padding-bottom:120px}
 .refreshed-hero [data-node-id='36:464']{width:391px;height:391px;flex:none!important;align-self:start!important}
 .synced-chapter [data-name='Vector']{flex-shrink:0!important}
 .synced-chapter [data-name='主题分析 / Coding tree · 方法示意']{height:auto!important;min-height:316px}
-.publication-gallery{padding-block:32px;overflow:hidden;width:100%;margin-top:0;--gallery-width:272px;--gallery-step:1152px}
-.gallery-track{display:flex;width:max-content;position:relative;left:calc(-1 * var(--gallery-step));animation:gallery-rightward 40s linear infinite}
-.gallery-group{display:flex;gap:16px;padding-right:16px;flex:none}
-.gallery-group img{display:block;flex:none;width:var(--gallery-width);height:auto;aspect-ratio:272/365.639;object-fit:cover}
-@keyframes gallery-rightward{from{translate:0 0}to{translate:var(--gallery-step) 0}}
-.publication-gallery:is(:hover,:focus-visible) .gallery-track{animation-play-state:paused}
 .case-title{font-size:64px;line-height:1.13}
 .case-page .case-title>div{font-size:inherit!important}
 .case-page .toc{max-height:calc(100vh - 140px);overflow-y:auto}
@@ -98,12 +92,6 @@ html[lang=zh-CN] .refreshed-hero .hero-overview{padding-bottom:120px}
  .refreshed-hero .hero-details{padding-top:24px!important}
  .refreshed-hero .hero-overview{margin-top:32px;padding-top:28px!important;padding-bottom:32px!important;gap:28px!important}
  .full-bleed-art{aspect-ratio:2560/948}
- .publication-gallery{--gallery-width:200px;--gallery-step:864px;padding-block:24px}
-}
-@media(prefers-reduced-motion:reduce){
- .publication-gallery{overflow-x:auto}
- .gallery-track{animation:none;left:0}
- .gallery-group:not(:first-child){display:none}
 }
 
 /* Figma Case section 337:5270, refreshed 2026-10-06.
@@ -113,7 +101,6 @@ html[lang=zh-CN] .refreshed-hero .hero-overview{padding-bottom:120px}
 .case-page .complete-image img{position:static!important;inset:auto!important;display:block;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;transform:none!important}
 .case-page .full-bleed-art{height:auto!important;aspect-ratio:auto!important;overflow:visible}
 .case-page .full-bleed-art img{height:auto!important;object-fit:contain!important}
-.publication-gallery .gallery-group img{height:auto;aspect-ratio:auto;object-fit:contain}
 /* Text frames grow with wrapping rather than clipping at the desktop height. */
 .case-page .design-node:has(>p):not([data-absolute]){height:auto!important}
 .refreshed-hero .hero-overview .complete-image{align-self:flex-start}

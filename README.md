@@ -40,7 +40,8 @@ python3 -m http.server 4321 --bind 127.0.0.1
 | Tate Date 项目信息 | [content/projects/tate.json](content/projects/tate.json) | 首页卡片、案例角色、设计系统示例和搜索 |
 | 页头与导航对比度 | `templates/site-header*.html`、`nav-contrast.js` | 共享页头和脚本缓存版本 |
 | 章节目录与文档侧栏 | `design-tokens.css`、`section-navigation.css` | 案例与设计系统共用的间距 |
-| Tate Date、Boeing、YourServe 和 Volvo 章节 | 各案例 HTML、`case-grid.css` | 迁移新案例后，将文件名加入布局规范的 `adopters`。同步时核对目录锚点、双语标题层级、图版顺序、尺寸与图注结构 |
+| 双语案例（Tate Date、Boeing、YourServe、Volvo、Bosch、IASDR） | 各案例 HTML、`case-grid.css` | 以 Tate Date 为参考，其他双语面板案例加入 `adopters`。同步时核对目录锚点、双语标题层级、图版顺序、尺寸与图注结构 |
+| 交互案例（ÆFFECT、Segway） | 各案例 HTML、`case-grid.css`、`aeffect.css` 和 `journal.css` | 文件名加入 `interactive`，章节使用 `case-interactive`，标题和图注用 `data-en` 与 `data-zh` 原位切换。同步检查目录、双语标注和图片尺寸，预览时检查翻页和图表选择状态 |
 | 案例布局规范 | `patterns/case-study-layout.json`、`templates/case-layout-map.html`、`design-tokens.css` | 设计系统的布局说明和变量表 |
 | 首页画廊与按钮示例 | `project-gallery.css`、`featured-works.js` | 精选作品、更多项目、设计系统的按钮与间距示例 |
 | 卡片与间距示例 | `index.html`、`tate.html` | 设计系统内嵌的真实页面片段 |

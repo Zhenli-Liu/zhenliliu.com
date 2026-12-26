@@ -64,8 +64,10 @@ def option(item):
 class CaseStudy(HTMLParser):
     """Compare the chapter menu and the structure of both translations."""
 
-    def __init__(self):
+    def __init__(self, interactive=False):
         super().__init__()
+        self.interactive = interactive
+        self.label = None
         self.menu = []
         self.chapters = []
         self.panels = None
@@ -82,12 +84,33 @@ class CaseStudy(HTMLParser):
             self.menu.append(a["href"])
         if tag == "section" and "chapter" in classes:
             self.chapters.append("#" + a["id"])
+            if ("case-interactive" in classes) != self.interactive:
+                raise ValueError(f"{self.chapters[-1]}: chapter layout differs from the pattern")
             self.panels = {}
             self.panel = None
+            self.heading_count = 0
         if self.panels is None:
             return
         if "style" in a or "synced-chapter" in classes or (self.in_title and tag == "br"):
             raise ValueError(f"{self.chapters[-1]}: use shared styles and natural title wrapping")
+        if tag in ("h2", "h3", "h4"):
+            self.in_title = True
+        if tag == "h2" and "case-chapter-title" not in classes:
+            raise ValueError("Use the shared chapter title style")
+        if self.interactive:
+            # One live reader or diagram, with translated headings and captions.
+            if "language-panel" in classes:
+                raise ValueError("Do not duplicate interactive chapters across languages")
+            if tag == "h2":
+                self.heading_count += 1
+            if tag in ("h2", "h3", "h4", "figcaption") or (tag == "p" and "aria-live" not in a):
+                self.label = tag
+                self.translated = False
+            if self.label and all(a.get(key, "").strip() for key in ("data-en", "data-zh")):
+                self.translated = True
+            if tag == "img" and ("alt" not in a or not all(a.get(k) for k in ("src", "width", "height"))):
+                raise ValueError(f"{self.chapters[-1]}: supply image dimensions, source and alt attribute")
+            return
         if "language-panel" in classes:
             lang = a["data-language"]
             if lang not in ("en", "zh") or lang in self.panels or a.get("lang", "").split("-")[0] != lang:
@@ -95,11 +118,6 @@ class CaseStudy(HTMLParser):
             self.panel = self.panels[lang] = []
         if tag != "section" and self.panel is None:
             raise ValueError(f"{self.chapters[-1]}: missing language panel")
-        if tag in ("h2", "h3", "h4"):
-            self.in_title = True
-        if tag == "h2":
-            if "case-chapter-title" not in classes:
-                raise ValueError("Use the shared chapter title style")
         if tag in ("h2", "h3", "h4", "figure", "figcaption"):
             self.panel.append(tag)
         if tag == "img":
@@ -112,7 +130,16 @@ class CaseStudy(HTMLParser):
             self.in_menu = False
         if tag in ("h2", "h3", "h4"):
             self.in_title = False
+        if tag == self.label:
+            if not self.translated:
+                raise ValueError(f"{self.chapters[-1]}: missing bilingual {tag}")
+            self.label = None
         if tag == "section" and self.panels is not None:
+            if self.interactive:
+                if self.heading_count != 1:
+                    raise ValueError(f"{self.chapters[-1]}: use one bilingual chapter heading")
+                self.panels = None
+                return
             en = self.panels.get("en", [])
             if (en.count("h2") != 1 or en[0] != "h2" or en != self.panels.get("zh")
                     or en.count("figure") != sum(isinstance(item, tuple) for item in en)):
@@ -121,8 +148,8 @@ class CaseStudy(HTMLParser):
 
 
 def check_cases(spec):
-    for path in [spec["reference"], *spec["adopters"]]:
-        page = CaseStudy()
+    for path in [spec["reference"], *spec["adopters"], *spec["interactive"]]:
+        page = CaseStudy(interactive=path in spec["interactive"])
         try:
             page.feed((ROOT / path).read_text())
             page.close()

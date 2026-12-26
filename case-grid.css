@@ -63,11 +63,6 @@ html[lang] body[data-case] .case-grid-pilot > .reading-layout {
 .case-grid-pilot .reading-layout > aside { grid-column: span var(--case-sidebar-span); min-width: 0; }
 .case-grid-pilot .reading-layout > .chapters { grid-column: span var(--case-content-span); min-width: 0; }
 .case-grid-pilot .toc { width: 100%; max-width: 100%; padding-right: var(--space-3); }
-.case-grid-pilot .synced-chapter [data-name="Heading"] { padding-top: 0 !important; }
-body[data-case] .case-grid-pilot .synced-chapter [data-name="Heading"] > .design-node {
-  font: var(--case-type-chapter) !important;
-  letter-spacing: -.045em;
-}
 html[lang] .case-grid-pilot > .read-next {
   margin-inline: calc((100% + var(--case-gap)) / 4) 0;
 }
@@ -168,7 +163,6 @@ body[data-case] .case-grid-pilot .chapter h2.case-chapter-title {
   margin: 0;
   color: var(--color-ink);
 }
-.case-grid-pilot.l2 .chapter .l2-column:has(> div > .case-chapter-title) { padding-top: 0 !important; }
 .case-grid-pilot .case-credits a { display: inline-block; margin-top: var(--space-2); }
 body[data-case] .case-grid-pilot > .publication-gallery {
   padding: 0;
@@ -234,7 +228,7 @@ body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-
   background: #000;
 }
 
-/* Semantic case studies opt in as their exported chapters are retired. */
+/* Shared chapter layout. Interactive chapters keep a single live DOM across languages. */
 .case-study {
   --chapter-space: var(--space-16);
 }
@@ -271,13 +265,15 @@ body:is([data-case="segway"],[data-case="tate"]) .case-grid-pilot > .full-bleed-
   border-bottom: 0;
 }
 .case-study .chapter > .language-panel:not([hidden]),
+.case-study:where(:not(.journal)) .case-interactive,
 .case-study .case-topic {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 .case-study .case-topic { gap: var(--space-4); }
-.case-study .chapter h3,
+.case-study .chapter:where(:not(.case-interactive)) h3,
+.case-study .case-interactive > h3,
 .case-study .chapter .case-takeaway {
   display: block;
   margin: 0;
@@ -298,7 +294,9 @@ body[data-case] .case-study .chapter h2.case-chapter-title:lang(zh),
   max-width: 100%;
   vertical-align: top;
 }
-.case-study .chapter :is(p, ul, h4) {
+.case-study .chapter:where(:not(.case-interactive)) :is(p, ul, h4),
+.case-study .case-interactive > p {
+  max-width: none;
   margin: 0;
   font: var(--type-body);
   color: var(--color-secondary);
@@ -317,8 +315,10 @@ body[data-case] .case-study .chapter h2.case-chapter-title:lang(zh),
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.case-study .chapter figure { margin: 0; min-width: 0; }
-.case-study .chapter figure img {
+.case-study .chapter:where(:not(.case-interactive)) figure,
+.case-study .case-interactive > figure:where(:not([class])) { margin: 0; min-width: 0; }
+.case-study .chapter:where(:not(.case-interactive)) figure img,
+.case-study .case-interactive > figure > img {
   display: block;
   width: 100%;
   height: auto;
