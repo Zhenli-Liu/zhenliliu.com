@@ -28,3 +28,7 @@ python3 -m http.server 4321 --bind 127.0.0.1
 发布脚本从 Git 跟踪的文件中选择页面、样式、脚本和静态资源。每次构建前检查双语搜索索引。新增页面后运行 `python3 scripts/sync-search.py`，并将生成的索引与页面一起提交。新增资源目录时，同步更新发布范围。
 
 九号项目使用公开版 `assets/ninebot/practices.html`。逐张确认可公开的研究图版另存到 `assets/ninebot/images/reviewed/`。本地预览可用 `?lang=zh&view=public#aesthetics` 核对公开版。未审阅图版、附件、浏览器配置和本地工具不进入发布目录。请勿直接上传整个工作目录。
+
+## Interests 年度回顾
+
+原件保存在网站目录之外。网页版本保存在 `assets/review-24.enc`，包含原件之外的补充内容。更换密码时，在装有 pdfplumber 和 cryptography 的本地 Python 环境中运行 `python3 scripts/lock-review.py`，按提示输入当前密码和新密码，保留完整网页版本。发布构建只复制密文，不需要密码或上述依赖。已分发的旧副本仍可用旧密码打开。

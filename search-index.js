@@ -70,6 +70,7 @@ const portfolioSearchIndex = [
   ["experience", "about#experience-csm", "Central Saint Martins", "中央圣马丁艺术与设计学院", "UAL CSM MA innovation management 创新管理", ""],
   ["experience", "about#experience-tongji", "Tongji University", "同济大学", "industrial design 工业设计", ""],
   ["interest", "interest#why-we-design", "As AI Gets Faster, Let’s Remember Why We Design", "当 AI 越来越快，别忘了我们为什么做设计", "Medium essay writing 文章 随笔 人工智能", ""],
+  ["interest", "interest#year-24", "24 — A Year in Review", "24 岁年度回顾", "", ""],
   ["interest", "interest#ascii-travel", "2026, ascii for travel memories", "2026，旅行记忆的 ASCII 创作", "", ""],
   ["interest", "interest#ascii-art", "2026, ASCII Art Exploration", "2026，ASCII 艺术探索", "animal animation video 动物 春节 视频 动画", ""],
   ["interest", "interest#kew", "2025, Photography Collection - Kew Gardens 🇬🇧", "2025，摄影集 — 英国邱园 🇬🇧", "", ""],
