@@ -167,7 +167,7 @@
     const sounds = window.homeSound
     let selected = 0, rotation = 0, enabled = false
     function align() {
-      const angle = parseFloat(keys[selected].style.getPropertyValue('--angle'))
+      const angle = parseFloat(getComputedStyle(keys[selected]).getPropertyValue('--angle'))
       rotation = window.portfolioOrbit.turnToRight(angle, rotation)
       strip.style.setProperty('--vl-turn', rotation + 'deg')
     }

@@ -46,18 +46,8 @@
   color: inherit;
 }
 
-/* Anchor the rule to the moving edge instead of clipping it with the text. */
-.about-page [data-accordion] details:has(.accordion-track) .detail { border: 0; }
-.about-page [data-accordion] details[open]:has(.accordion-track)::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 calc(var(--about-date) + 32px);
-  border-bottom: 1px solid var(--color-line);
-}
-.about-page [data-accordion] .detail > a:focus-visible { outline-offset: -2px; }
 @media (max-width: 699px) {
   [data-accordion] { --pace: .75; }
-  .about-page [data-accordion] details[open]:has(.accordion-track)::after { left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-accordion] { --pace: 0; }

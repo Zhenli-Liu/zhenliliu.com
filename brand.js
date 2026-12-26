@@ -26,7 +26,7 @@
    demo.classList.remove('vl-pending')
  }
  function rotateToSelection(){
-   const angle=parseFloat(symbols[selected].style.getPropertyValue('--angle'))
+   const angle=parseFloat(getComputedStyle(symbols[selected]).getPropertyValue('--angle'))
    const next=portfolioOrbit.turnToRight(angle,rotation)
    const change=next-rotation
    rotation=next

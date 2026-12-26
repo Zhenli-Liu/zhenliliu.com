@@ -30,6 +30,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.styles = []
+        self.required_styles = set()
+        self.errors = []
         self.scripts = []
         self.ids = Counter()
         self.galleries = []
@@ -39,6 +41,21 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        classes = attr.get('class', '').split()
+        if 'home-header' in classes:
+            self.required_styles.update(('shared-header.css', 'header-glass.css', 'main-header.css', TOKEN_FILE))
+        if 'portfolio-footer' in classes:
+            self.required_styles.add('site-footer.css')
+        if 'case-page' in classes:
+            self.required_styles.update(('case-grid.css', 'section-navigation.css', 'portfolio-tokens.css'))
+        if 'b-symbols' in classes:
+            self.required_styles.add('brand.css')
+        if 'about-page' in classes:
+            self.required_styles.add('about.css')
+        if 'experience-list' in classes and 'data-accordion' not in attr:
+            self.errors.append('Use the shared accordion for experience and education')
+        if 'data-accordion' in attr:
+            self.required_styles.add('accordion.css')
         if tag == 'link' and attr.get('rel') == 'stylesheet':
             url = urlsplit(attr['href'])
             if not url.netloc:
@@ -79,7 +96,8 @@ def inventory(details):
     css = {p: clean(s) for p, s in sources.items() if p.endswith('.css')}
     tokens = {k for _, k, _ in declarations(css[TOKEN_FILE]) if k.startswith('--')}
     pages, linked, copies, roles = {}, Counter(), set(), set()
-    gallery_errors = []
+    gallery_errors, style_errors = [], []
+    scripts = set()
     # The guide also embeds the homepage section in its spacing template.
     gallery_hosts = {'index.html': ('featured-gallery', 'additional-gallery'),
                      'design-system.html': ('button-covers', 'featured-gallery')}
@@ -93,7 +111,16 @@ def inventory(details):
                         gallery_errors.append(f'{path}: expected one gallery and control group for {target}')
                 if page.styles.count('project-gallery.css') != 1 or page.scripts.count('featured-works.js') != 1:
                     gallery_errors.append(f'{path}: load project-gallery.css and featured-works.js once')
-            linked.update(set(page.styles))
+            for name, count in Counter(page.styles).items():
+                if count > 1:
+                    page.errors.append(f'duplicate stylesheet {name}')
+            for name in sorted(page.required_styles - set(page.styles)):
+                page.errors.append(f'missing component stylesheet {name}')
+            if ('case-grid.css' in page.styles or path == 'about.html') and page.counts['inline']:
+                page.errors.append('Move inline styles to the shared layout or component')
+            style_errors.extend(f'{path}: {issue}' for issue in page.errors)
+            scripts.update(page.scripts)
+            linked.update(page.styles)
             copies.update(page.copies)
             roles.update(page.roles)
             pages[path] = dict(page.counts, sheets=len(page.styles), tokens=TOKEN_FILE in page.styles)
@@ -103,6 +130,11 @@ def inventory(details):
     reader = Page()
     reader.feed((ROOT / 'assets/ninebot/practices.html').read_text(encoding='utf-8'))
     reader_links = [normpath('assets/ninebot/' + path) for path in reader.styles]
+    # The nested project reader and shadow DOM components load styles separately.
+    scripts.update(normpath('assets/ninebot/' + path) for path in reader.scripts)
+    dynamic = {normpath(path) for script in scripts if script in sources
+               for path in re.findall(r"""new URL\(['"]([\w./-]+\.css)(?:\?[^'"]*)?['"],\s*root\)""", sources[script])}
+    referenced = set(linked) | set(reader_links) | dynamic
     groups = {name: Counter() for name in GROUPS}
     overrides, widths, evidence = Counter(), Counter(), []
     shadows = []
@@ -129,13 +161,15 @@ def inventory(details):
             if details:
                 evidence.append([path, line, group, key, kind])
     return {
-        'gallery_errors': gallery_errors,
+        'gallery_errors': gallery_errors, 'style_errors': style_errors,
+        'component_styles': sorted(dynamic),
+        'unreferenced_styles': sorted(set(css) - referenced),
         'files': Counter(Path(p).suffix for p in sources),
         'tokens': len(tokens), 'copy_names': len(copies),
         'copies_outside_tokens': sorted(copies - tokens),
         'roles_outside_tokens': sorted(roles - tokens), 'shared_token_overrides': shadows,
         'pages': pages, 'reader': dict(reader.counts, styles=reader_links),
-        'missing_styles': sorted((set(linked) | set(reader_links)) - set(files)),
+        'missing_styles': sorted(referenced - set(files)),
         'no_direct_link': sorted(set(css) - set(linked)),
         'properties': groups, 'important': dict(overrides.most_common()),
         'width_queries_px': dict(widths.most_common()),
@@ -154,9 +188,11 @@ def luminance(colour):
 
 def check(data):
     """Catch missing roles, local copies of shared typography and unreadable navigation."""
-    for name in ('gallery_errors', 'missing_styles', 'copies_outside_tokens', 'roles_outside_tokens', 'shared_token_overrides'):
+    for name in ('gallery_errors', 'style_errors', 'missing_styles', 'copies_outside_tokens', 'roles_outside_tokens', 'shared_token_overrides'):
         if data[name]:
             raise SystemExit(f'{name}: {data[name]}')
+    if data['unreferenced_styles']:
+        print("Review styles without a detected consumer:", ', '.join(data['unreferenced_styles']))
     css = clean((ROOT / TOKEN_FILE).read_text())
     tokens = {key: value for _, key, value in declarations(css)}
 

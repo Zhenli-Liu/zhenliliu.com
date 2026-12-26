@@ -25,8 +25,7 @@
   background-color: #dedee4;
 }
 :is(.docs-sidebar .nav-group, .case-page .toc) a:focus-visible { outline-offset: -2px; }
-.case-page .toc a::before { content: none; }
-.case-page .toc::after { content: none; }
+.case-page .toc a > span { min-width: 0; overflow-wrap: anywhere; }
 .case-page .toc a small {
   flex: 0 0 20px;
   font: 400 11px/1.35 var(--font-body);
@@ -62,8 +61,8 @@ body[data-case] .chapter-menu summary {
 }
 .chapter-menu[open] summary::after { rotate: 45deg; }
 body[data-case] .chapter-menu a[aria-current] { font-weight: 600; }
-body[data-case] :is(.case-title,h1),
-body[data-case] :is(.case-title,h1) * { color: var(--color-ink) !important; }
+body[data-case] h1,
+body[data-case] h1 * { color: var(--color-ink) !important; }
 body[data-case] .chapter :is(.segway-inline-quote,.case-inline-quote,blockquote,blockquote p,[data-name="Context quote"] p) {
   font: var(--type-body) !important;
   color: var(--color-secondary) !important;

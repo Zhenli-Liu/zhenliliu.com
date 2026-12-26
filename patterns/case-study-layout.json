@@ -3,7 +3,7 @@
   "type": "pattern",
   "reference": "tate.html",
   "adopters": ["boeing.html", "isdin.html", "volvo.html", "bosch.html", "iasdr.html"],
-  "interactive": ["aeffect.html", "segway.html"],
+  "interactive": ["aeffect.html", "segway.html", "portfolio-journal.html"],
   "stylesheet": "case-grid.css",
   "tokenStylesheet": "design-tokens.css",
   "title": {"en": "Case Study Layout", "zh": "案例页布局"},

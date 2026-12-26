@@ -66,6 +66,12 @@
 .vl-controls{display:flex;gap:24px;border-bottom:1px solid var(--color-line);margin:16px 0 20px}
 .vl-controls button{background:none;border:none;border-bottom:2px solid transparent;font-size:14px;padding:0;min-height:46px}
 .vl-controls [aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+/* The design guide and journal share the five symbols in reading order. */
+.b-symbols > button:nth-of-type(1) { --x: 10%; --angle: -234deg; --fill: var(--blue); --fg: var(--color-on-accent); }
+.b-symbols > button:nth-of-type(2) { --x: 30%; --angle: -162deg; --fill: var(--mint); --fg: var(--color-brand-charcoal); }
+.b-symbols > button:nth-of-type(3) { --x: 50%; --angle: -90deg; --fill: var(--color-brand-charcoal); --fg: var(--mint); }
+.b-symbols > button:nth-of-type(4) { --x: 70%; --angle: -18deg; --fill: var(--pink); --fg: var(--color-brand-charcoal); }
+.b-symbols > button:nth-of-type(5) { --x: 90%; --angle: 54deg; --fill: var(--color-brand-mist); --fg: var(--blue); }
 .b-symbols{position:relative;height:22cqw;--radius:19cqw;--disc:8cqw;--settle:.82s cubic-bezier(.45,0,.18,1);transition:height var(--settle)}
 .b-symbols.orbit{height:50cqw}
 .vl-orbit,.b-symbols button{position:absolute;display:grid;place-items:center;top:50%;translate:-50% -50%}

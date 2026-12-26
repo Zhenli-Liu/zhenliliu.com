@@ -11,6 +11,8 @@
 
 [2026-12-26 审计基线与复测步骤](docs/design-system-audit.md)记录了双语页面实测、组件差异和修复顺序。在仓库根目录运行 `python3 scripts/audit-design.py` 查看当前清单，添加 `--details` 可定位样式来源。审计只读。同步和构建时会检查样式链接、文档引用、重复的全局字号与间距定义，以及六组导航文字的明暗对比度。浅底 Works 和 Interests 保留原品牌色，已知低对比度会提示警告，低于原有基线仍会阻止构建。
 
+审计会检查重复加载的样式和组件缺少的依赖。`no_direct_link` 只统计没有根页面直接引用的样式，`unreferenced_styles` 还会排除嵌入阅读器及动态组件加载的文件。删除样式前仍需核对脚本引用。案例、手记与 About 的排版写入 CSS，构建时检查页面是否重新出现内联样式。
+
 ## 设计系统更新记录
 
 在 `design-system.html#changelog` 新增版本时，沿用上一条的标题结构，填写日期、提交短哈希和本次实际使用的模型。模型名称保留原文，字段标签使用「模型」和「Model」。同一版本使用多个模型时逐一列出。
@@ -41,7 +43,10 @@ python3 -m http.server 4321 --bind 127.0.0.1
 | 页头与导航对比度 | `templates/site-header*.html`、`nav-contrast.js` | 共享页头和脚本缓存版本 |
 | 章节目录与文档侧栏 | `design-tokens.css`、`section-navigation.css` | 案例与设计系统共用的间距 |
 | 双语案例（Tate Date、Boeing、YourServe、Volvo、Bosch、IASDR） | 各案例 HTML、`case-grid.css` | 以 Tate Date 为参考，其他双语面板案例加入 `adopters`。同步时核对目录锚点、双语标题层级、图版顺序、尺寸与图注结构 |
-| 交互案例（ÆFFECT、Segway） | 各案例 HTML、`case-grid.css`、`aeffect.css` 和 `journal.css` | 文件名加入 `interactive`，章节使用 `case-interactive`，标题和图注用 `data-en` 与 `data-zh` 原位切换。同步检查目录、双语标注和图片尺寸，预览时检查翻页和图表选择状态 |
+| 交互案例与设计手记（ÆFFECT、Segway、Portfolio Journal） | 各案例 HTML、`case-grid.css`、`aeffect.css`、`journal.css` 和 `portfolio-journal.css` | 文件名加入 `interactive`，章节使用 `case-interactive`，标题和图注用 `data-en` 与 `data-zh` 原位切换。同步检查目录、双语标注和图片尺寸，预览时检查翻页和图表选择状态 |
+| About 经历 | `about.css`、`accordion.css`、`accordion.js` | 工作与教育使用 `data-accordion`，行距和分隔线随日期列宽调整 |
+| 品牌符号 | `brand.css` | 手记与设计系统按同一顺序排列五个符号。两处脚本从计算样式读取旋转角度 |
+| 页脚 | `site-footer.css` | 统一维护联系区域、品牌光效和底栏 |
 | 案例布局规范 | `patterns/case-study-layout.json`、`templates/case-layout-map.html`、`design-tokens.css` | 设计系统的布局说明和变量表 |
 | 首页画廊与按钮示例 | `project-gallery.css`、`featured-works.js` | 精选作品、更多项目、设计系统的按钮与间距示例 |
 | 卡片与间距示例 | `index.html`、`tate.html` | 设计系统内嵌的真实页面片段 |

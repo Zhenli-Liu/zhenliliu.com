@@ -61,6 +61,11 @@ html[lang] .portfolio-footer .footer-aura h2 {
   margin: 0;
 }
 .portfolio-footer .footer-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
   border-top: 1px solid #606068;
   padding-top: 22px;
   color: #d5d5d8;

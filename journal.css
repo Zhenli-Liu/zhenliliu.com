@@ -5,8 +5,6 @@
 .journal :is(button,input,a,summary) { scroll-margin-block:100px 64px }
 .journal .chapter-menu summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
 /* Shared case grid, statement, credits and chapter rhythm come from the case styles. */
-.journal .chapters { container:case-body / inline-size }
-.journal .chapter img { display:block }
 .journal #journey { scroll-margin-top:var(--space-3) }
 .journal .case-introduction h1:lang(zh) span span { display:inline-block }
 .journal .chapter:focus-visible { outline:2px solid var(--accent); outline-offset:4px }

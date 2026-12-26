@@ -48,15 +48,15 @@ body[data-case="portfolio-journal"].over-cover:has(.entry-cover.dark) .doc-tools
 body[data-case="portfolio-journal"].over-cover:has(.entry-cover.dark) .home-header .design-system-link::before { background: #f1f1f2; }
 
 .site-journal #opening {
-  scroll-margin-top: 64px;
+  scroll-margin-top: var(--header-height);
   display: grid;
   grid-template-columns: var(--case-grid);
   gap: var(--case-gap);
   padding-block: var(--space-case-intro);
   border-bottom: 1px solid var(--color-line);
 }
-.entry-byline { grid-column: span 3; font: var(--type-meta); color: var(--color-secondary); }
-.entry-byline + div { grid-column: span 9; }
+.entry-byline { grid-column: span var(--case-sidebar-span); font: var(--type-meta); color: var(--color-secondary); }
+.entry-byline + div { grid-column: span var(--case-content-span); }
 .site-journal :is(.chapter, #opening) p {
   font: var(--type-body);
   margin: var(--space-4) 0 0;
@@ -65,14 +65,12 @@ body[data-case="portfolio-journal"].over-cover:has(.entry-cover.dark) .home-head
 .site-journal :is(.chapter, #opening) p:lang(en) { text-wrap: pretty; }
 .site-journal :is(.chapter, #opening) p:lang(zh) { max-width: var(--case-prose-width, 39em); line-height: 1.85; }
 .site-journal #opening p.case-summary { margin: 0; font: var(--case-type-summary); max-width: var(--case-prose-width, 52ch); }
-.site-journal .chapter h2.case-chapter-title:lang(zh) { line-height: 1.3; letter-spacing: -.02em; }
 .site-journal .chapter .journal-subhead {
   margin: var(--space-8) 0 0;
   scroll-margin-top: 88px;
   font: 600 clamp(20px, 2vw, 27px)/1.35 var(--font-brand);
   letter-spacing: -.025em;
 }
-.site-journal #architecture .case-chapter-title { text-wrap: balance; }
 .site-journal .archive-goals {
   container-type: inline-size;
   margin: var(--space-8) 0 0;
@@ -166,7 +164,6 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 /* Three parts, with shorter chapter links within each. */
 .site-journal .entry-part { padding: 18px 0 6px; font: 600 14px/1.5 var(--font-body); }
 .site-journal .entry-part:first-of-type { padding-top: var(--space-1); }
-.site-journal .chapter-menu a + a { margin-top: 0; }
 .site-journal #handoff { scroll-margin-top: 100px; }
 
 .architecture-study { margin-block: var(--space-8); }
@@ -399,9 +396,6 @@ html:has(body[data-case="portfolio-journal"] :focus-visible) { scroll-behavior: 
 .process-detail .detail { padding-bottom: var(--space-3); }
 .site-journal .process-detail .case-reference { margin-top: var(--space-3); }
 .early-studies .detail .study-pair { margin-block: var(--space-2) var(--space-3); }
-@media (max-width: 699px) {
-  body[data-case="portfolio-journal"] .site-journal .toc { max-height: none; }
-}
 
 /* Brand lockup — isolated at reading size, then in the archived homepages. */
 .lockup-study { margin-block: var(--space-8); container-type: inline-size; }
