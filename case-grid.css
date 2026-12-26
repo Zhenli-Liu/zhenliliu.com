@@ -286,6 +286,12 @@ body[data-case] .case-study .chapter h2.case-chapter-title:lang(zh),
   letter-spacing: normal;
   line-break: var(--type-zh-line-break);
 }
+/* Break between phrases first. A narrow column can still wrap inside one. */
+.case-study .chapter :is(h2, h3) .title-phrase {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
 .case-study .chapter p {
   margin: 0;
   font: var(--type-body);

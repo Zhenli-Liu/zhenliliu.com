@@ -40,7 +40,7 @@
     {"kind":"do","en":"Align the introduction, chapter text and next-case link to the same left edge.","zh":"介绍文字、章节正文和下一案例入口左对齐。"},
     {"kind":"do","en":"Use a bold label for short topics and a heading for each major section.","zh":"短话题用加粗标签起头，主要章节单独设标题。"},
     {"kind":"do","en":"Begin each chapter with its title. Keep grouping and numbering in the menu and dates in the story or credits.","zh":"章节直接从标题开始。分组与编号放在目录里，日期写入正文或署名区。"},
-    {"kind":"do","en":"Use one heading per chapter in each language. Let it wrap to fit the column.","zh":"每章的中英文版本各用一个主标题，让文字随栏宽自然换行。"},
+    {"kind":"do","en":"Use one heading per chapter in each language. Let it wrap to fit the column. Group short Chinese phrases to keep words together.","zh":"每章的中英文版本各用一个主标题，让文字随栏宽自然换行。中文短标题可按语义分组，避免把词语拆到两行。"},
     {"kind":"do","en":"Describe what each diagram shows in its alt text. Add a caption when the surrounding text leaves the subject unclear.","zh":"替代文字说明图中呈现的内容。若上下文没有点明图表主题，再补一行图注。"},
     {"kind":"do","en":"Keep the project summary brief.","zh":"用简短的摘要介绍项目。"},
     {"kind":"do","en":"Keep research diagrams at their original proportions with all labels visible.","zh":"研究图表保留原始比例和完整标注。"},
