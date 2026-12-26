@@ -1,0 +1,52 @@
+{
+  "interviews": {
+    "kind": "method",
+    "label": {"en": "Interviews", "zh": "访谈"},
+    "sources": ["segway#starting-point", "segway#beyond", "segway#ai-platform", "iasdr#chapter-1", "tate#chapter-1", "isdin#chapter-2", "boeing#chapter-1", "bosch#chapter-1"]
+  },
+  "usability-testing": {
+    "kind": "method",
+    "label": {"en": "Usability testing", "zh": "可用性测试"},
+    "sources": ["volvo#chapter-3", "bosch#chapter-3"]
+  },
+  "workshops": {
+    "kind": "method",
+    "label": {"en": "Workshops", "zh": "工作坊"},
+    "sources": ["segway#beyond", "isdin#chapter-3"]
+  },
+  "surveys": {
+    "kind": "method",
+    "label": {"en": "Surveys", "zh": "问卷调查"},
+    "sources": ["segway#starting-point", "volvo#chapter-3"]
+  },
+  "service-blueprint": {
+    "kind": "method",
+    "label": {"en": "Service blueprint", "zh": "服务蓝图"},
+    "sources": ["boeing#chapter-3"]
+  },
+  "thematic-analysis": {
+    "kind": "method",
+    "label": {"en": "Thematic analysis", "zh": "主题分析"},
+    "sources": ["iasdr#chapter-1"]
+  },
+  "researcher-role": {
+    "kind": "reflection",
+    "label": {"en": "The role of a researcher", "zh": "研究员的角色"},
+    "sources": ["volvo#chapter-5", "segway#next"]
+  },
+  "living-archive": {
+    "kind": "reflection",
+    "label": {"en": "A living archive", "zh": "持续生长的个人档案"},
+    "sources": ["portfolio-journal#architecture"]
+  },
+  "quiet-radicalism": {
+    "kind": "reflection",
+    "label": {"en": "Quiet Radicalism", "zh": "克制的先锋性"},
+    "sources": ["portfolio-journal#identity", "portfolio-journal#motion"]
+  },
+  "first-time-reader": {
+    "kind": "reflection",
+    "label": {"en": "Reading for the first time", "zh": "第一次阅读的视角"},
+    "sources": ["portfolio-journal#type-check"]
+  }
+}

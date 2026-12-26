@@ -16,9 +16,13 @@ function setupSpacing(panel, english) {
   const summary = text('.type-summary').split(/(?<=[。.!])/)[0]
   const work = t('精选作品','Selected Works')
   const gap = key => '<i data-gap="'+key+'" style="height:var(--'+key+')"></i>'
-  const job = (role,company) => '<b>'+role+'</b>'+gap('space-1')+'<small>'+company+'</small>'
-  const current = job(t('设计研究员/用户体验研究员','Design Researcher'),'Segway-Ninebot Design Lab')
-  const prior = job(t('用户体验研究员','UX Researcher'),t('Volvo Cars 亚太中心','Volvo Cars, APAC'))
+  const job = id => {
+    const row = document.querySelector('#accordion-demo [data-experience="' + id + '"] .role')
+    return '<b>'+row.querySelector('span').innerHTML+'</b>'+gap('space-1')+
+      '<small>'+row.querySelector('small').innerHTML+'</small>'
+  }
+  const current = job('segway')
+  const prior = job('volvo')
   const logos = names => '<div class="space-logos">'+names.map(name =>
     '<img src="assets/footer-'+name+'.png" alt="">').join('')+'</div>'
   const projects = '<div class="space-projects"><img src="assets/segway-ascii.webp" alt=""><img src="assets/volvo-journey.webp" alt=""></div>'

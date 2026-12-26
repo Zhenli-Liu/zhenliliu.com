@@ -1,0 +1,38 @@
+{
+  "context": "Design journal",
+  "year": 2026,
+  "card_title": {
+    "en": "Designing a Living Archive",
+    "zh": "设计一个持续生长的个人档案"
+  },
+  "search_terms": [
+    "个人档案",
+    "设计系统",
+    "双语",
+    "personal design system",
+    "AI",
+    "人机协作",
+    "个人网站",
+    "作品集",
+    "升级",
+    "改版",
+    "方法论",
+    "品牌",
+    "human AI collaboration",
+    "portfolio redesign",
+    "website branding"
+  ],
+  "chapter_terms": {
+    "architecture": "个人档案 个人品牌 设计哲学 改版 三个目标 个人识别 长期生长 人机协作 design philosophy archive goals personal identity redesign",
+    "pilot": "从零到一 旧版个人网站 zhenliliu.com 设计系统架构 设计基础 组件 页面布局 章节导航 AI 人机协作 foundations components page patterns co-design 项目卡片 字标 句点 full stop 品牌识别 Tate Date portfolio wordmark project cards design system",
+    "directions": "首页取舍 四版 原型 圆盘 设计宣言 动效 时间轴 homepage prototypes dial statement timing",
+    "motion": "五个符号 设计哲学 设计原则 声音 音效 音符 横排 圆盘 动效 品牌 克制 系统 思考 共情 意图 sound design notes five symbols dial design philosophy Silk orbit branding",
+    "type-check": "手机阅读 共情 读者 换行 断行 设计研究体系 九号 字号 排版 人机协作 mobile reading empathy typography line breaks Segway",
+    "documentation": "品牌组合 字标 身份说明 设计研究者 设计宣言 新旧首页 改版 品牌排版 Brand lockup Zhenli wordmark Designerly Researcher homepage redesign typography",
+    "identity": "brand identity branding 标识 品牌设计 品牌理念 光晕 brand concept Quiet Radicalism"
+  },
+  "aliases": [
+    "设计手记",
+    "开发手记"
+  ]
+}

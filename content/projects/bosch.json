@@ -1,0 +1,29 @@
+{
+  "context": "Bosch",
+  "year": 2022,
+  "card_title": {
+    "en": "Design for Workers UX - Digital Transformation",
+    "zh": "面向工人的用户体验设计 — 数字化转型"
+  },
+  "role": {
+    "en": "UX research and design",
+    "zh": "用户研究与体验设计"
+  },
+  "search_terms": [
+    "工人",
+    "数字化",
+    "职业发展",
+    "user research",
+    "用户研究",
+    "UX",
+    "design research",
+    "设计研究"
+  ],
+  "chapter_terms": {
+    "chapter-3": "testing 测试",
+    "chapter-1": "用户访谈"
+  },
+  "aliases": [
+    "博世"
+  ]
+}

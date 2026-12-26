@@ -1,66 +1,104 @@
-"""Publish the Tate Date metadata pilot into existing static, bilingual pages."""
+"""Render public metadata into static pages without reformatting authored content."""
 from html import escape
-import json
-from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+from site_content import ROOT, load
 
 
-def plain(value):
-    # These fields are plain text. Some existing case pages render data-* as HTML.
-    if not isinstance(value, str) or not value.strip() or '<' in value:
-        raise ValueError(f'Expected non-empty plain text, got {value!r}')
-    return value
-
-
-def replace(source, pattern, replacement, expected=1):
-    result, count = re.subn(pattern, lambda m: m[1] + replacement + m[2], source)
+def update(source, pattern, render, expected=1):
+    result, count = re.subn(pattern, render, source, flags=re.S)
     if count != expected:
         raise ValueError(f'Expected {expected} matches for {pattern}, found {count}')
     return result
 
 
-def render():
-    data = json.loads((ROOT / 'content/projects/tate.json').read_text(encoding='utf-8'))
-    year = data['year']
-    if type(year) is not int or not 1000 <= year <= 9999:
-        raise ValueError('Expected a four-digit year')
-    if not isinstance(data['search_terms'], list) or not data['search_terms']:
-        raise ValueError('Expected a list of search terms')
-    for term in data['search_terms']:
-        plain(term)
+def pair(label):
+    return [escape(label[lang]).replace('\xa0', '&nbsp;') for lang in ('en', 'zh')]
 
-    def labels(key):
-        return [escape(plain(data[key][lang])) for lang in ('en', 'zh')]
 
-    en, zh = labels('card_title')
-    role_en, role_zh = labels('role')
-    pages = {name: (ROOT / name).read_text(encoding='utf-8')
-             for name in ('index.html', 'tate.html', 'design-system.html')}
+def translated(label):
+    en, zh = pair(label)
+    return f'data-en="{en}" data-zh="{zh}">{en}'
 
-    home = replace(pages['index.html'],
-                   r'(<a class="project-card" href="tate.html"><img [^>]*alt=")[^"]*(")',
-                   en)
-    pages['index.html'] = replace(
-        home, r'(<div class="project-caption" data-project="tate">).*?(</div>)',
-        f'<h3 data-en="{en}" data-zh="{zh}">{en}</h3><time>{year}</time>')
-    pages['tate.html'] = replace(
-        pages['tate.html'], r'(<span data-project-role="tate") [^>]*>[^<]*(</span>)',
-        f' data-en="{role_en}" data-zh="{role_zh}">{role_en}')
-    pages['design-system.html'] = replace(
-        pages['design-system.html'],
-        r'(<span data-project-label="tate") [^>]*>[^<]*</span><small>[^<]*(</small>)',
-        f' data-en="{en}">{zh}</span><small>{year}', 2)
+
+def guide_text(tag, label):
+    en, zh = pair(label)
+    return f'<{tag} data-en="{en}">{zh}</{tag}>'
+
+
+def project_card(card, item):
+    title = item['card_title']
+    caption = f'<h3 {translated(title)}</h3><time>{item["year"]}</time>'
+    card = update(card, r'<h3 [^>]*>[^<]*</h3><time>[^<]*</time>', lambda _: caption)
+    # ASCII covers and decorative images keep their existing accessibility treatment.
+    if re.search(r'<img [^>]*alt="[^"]+"', card):
+        card = update(card, r'(<img [^>]*alt=")[^"]+"', lambda m: m[1] + pair(title)[0] + '"')
+    return card
+
+
+def experience(block, item):
+    period = item['period']
+    summary = (f'<span class="date" data-en="{period}" data-zh="{period}">{period}</span>'
+               f'<span class="role"><span {translated(item["title"])}</span>'
+               f'<small {translated(item["subtitle"])}</small></span>')
+    block = update(block, r'<span class="date"[^>]*>.*?</small></span>', lambda _: summary)
+    if 'project' in item:
+        return update(block, r'<a href="[\w-]+\.html">', lambda _: f'<a href="{item["project"]}.html">')
+    return block
+
+
+def guide_examples(guide, projects, experiences):
+    # The cover examples keep their own images and layout.
+    for key in ('segway', 'volvo', 'iasdr'):
+        en, zh = pair(projects[key]['card_title'])
+        guide = update(guide, rf'(<div data-cover-project="{key}"><img [^>]*alt=")[^"]*("[^>]*>)<h3 [^>]*>[^<]*</h3>',
+                       lambda m: m[1] + en + m[2] + f'<h3 data-en="{en}">{zh}</h3>')
+    title = projects['tate']['card_title']
+    en, zh = pair(title)
+    guide = update(guide, r'<span data-project-label="tate" [^>]*>[^<]*</span><small>[^<]*</small>',
+                   lambda _: f'<span data-project-label="tate" data-en="{en}">{zh}</span>'
+                             f'<small>{projects["tate"]["year"]}</small>', 2)
+
+    for key, count in [('segway', 1), ('volvo', 2)]:
+        item = experiences[key]
+        labels = guide_text('span', item['title']) + guide_text('small', item['subtitle'])
+        guide = update(guide, rf'(<summary data-experience="{key}">\s*)<span class="date"[^>]*>[^<]*</span>'
+                       r'(\s*<span class="role">).*?</small></span>',
+                       lambda m: m[1] + f'<span class="date">{item["period"]}</span>' + m[2] + labels + '</span>',
+                       count)
+        guide = update(guide, rf'(<summary data-experience="{key}">(?:(?!</details>).)*?<a href=")[\w-]+\.html"',
+                       lambda m: m[1] + item['project'] + '.html"', count)
+    item = experiences['volvo']
+    return update(guide, r'(<span data-experience-card="volvo">).*?</small></span>',
+                  lambda m: m[1] + f'<small>{item["period"]}</small>' + guide_text('span', item['title'])
+                  + guide_text('small', item['subtitle']) + '</span>')
+
+
+def render(root=ROOT):
+    projects, experiences, chapters, topics = load(root)
+    pages = {name: (root / f'{name}.html').read_text(encoding='utf-8')
+             for name in ['index', 'about', 'design-system', *projects]}
+    for key, item in projects.items():
+        pages['index'] = update(pages['index'], rf'<a class="project-card" href="{key}\.html".*?</a>',
+                                lambda m: project_card(m[0], item))
+        if 'role' in item:
+            pages[key] = update(pages[key], r'(<strong data-en="My role[^<]+</strong>\s*'
+                                r'<span (?:data-project-role="[^"]+" )?)data-en="[^"]*" data-zh="[^"]*">[^<]*</span>',
+                                lambda m: m[1] + translated(item['role']) + '</span>')
+    for key, item in experiences.items():
+        pages['about'] = update(pages['about'], rf'<details id="experience-{key}">.*?</details>',
+                                lambda m: experience(m[0], item))
+    pages['design-system'] = guide_examples(pages['design-system'], projects, experiences)
+    print(f'{len(projects)} projects, {len(experiences)} experiences, {len(chapters)} chapters, '
+          f'{len(topics)} topics verified.')
     return pages
 
 
 if __name__ == '__main__':
     for name, result in render().items():
-        path = ROOT / name
+        path = ROOT / f'{name}.html'
         if result != path.read_text(encoding='utf-8'):
             if '--check' in sys.argv:
-                raise SystemExit(f'Stale Tate Date metadata in {name}')
+                raise SystemExit(f'Stale metadata in {path.name}. Run python3 scripts/sync-site.py')
             path.write_text(result, encoding='utf-8')
-    print('Tate Date project metadata verified.')

@@ -1,0 +1,30 @@
+{
+  "context": "Volvo Cars",
+  "year": 2024,
+  "card_title": {
+    "en": "My Journey in Volvo Cars, APAC",
+    "zh": "我在 Volvo Cars 亚太的旅程"
+  },
+  "role": {
+    "en": "UX research intern",
+    "zh": "用户体验研究实习生"
+  },
+  "search_terms": [
+    "汽车",
+    "出行",
+    "mobility",
+    "HMI",
+    "user research",
+    "用户研究",
+    "UX",
+    "设计研究",
+    "design research"
+  ],
+  "chapter_terms": {
+    "chapter-3": "HMI XC70 AR-HUD EX30",
+    "chapter-4": "prototype 原型"
+  },
+  "aliases": [
+    "沃尔沃"
+  ]
+}

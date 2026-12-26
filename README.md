@@ -39,12 +39,14 @@ python3 -m http.server 4321 --bind 127.0.0.1
 
 | 修改目标 | 编辑入口 | 同步范围 |
 | --- | --- | --- |
-| Tate Date 项目信息 | [content/projects/tate.json](content/projects/tate.json) | 首页卡片、案例角色、设计系统示例和搜索 |
+| 项目与开发手记 | [content/projects/](content/projects/) | 首页卡片、案例角色、设计系统示例和搜索 |
 | 页头与导航对比度 | `templates/site-header*.html`、`nav-contrast.js` | 共享页头和脚本缓存版本 |
 | 章节目录与文档侧栏 | `design-tokens.css`、`section-navigation.css` | 案例与设计系统共用的间距 |
 | 双语案例（Tate Date、Boeing、YourServe、Volvo、Bosch、IASDR） | 各案例 HTML、`case-grid.css` | 以 Tate Date 为参考，其他双语面板案例加入 `adopters`。同步时核对目录锚点、双语标题层级、图版顺序、尺寸与图注结构 |
 | 交互案例与设计手记（ÆFFECT、Segway、Portfolio Journal） | 各案例 HTML、`case-grid.css`、`aeffect.css`、`journal.css` 和 `portfolio-journal.css` | 文件名加入 `interactive`，章节使用 `case-interactive`，标题和图注用 `data-en` 与 `data-zh` 原位切换。同步检查目录、双语标注和图片尺寸，预览时检查翻页和图表选择状态 |
-| About 经历 | `about.css`、`accordion.css`、`accordion.js` | 工作与教育使用 `data-accordion`，行距和分隔线随日期列宽调整 |
+| 工作与教育内容 | [content/experiences.json](content/experiences.json) | About 履历摘要、案例链接、设计系统示例和搜索 |
+| 研究方法与思考主题 | [content/topics.json](content/topics.json) | 双语关键词与公开章节之间的关联 |
+| About 经历样式 | `about.css`、`accordion.css`、`accordion.js` | 工作与教育使用 `data-accordion`，行距和分隔线随日期列宽调整 |
 | 品牌符号 | `brand.css` | 手记与设计系统按同一顺序排列五个符号。两处脚本从计算样式读取旋转角度 |
 | 页脚 | `site-footer.css` | 统一维护联系区域、品牌光效和底栏 |
 | 案例布局规范 | `patterns/case-study-layout.json`、`templates/case-layout-map.html`、`design-tokens.css` | 设计系统的布局说明和变量表 |
@@ -57,26 +59,26 @@ python3 -m http.server 4321 --bind 127.0.0.1
 从仓库根目录运行 `python3 scripts/sync-site.py`，检查改动后将源文件和生成文件一起提交。
 运行 `python3 scripts/sync-site.py --check` 只检查，不改写文件。发布前会运行同一检查，发现差异时会停止构建。
 
-## 内容管理试点
+## Phase 5 · Content System
 
-先用 Tate Date 验证重复信息的维护方式。编辑 [tate.json](content/projects/tate.json) 后运行
-`python3 scripts/sync-site.py`，再用 `git diff` 检查实际变化。
+每个项目的文件名对应页面名，例如 [volvo.json](content/projects/volvo.json) 对应 Volvo 案例。首页决定卡片顺序，About 决定履历顺序，章节目录提供章节名与链接。项目正文、图版、标题断行和经历详情仍在 HTML 中编辑。
 
-| 字段 | 使用位置 |
+| 想修改的内容 | 修改位置与同步规则 |
 | --- | --- |
-| `card_title.en`、`card_title.zh` | 首页卡片、设计系统组件和排版示例、搜索结果。图片沿用英文替代文字 |
-| `year` | 首页卡片和设计系统中的年份 |
-| `role.en`、`role.zh` | 案例署名、排版和间距示例 |
-| `search_terms` | 现有双语关键词搜索，不改变排序算法 |
+| 作品卡片与案例署名 | 项目中的 \`card_title\`、\`year\`、\`role\`。英文标题也用于有文字的卡片图片说明。开发手记没有角色署名。 |
+| 搜索里的项目名称与关键词 | \`context\` 提供搜索结果中的项目简称，\`aliases\` 为跨章节别名，\`search_terms\` 为项目关键词，\`chapter_terms\` 按章节 ID 补充关键词。 |
+| 工作或教育经历 | \`experiences.json\` 的键对应 About 的 \`experience-<键>\`。用 \`period\`、\`title\`、\`subtitle\` 维护年份和两行文字。工作条目的 \`project\` 指向项目文件名，项目角色和履历职位分别编辑。搜索默认使用机构名称，可用 \`search_label\` 提供简称。 |
+| 研究方法与思考主题 | \`topics.json\` 中的 \`kind\` 为 \`method\` 或 \`reflection\`，\`label\` 提供中英文名称，\`sources\` 只接受现有公开章节。每次新增关联都需核对原文。 |
 
-只填写可公开的纯文本。四位年份用数字，双语字段需同时提供英文和中文。
-案例正文、标题断行、图片裁切继续在相应 HTML 中维护。
-试点只处理 Tate Date，其他项目仍沿用原有方式。
-新字段需要在 `scripts/sync-projects.py` 中明确指定目标。范围由页面上的
-`data-project`、`data-project-role`、`data-project-label` 标记和卡片链接确定。
+例如，Volvo 和 Bosch 都在项目中做过可用性测试。在 \`usability-testing\` 的 \`sources\` 中维护两个章节，站内搜索「可用性测试」和「Usability testing」都能跳到这两段原文。搜索「沃尔沃 可用性测试」可以限定项目。思考主题沿用相同方式，主题名称用于检索，观点以所链接的正文为准。
 
-浏览器读取生成好的 HTML 和搜索索引。构建不会把 `content/` 复制到 `dist/`，
-但提交到仓库的源文件和输出到页面的文字都可能公开。
+### 如何更新
+
+1. 修改 JSON，双语字段同时填写 \`en\` 和 \`zh\`，使用纯文本和四位年份。新项目先建立同名页面、首页卡片和章节目录，按上表接入布局规范。新经历要在 About 对应分组中放入带稳定 ID 的条目。
+2. 运行 \`python3 scripts/sync-site.py\`，检查 \`git diff\`，将内容源和生成结果一起提交。直接修改生成的标签会在下次同步时被覆盖。
+3. 运行 \`python3 scripts/sync-site.py --check\` 和 \`python3 scripts/test-content.py\`。后者使用临时副本测试修改、失效链接、缺失翻译和重复同步。
+
+只提交可公开的内容。浏览器直接读取 HTML 和搜索索引，发布目录不复制 \`content/\`。仓库中的源文件仍可能公开。正文、加密回顾和研究附件不自动进入搜索。
 
 ## Interests 年度回顾
 

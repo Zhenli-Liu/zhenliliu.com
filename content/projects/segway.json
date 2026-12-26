@@ -1,0 +1,31 @@
+{
+  "context": "Segway-Ninebot",
+  "year": 2026,
+  "card_title": {
+    "en": "My Journey in Segway-Ninebot",
+    "zh": "我在 Segway-Ninebot 的旅程"
+  },
+  "role": {
+    "en": "Design researcher and service system designer",
+    "zh": "设计研究员、服务系统设计师"
+  },
+  "search_terms": [
+    "出行",
+    "mobility",
+    "design research",
+    "设计研究",
+    "AI",
+    "workshop",
+    "工作坊"
+  ],
+  "chapter_terms": {
+    "starting-point": "用户访谈 审美偏好",
+    "beyond": "共创 co-creation",
+    "design-context": "knowledge platform information architecture 知识平台 信息架构",
+    "ai-platform": "AI 人工智能 service design 服务设计"
+  },
+  "aliases": [
+    "九号",
+    "赛格威"
+  ]
+}

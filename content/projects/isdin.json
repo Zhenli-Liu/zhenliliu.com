@@ -1,0 +1,29 @@
+{
+  "context": "ISDIN",
+  "year": 2024,
+  "card_title": {
+    "en": "YourServe - Design for Sustainability",
+    "zh": "YourServe — 为可持续性而设计"
+  },
+  "role": {
+    "en": "Team lead and designer",
+    "zh": "团队负责人、设计师"
+  },
+  "search_terms": [
+    "防晒",
+    "网球",
+    "可持续",
+    "sunscreen",
+    "sustainability",
+    "tennis",
+    "service design",
+    "服务设计"
+  ],
+  "chapter_terms": {
+    "chapter-2": "用户访谈"
+  },
+  "aliases": [
+    "怡思丁",
+    "YourServe"
+  ]
+}

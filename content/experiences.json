@@ -1,0 +1,124 @@
+{
+  "segway": {
+    "kind": "work",
+    "period": "2025-2026",
+    "title": {
+      "en": "Design Researcher",
+      "zh": "设计研究员/用户体验研究员"
+    },
+    "subtitle": {
+      "en": "Segway-Ninebot Design Lab",
+      "zh": "Segway-Ninebot Design Lab"
+    },
+    "project": "segway",
+    "search_label": {
+      "en": "Segway-Ninebot Design Lab",
+      "zh": "Segway-Ninebot 设计实验室"
+    },
+    "search_terms": [
+      "九号",
+      "设计研究员",
+      "design researcher",
+      "AI"
+    ]
+  },
+  "volvo": {
+    "kind": "work",
+    "period": "2024",
+    "title": {
+      "en": "UX Researcher",
+      "zh": "用户体验研究员"
+    },
+    "subtitle": {
+      "en": "Volvo Cars, APAC",
+      "zh": "Volvo Cars 亚太设计中心"
+    },
+    "project": "volvo",
+    "search_terms": [
+      "沃尔沃",
+      "UX researcher",
+      "用户体验研究员"
+    ]
+  },
+  "tate": {
+    "kind": "work",
+    "period": "2024",
+    "title": {
+      "en": "UX Strategy Designer",
+      "zh": "用户体验策略设计师"
+    },
+    "subtitle": {
+      "en": "Client: Tate, London",
+      "zh": "客户：伦敦 Tate"
+    },
+    "project": "tate",
+    "search_label": {
+      "en": "Tate, London",
+      "zh": "泰特美术馆"
+    },
+    "search_terms": [
+      "Tate",
+      "UX strategy",
+      "体验策略"
+    ]
+  },
+  "boeing": {
+    "kind": "work",
+    "period": "2022",
+    "title": {
+      "en": "Product & Service Designer",
+      "zh": "产品与服务设计师"
+    },
+    "subtitle": {
+      "en": "Client: Boeing | Lab: Material Design & Application Lab, Tongji University",
+      "zh": "客户：Boeing ｜ 同济大学材料设计与应用实验室"
+    },
+    "project": "boeing",
+    "search_label": {
+      "en": "Boeing",
+      "zh": "波音"
+    },
+    "search_terms": [
+      "Boeing",
+      "product",
+      "service designer",
+      "产品",
+      "服务设计"
+    ]
+  },
+  "csm": {
+    "kind": "education",
+    "period": "2023-2025",
+    "title": {
+      "en": "Central Saint Martins",
+      "zh": "中央圣马丁艺术与设计学院"
+    },
+    "subtitle": {
+      "en": "Master of Arts (Distinction), Innovation Management",
+      "zh": "创新管理文学硕士（Distinction 一等荣誉）"
+    },
+    "search_terms": [
+      "UAL",
+      "CSM",
+      "MA",
+      "innovation management",
+      "创新管理"
+    ]
+  },
+  "tongji": {
+    "kind": "education",
+    "period": "2019-2023",
+    "title": {
+      "en": "Tongji University",
+      "zh": "同济大学"
+    },
+    "subtitle": {
+      "en": "Bachelor of Engineering (GPA:91.6/100), Industrial Design",
+      "zh": "工业设计工学学士（GPA：91.6/100）"
+    },
+    "search_terms": [
+      "industrial design",
+      "工业设计"
+    ]
+  }
+}

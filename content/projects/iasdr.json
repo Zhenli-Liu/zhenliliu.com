@@ -1,0 +1,30 @@
+{
+  "context": "IASDR",
+  "year": 2025,
+  "card_title": {
+    "en": "IASDR — Automotive HMI Research",
+    "zh": "IASDR — 车载交互研究"
+  },
+  "role": {
+    "en": "Independent research, prototyping and sole authorship",
+    "zh": "独立研究、原型设计与论文撰写"
+  },
+  "search_terms": [
+    "HMI",
+    "车机",
+    "汽车",
+    "出行",
+    "mobility",
+    "paper",
+    "论文",
+    "academic",
+    "design research",
+    "设计研究"
+  ],
+  "chapter_terms": {
+    "chapter-1": "HMI 用户研究 设计评审 user research",
+    "chapter-2": "三钻框架 设计决策 方案验证 效果评估 Discover Define Deliver",
+    "chapter-3": "Power BI 数据可视化 中控屏 空调 data visualisation",
+    "chapter-4": "IASDR 2025 论文 DRS paper 10.21606/iasdr.2025.587"
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "context": "Tate Date",
   "year": 2024,
   "card_title": {
     "en": "Tate Date - UX for Museum",
@@ -9,7 +10,24 @@
     "zh": "用户研究与 UX 策略设计"
   },
   "search_terms": [
-    "泰特", "美术馆", "艺术", "art", "museum", "culture", "dating",
-    "Hinge", "UX", "service design", "服务设计", "用户研究", "user research"
+    "美术馆",
+    "艺术",
+    "art",
+    "museum",
+    "culture",
+    "dating",
+    "Hinge",
+    "UX",
+    "service design",
+    "服务设计",
+    "用户研究",
+    "user research"
+  ],
+  "chapter_terms": {
+    "chapter-1": "用户访谈 用户研究 user research",
+    "chapter-3": "interaction 交互 参观路线 visitor journey"
+  },
+  "aliases": [
+    "泰特"
   ]
 }
